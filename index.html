@@ -194,6 +194,9 @@
   .offer:hover .tt { color: var(--a700); }
   .index .cta-stack { margin-top: 22px; }
 
+  .index .also { font-size: 15px; color: var(--n700); text-align: center; }
+  .index .also .link-btn { font-size: 15px; min-height: 36px; }
+  .treat .lead { font-weight: 500; color: var(--text); }
   .index .first { font-size: 15px; color: var(--n700); text-align: center; margin-top: -2px; }
 
   /* המלצות: גלילה אופקית בטלפון. מוסתר עד שיש המלצות אמיתיות */
@@ -250,26 +253,24 @@
   .track-head h3 { font-size: 24px; line-height: 1.2; }
   .track > p { color: var(--n800); font-size: 16px; margin-bottom: 8px; }
   .tx {
-    all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
-    display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: start;
+    box-sizing: border-box; width: 100%;
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start;
     padding: 14px 2px; border-bottom: 1px solid var(--divider);
   }
-  .tx:first-of-type { border-top: 1px solid var(--divider); }
+  .track-head + .tx, .track > p + .tx { border-top: 1px solid var(--divider); }
   .tx .n { font-size: 26px; line-height: 1.15; font-weight: 300; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 1.2em; }
   .tx .n.dot { width: 9px; height: 9px; min-width: 0; border-radius: 50%; background: var(--a400); margin: 9px 6px 0; }
   .tx .nm { display: block; font-size: 19px; font-weight: 500; line-height: 1.3; }
   .tx .ln { display: block; font-size: 16px; color: var(--n800); line-height: 1.55; margin-top: 2px; }
   .tx .term { display: block; font-size: 13.5px; color: var(--a700); font-style: italic; margin-top: 4px; }
   .terms-note { font-size: 15px; color: var(--n800); }
-  .tx .go { font-size: 14px; color: var(--a700); white-space: nowrap; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
-  .tx .go svg { width: 16px; height: 16px; }
-  .tx:hover .nm { color: var(--a700); }
-  .tx:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .themes { display: flex; flex-wrap: wrap; gap: 8px; }
   .themes .tag { white-space: normal; }
-  .picked { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 12px; background: var(--a100); border-radius: 6px; }
-  .picked b { font-weight: 500; color: var(--a700); }
-  .picked .link-btn { font-size: 15px; }
+  .picked { display: grid; gap: 6px; padding: 10px 12px; background: var(--a100); border-radius: 6px; }
+  .picked label { font-size: 15px; color: var(--n800); }
+  .picked select { font: inherit; font-size: 17px; min-height: 46px; padding: 0 10px; border: 1px solid var(--divider); border-radius: 4px; background: #fff; color: var(--text); width: 100%; }
+  .bk-first { font-size: 15px; color: var(--n800); margin-top: -4px; }
+  .bk-seg-sm button { min-height: 40px; font-size: 15px; }
   .treat .cta-stack { margin-top: 8px; }
   /* תשלום, קערות על הגוף ושאלות נפוצות */
   .info-box { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 12px 14px; background: var(--a100); border-radius: 6px; font-size: 16px; color: var(--n800); }
@@ -487,7 +488,7 @@
           <p>מרחב בטוח ונעים שבו פשוט שוכבים, מקשיבים ומרפים, ונותנים לתחושת השלווה להחליף את העומס, העייפות והדאגות.</p>
         </div>
         <div class="hero-cta">
-          <button class="btn btn-primary btn-block" type="button" data-go="book"><svg><use href="#i-calendar"/></svg>לקביעת מפגש</button>
+          <button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first"><svg><use href="#i-calendar"/></svg>לקביעת מפגש ראשון</button>
           <button class="link-btn" type="button" data-go="treat">מה יש במפגשים?</button>
         </div>
       </div>
@@ -538,12 +539,9 @@
         <button class="offer" type="button" data-go="treat" data-anchor="group"><span class="num">03</span><span><span class="tt">אמבט צלילים בקבוצה</span><span class="sb">אצלי או אצלכם: ערב בנות, ערב חברים</span></span><svg><use href="#i-arrow"/></svg></button>
         <button class="offer" type="button" data-go="treat" data-anchor="team"><span class="num">04</span><span><span class="tt">צוותים וארגונים</span><span class="sb">מפגש צלילים לצוות, אצלכם או אצלי</span></span><svg><use href="#i-arrow"/></svg></button>
         <div class="cta-stack">
-          <button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש ראשון</button>
-          <p class="first">המפגש הראשון כשעה וחצי, ומתחיל בשיחה קצרה.</p>
-          <div class="cta-pair">
-            <button class="btn btn-secondary" type="button" data-wa="series"><svg><use href="#i-stack"/></svg>סדרה של 4</button>
-            <button class="btn btn-secondary" type="button" data-wa="gift"><svg><use href="#i-gift"/></svg>שובר מתנה</button>
-          </div>
+          <button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first">לקביעת מפגש ראשון</button>
+          <p class="first">כשעה וחצי, ומתחילים בשיחה קצרה. לא צריך לבחור טיפול מראש: את הדרך נבחר יחד.</p>
+          <p class="also">אפשר גם: <button class="link-btn" type="button" data-wa="series">סדרה של 4 מפגשים</button> · <button class="link-btn" type="button" data-wa="gift">שובר מתנה</button></p>
         </div>
       </div>
 
@@ -565,35 +563,35 @@
       <article class="treat" id="personal">
         <img src="assets/personal.jpg" alt="מפגש אישי: אדם שוכב מכוסה בשמיכה בין קערות וגונגים" loading="lazy" width="1200" height="900">
         <div class="inner">
-          <div class="title-row"><h2>מפגש אישי</h2><span class="tag accent">עשרה טיפולים לבחירה</span></div>
+          <div class="title-row"><h2>מפגש אישי</h2><span class="tag accent">תפריט של עשרה טיפולים</span></div>
           <div class="title-row"><span class="tag">מפגש ראשון כשעה וחצי · אחר כך כשעה</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">בדאנה · מומלץ 200 עד 300 ₪</a></div>
-          <p class="body">אפשר לבחור כל טיפול מהרשימה. ההמלצה שלי היא להתחיל בארבעת מפגשי היסוד לפי הסדר, כי הם בונים את הדרך בהדרגה, מהמעטפת שבחוץ פנימה. אבל זו המלצה, לא תנאי.</p>
-          <p class="body">המפגש הראשון הוא גם מפגש ההיכרות שלנו: מתחילים בשיחה קצרה, ולכן הוא ארוך יותר.</p>
+          <p class="body lead">מתחילים במפגש ראשון. הוא גם מפגש ההיכרות שלנו: מדברים קצת, ואז שוכבים ונעטפים בצליל. לא צריך לבחור מראש שום טיפול.</p>
+          <p class="body">למטה תפריט הטיפולים שלי. את הדרך בו נבחר יחד, אחרי המפגש הראשון. בדרך כלל אני ממליצה על ארבעת מפגשי היסוד לפי הסדר, כי הם בונים את הדרך בהדרגה, מהמעטפת שבחוץ פנימה. אבל זו המלצה, לא תנאי.</p>
           <div class="info-box"><svg aria-hidden="true"><use href="#i-info"/></svg><span>אין מגע במפגשים. במידת היכולת שלכם אניח עליכם קערות, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה.</span></div>
 
           <p class="body terms-note">את השמות המסורתיים של עבודת הצליל, כמו הילה וצ׳אקרות, אני מביאה כמפה. לא צריך להאמין בהם כדי שזה יעבוד.</p>
 
           <div class="track" id="yesod">
             <div class="track-head"><h3>סדרת היסוד</h3><span class="tag accent">ארבעה מפגשים · מומלץ להתחיל כאן</span></div>
-            <button class="tx" type="button" data-go="book" data-tx="t1"><span class="n">1</span><span><span class="nm">אמנות ההקשבה</span><span class="ln">ההיכרות עם הקערות: הגוף לומד להרפות עמוק ולהקשיב לכל צליל, בלי מאמץ ובלי להירדם.</span><span class="term">מהבסיס ועד הכתר</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="t2"><span class="n">2</span><span><span class="nm">להוריד את העומס שנאסף מבחוץ</span><span class="ln">הצלילים נעים סביב הגוף ומפנים את מה שהצטבר ביום, לפני שנכנסים פנימה.</span><span class="term">ניקוי והרחבת ההילה</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="t3"><span class="n">3</span><span><span class="nm">הדהוד פנימי ומרחב</span><span class="ln">הצליל עובר מהאוזניים אל תוך הגוף, ובסוף נשארים בדממה ארוכה שבה הכול מתיישב.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="t4"><span class="n">4</span><span><span class="nm">רטט שעובר בכל הגוף</span><span class="ln">הקערות מונחות על הגוף, והרטט עובר מהאגן ועד הראש.</span><span class="term">ניקוי ואיזון צ׳אקרות</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
+            <div class="tx" data-txid="t1"><span class="n">1</span><span><span class="nm">אמנות ההקשבה</span><span class="ln">ההיכרות עם הקערות: הגוף לומד להרפות עמוק ולהקשיב לכל צליל, בלי מאמץ ובלי להירדם.</span><span class="term">מהבסיס ועד הכתר</span></span></div>
+            <div class="tx" data-txid="t2"><span class="n">2</span><span><span class="nm">להוריד את העומס שנאסף מבחוץ</span><span class="ln">הצלילים נעים סביב הגוף ומפנים את מה שהצטבר ביום, לפני שנכנסים פנימה.</span><span class="term">ניקוי והרחבת ההילה</span></span></div>
+            <div class="tx" data-txid="t3"><span class="n">3</span><span><span class="nm">הדהוד פנימי ומרחב</span><span class="ln">הצליל עובר מהאוזניים אל תוך הגוף, ובסוף נשארים בדממה ארוכה שבה הכול מתיישב.</span></span></div>
+            <div class="tx" data-txid="t4"><span class="n">4</span><span><span class="nm">רטט שעובר בכל הגוף</span><span class="ln">הקערות מונחות על הגוף, והרטט עובר מהאגן ועד הראש.</span><span class="term">ניקוי ואיזון צ׳אקרות</span></span></div>
           </div>
 
           <div class="track" id="advanced">
             <div class="track-head"><h3>טיפולים מתקדמים</h3><span class="tag outline">מהמפגש החמישי, בכל סדר</span></div>
             <p>אחרי סדרת היסוד בוחרים בכל פעם את מה שמתאים לתקופה.</p>
-            <button class="tx" type="button" data-go="book" data-tx="roots"><span class="n dot" aria-hidden="true"></span><span><span class="nm">יציבות וקרקע מתחת לרגליים</span><span class="ln">גונגים עמוקים שמרגישים בבטן וברגליים, לימים שבהם הכול מתנדנד.</span><span class="term">שורשים והתקרקעות · צ׳אקרת הבסיס</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="storm"><span class="n dot" aria-hidden="true"></span><span><span class="nm">הכלת השקט בתוך הסערה</span><span class="ln">לתקופות של לחץ והצפה: קצב איטי מאוד, שמיכה כבדה, המהום שקט וגונג רך, כדי למצוא את השקט שבמרכז.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="water"><span class="n dot" aria-hidden="true"></span><span><span class="nm">המסה וריכוך: עבודת מים</span><span class="ln">לנוקשות ולתחושת תקיעות: צליל רציף כמו מים חמימים, וקערה שמונחת ומחליקה על הגוף.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="flight"><span class="n dot" aria-hidden="true"></span><span><span class="nm">מעוף, השראה והגשמה</span><span class="ln">לצומת או לחלום שמחכה: קערות גבוהות ופעמוני רוח פותחים מרחב, ושואלים בשקט לאן הלב מבקש ללכת.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="vast"><span class="n dot" aria-hidden="true"></span><span><span class="nm">טיפול ברטט ותנוחות יוגה</span><span class="ln">תנוחות יוגה משקמות ונתמכות, וקערות שמונחות על הגוף בכל תנוחה, לאורך כל עמוד השדרה.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="kundalini"><span class="n dot" aria-hidden="true"></span><span><span class="nm">לאורך כל עמוד השדרה</span><span class="ln">קצב הקשה ומנטרה שעולים לאט לאורך הגב. המפגש העמוק בסדרה.</span><span class="term">ריפוי קונדליני</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
+            <div class="tx" data-txid="roots"><span class="n dot" aria-hidden="true"></span><span><span class="nm">יציבות וקרקע מתחת לרגליים</span><span class="ln">גונגים עמוקים שמרגישים בבטן וברגליים, לימים שבהם הכול מתנדנד.</span><span class="term">שורשים והתקרקעות · צ׳אקרת הבסיס</span></span></div>
+            <div class="tx" data-txid="storm"><span class="n dot" aria-hidden="true"></span><span><span class="nm">הכלת השקט בתוך הסערה</span><span class="ln">לתקופות של לחץ והצפה: קצב איטי מאוד, שמיכה כבדה, המהום שקט וגונג רך, כדי למצוא את השקט שבמרכז.</span></span></div>
+            <div class="tx" data-txid="water"><span class="n dot" aria-hidden="true"></span><span><span class="nm">המסה וריכוך: עבודת מים</span><span class="ln">לנוקשות ולתחושת תקיעות: צליל רציף כמו מים חמימים, וקערה שמונחת ומחליקה על הגוף.</span></span></div>
+            <div class="tx" data-txid="flight"><span class="n dot" aria-hidden="true"></span><span><span class="nm">מעוף, השראה והגשמה</span><span class="ln">לצומת או לחלום שמחכה: קערות גבוהות ופעמוני רוח פותחים מרחב, ושואלים בשקט לאן הלב מבקש ללכת.</span></span></div>
+            <div class="tx" data-txid="vast"><span class="n dot" aria-hidden="true"></span><span><span class="nm">טיפול ברטט ותנוחות יוגה</span><span class="ln">תנוחות יוגה משקמות ונתמכות, וקערות שמונחות על הגוף בכל תנוחה, לאורך כל עמוד השדרה.</span></span></div>
+            <div class="tx" data-txid="kundalini"><span class="n dot" aria-hidden="true"></span><span><span class="nm">לאורך כל עמוד השדרה</span><span class="ln">קצב הקשה ומנטרה שעולים לאט לאורך הגב. המפגש העמוק בסדרה.</span><span class="term">ריפוי קונדליני</span></span></div>
           </div>
 
           <div class="cta-stack">
-            <button class="btn btn-primary btn-block" type="button" data-go="book" data-type="אישי">לקביעת מפגש אישי</button>
+            <button class="btn btn-primary btn-block" type="button" data-go="book" data-type="אישי" data-visit="first">לקביעת מפגש ראשון</button>
             <button class="btn btn-secondary btn-block" type="button" data-wa="series"><svg><use href="#i-stack"/></svg>לתיאום סדרה של 4 מפגשים</button>
           </div>
         </div>
@@ -705,7 +703,7 @@
         <figcaption>טקס ההסמכה בנפאל, Pragya Yoga School</figcaption>
       </figure>
 
-      <div class="pad about-cta"><button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button></div>
+      <div class="pad about-cta"><button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first">לקביעת מפגש ראשון</button></div>
     </section>
 
     <!-- ================= קביעה ================= -->
@@ -718,11 +716,17 @@
         <div class="choice bk" id="bk">
           <h3>מפגש אישי או זוגי</h3>
           <div class="bk-body" id="bk-flow">
-            <div class="bk-seg" role="group" aria-label="סוג המפגש">
+            <h4 class="bk-h" id="bk-visit-h">פעם ראשונה אצלי?</h4>
+            <div class="bk-seg" role="group" aria-labelledby="bk-visit-h">
+              <button type="button" data-bvisit="first" aria-pressed="true">כן, מפגש ראשון</button>
+              <button type="button" data-bvisit="follow" aria-pressed="false">מפגש המשך</button>
+            </div>
+            <p class="bk-first" id="bk-first">כשעה וחצי, ומתחילים בשיחה קצרה. לא צריך לבחור טיפול: את הדרך נבחר יחד.</p>
+            <div class="bk-seg bk-seg-sm" role="group" aria-label="סוג המפגש">
               <button type="button" data-btype="אישי" aria-pressed="true">מפגש אישי</button>
               <button type="button" data-btype="זוגי" aria-pressed="false">מפגש זוגי</button>
             </div>
-            <div class="picked" id="picked"><span>הטיפול:</span><b id="picked-name">נחליט יחד במפגש</b><button class="link-btn" type="button" id="picked-change" data-go="treat" data-anchor="yesod">לבחירת טיפול</button></div>
+            <div class="picked" id="picked" hidden><label for="bk-tx">הטיפול</label><select id="bk-tx"><option value="">מה שסיכמנו</option></select></div>
 
             <h4 class="bk-h" id="bk-when-h">מתי נוח לכם?</h4>
             <div id="bk-slots" aria-labelledby="bk-when-h"></div>
@@ -844,7 +848,7 @@
   var TZ = 'Asia/Jerusalem';
   var HE_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
   var $ = function (id) { return document.getElementById(id); };
-  var bk = { type: 'אישי', tx: '', groups: {}, order: [], day: null, picked: null, loadedAt: 0, last: null };
+  var bk = { type: 'אישי', visit: 'first', tx: '', groups: {}, order: [], day: null, picked: null, loadedAt: 0, last: null };
 
   function fmtTime(ts) { return new Date(ts).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: TZ }); }
   function dayKey(ts) { return new Date(ts).toLocaleDateString('en-CA', { timeZone: TZ }); }
@@ -863,18 +867,33 @@
     return fetch(url, opt).then(function (r) { return r.json(); }).finally(function () { if (timer) clearTimeout(timer); });
   }
 
+  // מפגש ראשון לא בוחר טיפול (בוחרים יחד אחריו). מפגש המשך אישי יכול לבחור מהתפריט, ובלי בחירה: "מה שסיכמנו".
+  Object.keys(TX).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = TX[k]; $('bk-tx').appendChild(o);
+  });
+  $('bk-tx').addEventListener('change', function () { setTx($('bk-tx').value); });
+  function txSent() { return bk.type === 'אישי' && bk.visit === 'follow' ? bk.tx : ''; }
+  function syncPicked() { $('picked').hidden = !(bk.type === 'אישי' && bk.visit === 'follow'); }
   function setTx(id) {
     bk.tx = id && TX[id] ? id : '';
-    $('picked-name').textContent = bk.tx ? TX[bk.tx] : 'נחליט יחד במפגש';
-    $('picked-change').textContent = bk.tx ? 'להחלפה' : 'לבחירת טיפול';
+    $('bk-tx').value = bk.tx;
+  }
+  function setVisit(v) {
+    bk.visit = v === 'follow' ? 'follow' : 'first';
+    document.querySelectorAll('[data-bvisit]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bvisit') === bk.visit)); });
+    $('bk-first').hidden = bk.visit !== 'first';
+    syncPicked();
   }
   function setType(type) {
     bk.type = type === 'זוגי' ? 'זוגי' : 'אישי';
     document.querySelectorAll('[data-btype]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-btype') === bk.type)); });
-    $('picked').hidden = bk.type !== 'אישי'; // בחירת טיפול במפגש אישי בלבד
+    syncPicked();
   }
   document.querySelectorAll('[data-btype]').forEach(function (b) {
     b.addEventListener('click', function () { setType(b.getAttribute('data-btype')); });
+  });
+  document.querySelectorAll('[data-bvisit]').forEach(function (b) {
+    b.addEventListener('click', function () { setVisit(b.getAttribute('data-bvisit')); });
   });
 
   function slotsState(html) { $('bk-slots').innerHTML = '<div class="bk-state">' + html + '</div>'; }
@@ -998,9 +1017,11 @@
     var btn = $('bk-submit');
     btn.disabled = true; btn.textContent = 'קובעת…';
     var picked = bk.picked;
+    // השרת אינו יודע ראשון או המשך, ולכן זה נכתב בראש ההערה: כך זה מגיע ליומן, למייל לשחף וללוג
+    note = (bk.visit === 'first' ? 'מפגש ראשון' : 'מפגש המשך') + (note ? ' · ' + note.slice(0, 980) : '');
     api('POST', '', {
       action: 'book', id: picked.id, start: picked.start, type: bk.type,
-      treatment: bk.type === 'אישי' ? bk.tx : '', name: name, phone: phone, email: email, note: note,
+      treatment: txSent(), name: name, phone: phone, email: email, note: note,
       website: $('bk-website').value
     }).then(function (res) {
       btn.disabled = false; btn.textContent = 'לקביעת המפגש';
@@ -1013,7 +1034,7 @@
         }
         return;
       }
-      bk.last = { start: picked.start, end: picked.end, type: bk.type, tx: bk.type === 'אישי' ? bk.tx : '' };
+      bk.last = { start: picked.start, end: picked.end, type: bk.type, tx: txSent() };
       $('bk-done-when').textContent = res.when || whenText(picked.start);
       var msg = $('bk-done-msg'); msg.textContent = 'אישור עם כל הפרטים נשלח אל ';
       var bdi = document.createElement('bdi'); bdi.textContent = email; msg.appendChild(bdi);
@@ -1134,8 +1155,8 @@
     if (t.tagName === 'A') e.preventDefault(); // תגיות-קישור למסך אחר: הניווט נעשה ב-go()
     if (t.getAttribute('data-go') === 'book') {
       // כפתור מטיפול מסוים בוחר אותו; כפתור כללי לא מוחק בחירה שכבר נעשתה
-      if (t.hasAttribute('data-tx')) { setTx(t.getAttribute('data-tx')); setType('אישי'); }
       if (t.hasAttribute('data-type')) setType(t.getAttribute('data-type'));
+      if (t.hasAttribute('data-visit')) setVisit(t.getAttribute('data-visit'));
     }
     if (t.hasAttribute('data-go')) {
       go(t.getAttribute('data-go'), t.getAttribute('data-anchor'));
@@ -1156,7 +1177,7 @@
   var h = (location.hash || '').replace('#', '');
   var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team', 'pay', 'faq'];
   var tq = /[?&]t=([a-z0-9]+)/.exec(location.search); // קישורים ישנים עם ?t=<טיפול>
-  if (tq && TX[tq[1]]) { setTx(tq[1]); if (!h) h = 'book'; }
+  if (tq && TX[tq[1]]) { setTx(tq[1]); setVisit('follow'); if (!h) h = 'book'; }
   if (h.indexOf('cancel') === 0) {
     // הטוקן יורד מהכתובת מיד, כדי שלא יישאר בהיסטוריה או בצילום מסך
     var raw = h.replace(/^cancel=?/, '');
