@@ -50,6 +50,7 @@
     --shadow-md: 0 8px 22px oklch(0.25 0.025 300 / 0.16), 0 2px 6px oklch(0.25 0.025 300 / 0.08);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; } /* hidden גובר גם על רכיב עם display מפורש */
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
@@ -236,6 +237,80 @@
   .choice h3 { font-size: 22px; }
   .choice p { grid-column: 1 / -1; font-size: 15px; color: var(--n700); }
   .choice .btn { grid-column: 1 / -1; margin-top: 8px; min-height: 48px; font-size: 17px; }
+  /* הקביעה עצמה, בתוך האתר. השרת הוא Apps Script ברקע (BOOK_API). */
+  .bk { grid-template-columns: 1fr; border-color: var(--a200); }
+  .bk-body, .bk-done { display: grid; gap: 14px; margin-top: 10px; min-width: 0; }
+  .bk-chosen, .bk-h, .bk-done { scroll-margin-top: 84px; } /* שהכותרת הדביקה לא תסתיר אותם */
+  .bk-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bk-seg button {
+    all: unset; box-sizing: border-box; cursor: pointer; text-align: center; min-height: 48px; border-radius: 4px;
+    border: 1px solid var(--divider); font-size: 17px; color: var(--n800);
+  }
+  .bk-seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--a100); color: var(--a800); font-weight: 500; }
+  .bk-seg button:focus-visible, .bk-day:focus-visible, .bk-slot:focus-visible, .bk-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bk-h { font-family: var(--head); font-size: 22px; font-weight: 400; margin: 6px 0 -4px; }
+  .bk-state { text-align: center; padding: 18px 6px; color: var(--n800); display: grid; gap: 12px; justify-items: center; }
+  .bk-breath { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--a400); display: grid; place-items: center; }
+  .bk-breath::after { content: ''; width: 60%; height: 60%; border-radius: 50%; background: var(--a200); animation: bkBreathe 3.2s ease-in-out infinite; }
+  @keyframes bkBreathe { 0%, 100% { transform: scale(.7); } 50% { transform: scale(1.15); } }
+  .bk-daysrow { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px; }
+  .bk-days { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; min-width: 0; }
+  .bk-days::-webkit-scrollbar { display: none; }
+  .bk-arrow { all: unset; cursor: pointer; width: 32px; height: 48px; display: grid; place-items: center; color: var(--accent); border-radius: 4px; }
+  .bk-arrow svg { width: 20px; height: 20px; }
+  .bk-arrow.next svg { transform: none; }
+  .bk-arrow.prev svg { transform: scaleX(-1); }
+  .bk-arrow[disabled] { opacity: .25; cursor: default; }
+  .bk-day {
+    all: unset; box-sizing: border-box; cursor: pointer; flex: 0 0 auto; scroll-snap-align: start; min-width: 70px;
+    padding: 8px 6px; border-radius: 4px; border: 1px solid var(--divider); text-align: center; line-height: 1.25;
+  }
+  .bk-day .w { display: block; font-size: 14px; color: var(--n700); }
+  .bk-day .d { display: block; font-family: var(--head); font-size: 22px; }
+  .bk-day .c { display: block; font-size: 12px; color: var(--n500); }
+  .bk-day:hover { border-color: var(--a400); }
+  .bk-day[aria-pressed="true"] { border-color: var(--accent); background: var(--a100); }
+  .bk-day[aria-pressed="true"] .c { color: var(--a700); }
+  .bk-dayhead { font-size: 15px; color: var(--n800); margin: 4px 0 8px; }
+  .bk-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .bk-slot {
+    all: unset; box-sizing: border-box; cursor: pointer; text-align: center; min-height: 54px; padding: 6px;
+    border: 1px solid var(--divider); border-radius: 4px; display: grid; align-content: center; line-height: 1.2;
+  }
+  .bk-slot .t { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .bk-slot .e { font-size: 12px; color: var(--n500); }
+  .bk-slot:hover { border-color: var(--a400); }
+  .bk-slot[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .bk-slot[aria-pressed="true"] .e { color: var(--a200); }
+  .bk-form { display: grid; gap: 12px; padding-top: 6px; border-top: 1px solid var(--divider); }
+  .bk-form[hidden], .bk-done[hidden], .bk-body[hidden] { display: none; }
+  .bk-chosen { padding: 10px 12px; background: var(--a100); border-radius: 6px; display: grid; outline: none; }
+  .bk-chosen small { font-size: 13px; color: var(--a700); }
+  .bk-chosen b { font-weight: 500; font-size: 18px; }
+  .bk-f { display: grid; gap: 4px; }
+  .bk-f label { font-size: 15px; font-weight: 500; }
+  .bk-opt { font-weight: 300; color: var(--n700); }
+  .bk-f input, .bk-f textarea {
+    font: inherit; font-size: 17px; color: var(--text); background: var(--bg); width: 100%;
+    border: 1px solid var(--divider); border-radius: 4px; padding: 11px 12px; outline: none;
+  }
+  .bk-f input[dir="ltr"] { text-align: right; }
+  .bk-f input:focus, .bk-f textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--a200); }
+  .bk-f input[aria-invalid="true"] { border-color: #9a3b2e; }
+  .bk-f textarea { resize: vertical; min-height: 64px; }
+  .bk-e { font-size: 14px; color: #9a3b2e; min-height: 0; }
+  .bk-e:empty { display: none; }
+  .bk-err { text-align: center; }
+  .bk-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bk-back { justify-self: center; }
+  .bk-fine { font-size: 13px; color: var(--n700); text-align: center; }
+  .bk-done { text-align: center; outline: none; }
+  .bk-done-h { font-family: var(--head); font-size: 30px; }
+  .bk-done-when { font-size: 18px; font-weight: 500; }
+  .bk-done .link-btn { justify-self: center; }
+  .bk-cancel { display: grid; gap: 14px; padding-block: 10px 20px; font-size: 18px; }
+  .bk-cancel .when { font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .bk-breath::after { animation: none; } }
   .notes { display: grid; gap: 8px; padding-block: 22px 6px; font-size: 15px; color: var(--n800); }
   .notes div { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
   .notes svg { width: 18px; height: 18px; color: var(--accent); margin-top: 4px; }
@@ -387,7 +462,7 @@
           </div>
 
           <div class="cta-stack">
-            <button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש אישי</button>
+            <button class="btn btn-primary btn-block" type="button" data-go="book" data-type="אישי">לקביעת מפגש אישי</button>
             <button class="btn btn-secondary btn-block" type="button" data-wa="series"><svg><use href="#i-stack"/></svg>לתיאום סדרה של 4 מפגשים</button>
           </div>
         </div>
@@ -398,7 +473,7 @@
         <div class="inner">
           <h2>מפגש זוגי</h2>
           <p class="body">עטיפה בצלילים לשניים, זה לצד זה. המפגש הזוגי נשאר ברובד העוטף; העבודה הגופנית העמוקה שמורה למפגש האישי.</p>
-          <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש זוגי</button></div>
+          <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-go="book" data-type="זוגי">לקביעת מפגש זוגי</button></div>
         </div>
       </article>
 
@@ -461,14 +536,45 @@
     <section data-screen="book" aria-label="קביעת מפגש" hidden>
       <div class="pad screen-head">
         <h1>קביעת מפגש</h1>
-        <p>בוחרים מועד פנוי ביומן שלי, ומקבלים אישור ותזכורת במייל.</p>
+        <p>בוחרים יום ושעה פנויים ביומן שלי, ממלאים כמה פרטים, ואישור עם תזכורת מגיע במייל.</p>
       </div>
       <div class="pad choose">
-        <div class="choice">
+        <div class="choice bk" id="bk">
           <h3>מפגש אישי או זוגי</h3>
-          <p>כל המועדים הפנויים ביומן, עם בחירה בין אישי לזוגי, ובמפגש אישי גם בחירת הטיפול.</p>
-          <div class="picked" id="picked" hidden><span>הטיפול שבחרתם:</span><b id="picked-name"></b><button class="link-btn" type="button" data-go="treat" data-anchor="yesod">להחלפה</button></div>
-          <a class="btn btn-primary" id="book-link" href="https://script.google.com/macros/s/AKfycbxcuHwfiMdOHwQbkWW9Hh03MImhsB5HuvlFJrLXwSbqalW9XnS7fvTFCUG5QlzoqFgp/exec" target="_blank" rel="noopener"><svg><use href="#i-calendar"/></svg>לבחירת מועד ביומן</a>
+          <div class="bk-body" id="bk-flow">
+            <div class="bk-seg" role="group" aria-label="סוג המפגש">
+              <button type="button" data-btype="אישי" aria-pressed="true">מפגש אישי</button>
+              <button type="button" data-btype="זוגי" aria-pressed="false">מפגש זוגי</button>
+            </div>
+            <div class="picked" id="picked"><span>הטיפול:</span><b id="picked-name">נחליט יחד במפגש</b><button class="link-btn" type="button" id="picked-change" data-go="treat" data-anchor="yesod">לבחירת טיפול</button></div>
+
+            <h4 class="bk-h" id="bk-when-h">מתי נוח לכם?</h4>
+            <div id="bk-slots" aria-labelledby="bk-when-h"></div>
+
+            <form class="bk-form" id="bk-form" novalidate hidden>
+              <div class="bk-chosen" tabindex="-1" id="bk-chosen"><small>המועד שבחרתם</small><b id="bk-chosen-when"></b></div>
+              <div class="bk-f"><label for="bk-name">שם מלא</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="bk-name-e"><span class="bk-e" id="bk-name-e"></span></div>
+              <div class="bk-f"><label for="bk-phone">טלפון</label><input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="050-0000000" dir="ltr" aria-describedby="bk-phone-e"><span class="bk-e" id="bk-phone-e"></span></div>
+              <div class="bk-f"><label for="bk-email">אימייל <span class="bk-opt">(לאישור, להזמנה ליומן ולתזכורת)</span></label><input id="bk-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@email.com" dir="ltr" aria-describedby="bk-email-e"><span class="bk-e" id="bk-email-e"></span></div>
+              <div class="bk-f"><label for="bk-note">משהו שתרצו שאדע מראש <span class="bk-opt">(לא חובה)</span></label><textarea id="bk-note" name="note" maxlength="1000" rows="2" placeholder="למשל: זו הפעם הראשונה שלי"></textarea></div>
+              <div class="bk-hp" aria-hidden="true"><label for="bk-website">אתר</label><input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+              <p class="bk-e bk-err" id="bk-err" role="alert"></p>
+              <button class="btn btn-primary btn-block" type="submit" id="bk-submit">לקביעת המפגש</button>
+              <button class="link-btn bk-back" type="button" id="bk-back">לבחירת מועד אחר</button>
+              <p class="bk-fine">הפרטים משמשים רק לקביעת המפגש, לאישור ולתזכורת, ואינם מועברים לאף אחד. אפשר לבטל בקלות בקישור שיגיע במייל.</p>
+            </form>
+          </div>
+
+          <div class="bk-done" id="bk-done" hidden tabindex="-1">
+            <p class="bk-done-h">נקבע. נתראה 🤍</p>
+            <p class="bk-done-when" id="bk-done-when"></p>
+            <p id="bk-done-msg"></p>
+            <div class="cta-stack">
+              <a class="btn btn-secondary btn-block" id="bk-gcal" target="_blank" rel="noopener"><svg><use href="#i-calendar"/></svg>הוספה ליומן גוגל</a>
+              <button class="btn btn-secondary btn-block" type="button" id="bk-ics"><svg><use href="#i-calendar"/></svg>הוספה ליומן אחר (אייפון, אאוטלוק)</button>
+              <button class="link-btn" type="button" id="bk-again">לקביעת מפגש נוסף</button>
+            </div>
+          </div>
         </div>
         <div class="choice">
           <h3>אמבט צלילים בקבוצה</h3>
@@ -486,6 +592,14 @@
         <div><svg><use href="#i-info"/></svg><span>יש קוצב לב, שתלים מתכתיים או היריון? ספרו לי לפני שקובעים, ונבדוק יחד.</span></div>
         <div><svg><use href="#i-info"/></svg><span>בואו בלבוש נוח, בלי ברזלים, כפתורים או רוכסנים.</span></div>
       </div>
+    </section>
+
+    <!-- ================= ביטול (מהקישור שבמייל האישור) ================= -->
+    <section data-screen="cancel" aria-label="ביטול מפגש" hidden>
+      <div class="pad screen-head">
+        <h1>ביטול מפגש</h1>
+      </div>
+      <div class="pad bk-cancel" id="cx" aria-live="polite"></div>
     </section>
   </main>
 
@@ -506,12 +620,13 @@
     series: 'היי שחף, אשמח לתאם סדרה של 4 מפגשים',
     group: 'היי שחף, אשמח להירשם לאמבט הצלילים הקבוצתי הבא',
     team: 'היי שחף, אשמח לתאם מפגש צלילים לצוות',
-    ask: 'היי שחף, יש לי שאלה על המפגשים'
+    ask: 'היי שחף, יש לי שאלה על המפגשים',
+    book: 'היי שחף, אשמח למצוא מועד למפגש'
   };
   var screens = document.querySelectorAll('[data-screen]');
   var menu = document.getElementById('menu');
   var menuBtn = document.getElementById('menu-btn');
-  var SCREENS = ['home', 'treat', 'about', 'book'];
+  var SCREENS = ['home', 'treat', 'about', 'book', 'cancel'];
 
   function setMenu(open) {
     menu.hidden = !open;
@@ -541,20 +656,293 @@
     roots: 'שורשים והתקרקעות', storm: 'הכלת השקט בתוך הסערה', water: 'המסה וריכוך: עבודת מים',
     flight: 'מעוף, השראה והגשמה', vast: 'טיפול ברטט ותנוחות יוגה', kundalini: 'ריפוי קונדליני'
   };
-  var bookLink = document.getElementById('book-link');
-  var BOOK_URL = bookLink.getAttribute('href');
+  // ================= הקביעה =================
+  // השרת: Apps Script בחשבון הפרטי (אתר-קביעת-מפגשים-שחף\Code.gs). האתר מדבר איתו ברקע, והמבקר לא עוזב את האתר.
+  var BOOK_API = 'https://script.google.com/macros/s/AKfycbxcuHwfiMdOHwQbkWW9Hh03MImhsB5HuvlFJrLXwSbqalW9XnS7fvTFCUG5QlzoqFgp/exec';
+  var LOCATION = 'אחד העם 66, רמת גן';
+  var TZ = 'Asia/Jerusalem';
+  var HE_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+  var $ = function (id) { return document.getElementById(id); };
+  var bk = { type: 'אישי', tx: '', groups: {}, order: [], day: null, picked: null, loadedAt: 0, last: null };
+
+  function fmtTime(ts) { return new Date(ts).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: TZ }); }
+  function dayKey(ts) { return new Date(ts).toLocaleDateString('en-CA', { timeZone: TZ }); }
+  function dow(ts) { return HE_DAYS[new Date(new Date(ts).toLocaleString('en-US', { timeZone: TZ })).getDay()]; }
+  function dm(ts) { return new Date(ts).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', timeZone: TZ }); }
+  function dmLong(ts) { return new Date(ts).toLocaleDateString('he-IL', { day: 'numeric', month: 'long', timeZone: TZ }); }
+  function whenText(ts) { return 'יום ' + dow(ts) + ', ' + dmLong(ts) + ' · ' + fmtTime(ts); }
+
+  /** קריאה לשרת עם זמן קצוב. גוף POST נשלח כטקסט, כדי שהדפדפן לא ישלח בקשת preflight שגוגל לא עונה לה. */
+  function api(method, params, body) {
+    var url = BOOK_API + (params ? '?' + params : '');
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
+    var opt = { method: method, signal: ctl ? ctl.signal : undefined };
+    if (body) opt.body = JSON.stringify(body);
+    return fetch(url, opt).then(function (r) { return r.json(); }).finally(function () { if (timer) clearTimeout(timer); });
+  }
+
   function setTx(id) {
-    var ok = id && TX[id];
-    document.getElementById('picked').hidden = !ok;
-    document.getElementById('picked-name').textContent = ok ? TX[id] : '';
-    bookLink.setAttribute('href', ok ? BOOK_URL + '?t=' + id : BOOK_URL);
+    bk.tx = id && TX[id] ? id : '';
+    $('picked-name').textContent = bk.tx ? TX[bk.tx] : 'נחליט יחד במפגש';
+    $('picked-change').textContent = bk.tx ? 'להחלפה' : 'לבחירת טיפול';
+  }
+  function setType(type) {
+    bk.type = type === 'זוגי' ? 'זוגי' : 'אישי';
+    document.querySelectorAll('[data-btype]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-btype') === bk.type)); });
+    $('picked').hidden = bk.type !== 'אישי'; // בחירת טיפול במפגש אישי בלבד
+  }
+  document.querySelectorAll('[data-btype]').forEach(function (b) {
+    b.addEventListener('click', function () { setType(b.getAttribute('data-btype')); });
+  });
+
+  function slotsState(html) { $('bk-slots').innerHTML = '<div class="bk-state">' + html + '</div>'; }
+  function loadSlots() {
+    slotsState('<div class="bk-breath" aria-hidden="true"></div>טוענת את המועדים הפנויים…');
+    api('GET', 'api=slots').then(function (res) {
+      if (!res || !res.ok) throw new Error('bad');
+      bk.loadedAt = Date.now();
+      renderDays(res.slots || []);
+    }).catch(function () {
+      slotsState('לא הצלחתי לטעון את המועדים כרגע.<button class="btn btn-secondary" type="button" id="bk-retry">לנסות שוב</button><button class="link-btn" type="button" data-wa="book">או לכתוב לי בוואטסאפ</button>');
+      $('bk-retry').addEventListener('click', loadSlots);
+    });
+  }
+
+  function renderDays(slots) {
+    if (!slots.length) {
+      slotsState('כרגע אין מועדים פנויים ביומן.<button class="btn btn-secondary" type="button" data-wa="book"><svg><use href="#i-chat"/></svg>כתבו לי בוואטסאפ, ונמצא זמן יחד</button>');
+      return;
+    }
+    bk.groups = {}; bk.order = [];
+    slots.forEach(function (s) {
+      var k = dayKey(s.start);
+      if (!bk.groups[k]) { bk.groups[k] = []; bk.order.push(k); }
+      bk.groups[k].push(s);
+    });
+    if (!bk.groups[bk.day]) bk.day = bk.order[0];
+    var html = '<div class="bk-daysrow">' +
+      '<button type="button" class="bk-arrow prev" aria-label="ימים קודמים"><svg><use href="#i-arrow"/></svg></button>' +
+      '<div class="bk-days" role="group" aria-label="בחירת יום">';
+    bk.order.forEach(function (k) {
+      var s0 = bk.groups[k][0].start, n = bk.groups[k].length;
+      html += '<button type="button" class="bk-day" data-day="' + k + '" aria-pressed="false">' +
+        '<span class="w">' + dow(s0) + '</span><span class="d">' + dm(s0) + '</span>' +
+        '<span class="c">' + (n === 1 ? 'מועד אחד' : n + ' מועדים') + '</span></button>';
+    });
+    html += '</div><button type="button" class="bk-arrow next" aria-label="ימים נוספים"><svg><use href="#i-arrow"/></svg></button></div>' +
+      '<p class="bk-dayhead" id="bk-dayhead"></p><div class="bk-slots" id="bk-slotlist" role="group" aria-labelledby="bk-dayhead"></div>';
+    $('bk-slots').innerHTML = html;
+    var strip = $('bk-slots').querySelector('.bk-days');
+    strip.querySelectorAll('.bk-day').forEach(function (b) {
+      b.addEventListener('click', function () { bk.day = b.getAttribute('data-day'); renderSlots(); });
+    });
+    var prev = $('bk-slots').querySelector('.prev'), next = $('bk-slots').querySelector('.next');
+    // בעברית הימים הבאים נמצאים משמאל, ולכן "הבא" גולל שמאלה
+    prev.addEventListener('click', function () { strip.scrollBy({ left: strip.clientWidth * 0.7, behavior: 'smooth' }); });
+    next.addEventListener('click', function () { strip.scrollBy({ left: -strip.clientWidth * 0.7, behavior: 'smooth' }); });
+    function arrows() {
+      var max = strip.scrollWidth - strip.clientWidth, pos = Math.abs(strip.scrollLeft);
+      prev.disabled = pos < 4; next.disabled = pos > max - 4;
+      prev.hidden = next.hidden = max < 4;
+    }
+    strip.addEventListener('scroll', arrows, { passive: true });
+    window.addEventListener('resize', arrows);
+    renderSlots();
+    arrows();
+  }
+
+  function renderSlots() {
+    var strip = $('bk-slots').querySelector('.bk-days');
+    strip.querySelectorAll('.bk-day').forEach(function (b) {
+      var on = b.getAttribute('data-day') === bk.day;
+      b.setAttribute('aria-pressed', String(on));
+      if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    var list = bk.groups[bk.day] || [];
+    $('bk-dayhead').textContent = 'יום ' + dow(list[0].start) + ', ' + dmLong(list[0].start);
+    $('bk-slotlist').innerHTML = list.map(function (s) {
+      var on = bk.picked && bk.picked.id === s.id && bk.picked.start === s.start;
+      return '<button type="button" class="bk-slot" data-id="' + encodeURIComponent(s.id) + '" data-start="' + s.start + '" data-end="' + (s.end || '') + '" aria-pressed="' + !!on + '">' +
+        '<span class="t">' + fmtTime(s.start) + '</span>' + (s.end ? '<span class="e">עד ' + fmtTime(s.end) + '</span>' : '') + '</button>';
+    }).join('');
+    $('bk-slotlist').querySelectorAll('.bk-slot').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pickSlot(decodeURIComponent(b.getAttribute('data-id')), Number(b.getAttribute('data-start')), Number(b.getAttribute('data-end')) || 0);
+      });
+    });
+  }
+
+  function pickSlot(id, start, end) {
+    bk.picked = { id: id, start: start, end: end || start + 3600000 };
+    renderSlots();
+    $('bk-chosen-when').textContent = whenText(start);
+    $('bk-err').textContent = '';
+    $('bk-form').hidden = false;
+    var chosen = $('bk-chosen');
+    chosen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { $('bk-name').focus({ preventScroll: true }); }, 350);
+  }
+  $('bk-back').addEventListener('click', function () {
+    $('bk-form').hidden = true;
+    bk.picked = null;
+    if (bk.order.length) renderSlots();
+    $('bk-when-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function fieldErr(id, msg) {
+    var el = $(id);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    $(id + '-e').textContent = msg || '';
+    return !msg;
+  }
+  ['bk-name', 'bk-phone', 'bk-email'].forEach(function (id) {
+    $(id).addEventListener('input', function () { if ($(id).getAttribute('aria-invalid') === 'true') fieldErr(id, ''); });
+  });
+
+  $('bk-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!bk.picked) return;
+    var name = $('bk-name').value.trim(), phone = $('bk-phone').value.trim();
+    var email = $('bk-email').value.trim(), note = $('bk-note').value.trim();
+    var digits = phone.replace(/\D/g, '');
+    var ok = true, first = null;
+    function check(id, msg) { if (!fieldErr(id, msg)) { ok = false; first = first || id; } }
+    check('bk-name', name ? '' : 'חסר שם.');
+    check('bk-phone', !phone ? 'חסר מספר טלפון.' : (digits.length < 9 || digits.length > 15 ? 'המספר נראה חסר. אפשר לבדוק אותו רגע?' : ''));
+    check('bk-email', !email ? 'חסרה כתובת אימייל. לשם יישלחו האישור והתזכורת.' : (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'כתובת האימייל נראית לא תקינה.' : ''));
+    $('bk-err').textContent = '';
+    if (!ok) { $(first).focus(); return; }
+
+    var btn = $('bk-submit');
+    btn.disabled = true; btn.textContent = 'קובעת…';
+    var picked = bk.picked;
+    api('POST', '', {
+      action: 'book', id: picked.id, start: picked.start, type: bk.type,
+      treatment: bk.type === 'אישי' ? bk.tx : '', name: name, phone: phone, email: email, note: note,
+      website: $('bk-website').value
+    }).then(function (res) {
+      btn.disabled = false; btn.textContent = 'לקביעת המפגש';
+      if (!res || !res.ok) {
+        $('bk-err').textContent = (res && res.msg) || 'משהו השתבש. אפשר לנסות שוב?';
+        if (res && res.msg && res.msg.indexOf('נתפס') > -1) { // מישהו אחר הקדים: מרעננים את המועדים
+          bk.picked = null; $('bk-form').hidden = true; loadSlots();
+          $('bk-when-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          slotsNote(res.msg);
+        }
+        return;
+      }
+      bk.last = { start: picked.start, end: picked.end, type: bk.type, tx: bk.type === 'אישי' ? bk.tx : '' };
+      $('bk-done-when').textContent = res.when || whenText(picked.start);
+      var msg = $('bk-done-msg'); msg.textContent = 'אישור עם כל הפרטים נשלח אל ';
+      var bdi = document.createElement('bdi'); bdi.textContent = email; msg.appendChild(bdi);
+      msg.appendChild(document.createTextNode('. אם הוא לא מגיע תוך כמה דקות, כדאי להציץ בתיקיית הספאם.'));
+      $('bk-gcal').href = gcalUrl(bk.last);
+      $('bk-flow').hidden = true; $('bk-done').hidden = false;
+      $('bk-done').focus({ preventScroll: true });
+      $('bk-done').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('bk-form').reset(); bk.picked = null; $('bk-form').hidden = true;
+      bk.loadedAt = 0; // המועד שנתפס ייעלם בטעינה הבאה
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'לקביעת המפגש';
+      $('bk-err').textContent = 'השליחה לא הצליחה. אפשר לנסות שוב? אם זה חוזר, כתבו לי בוואטסאפ.';
+    });
+  });
+  function slotsNote(msg) {
+    setTimeout(function () {
+      var p = document.createElement('p'); p.className = 'bk-e bk-err'; p.setAttribute('role', 'alert'); p.textContent = msg;
+      $('bk-slots').insertBefore(p, $('bk-slots').firstChild);
+    }, 50);
+  }
+
+  // ---- הוספה ליומן ----
+  function utc(ts) { return new Date(ts).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function eventTitle(m) { return 'מפגש ' + m.type + ' עם שחף' + (m.tx ? ' · ' + TX[m.tx] : ''); }
+  function gcalUrl(m) {
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent(eventTitle(m)) +
+      '&dates=' + utc(m.start) + '/' + utc(m.end) +
+      '&location=' + encodeURIComponent(LOCATION) +
+      '&details=' + encodeURIComponent('לבוש נוח, בלי ברזלים, כפתורים או רוכסנים.\nלביטול: הקישור שבמייל האישור.');
+  }
+  $('bk-ics').addEventListener('click', function () {
+    var m = bk.last; if (!m) return;
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//shahaf//sound//HE', 'BEGIN:VEVENT',
+      'UID:' + m.start + '@shahafgerda.github.io', 'DTSTAMP:' + utc(Date.now()),
+      'DTSTART:' + utc(m.start), 'DTEND:' + utc(m.end),
+      'SUMMARY:' + eventTitle(m), 'LOCATION:' + LOCATION.replace(/,/g, '\\,'),
+      'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + eventTitle(m), 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'mifgash-shahaf.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $('bk-again').addEventListener('click', function () {
+    $('bk-done').hidden = true; $('bk-flow').hidden = false;
+    loadSlots();
+    $('bk-when-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function openBook() {
+    // טעינה בכניסה למסך, ושוב אם עברו יותר משתי דקות: מועדים נתפסים
+    if (!$('bk-done').hidden) return;
+    if (!bk.loadedAt || Date.now() - bk.loadedAt > 120000) loadSlots();
+  }
+
+  // ---- ביטול מהקישור שבמייל: #cancel=<טוקן>.<זמן התחלה> ----
+  function openCancel(raw) {
+    var box = $('cx');
+    var m = /^([A-Za-z0-9-]{8,})\.(\d{10,})$/.exec(raw || '');
+    if (!m) {
+      box.innerHTML = '<p>כדי לבטל מפגש, פתחו את הקישור שבמייל האישור.</p><p>אפשר גם לכתוב לי בוואטסאפ.</p>';
+      return;
+    }
+    var token = m[1], start = Number(m[2]);
+    box.innerHTML = '<div class="bk-state"><div class="bk-breath" aria-hidden="true"></div>בודקת את פרטי המפגש…</div>';
+    api('GET', 'api=cancelinfo&tk=' + encodeURIComponent(token) + '&t=' + start).then(function (res) {
+      if (!res || !res.ok) {
+        box.innerHTML = '';
+        var p = document.createElement('p'); p.textContent = (res && res.msg) || 'הקישור אינו בתוקף.'; box.appendChild(p);
+        box.insertAdjacentHTML('beforeend', '<button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button>');
+        return;
+      }
+      box.innerHTML = '<p>המפגש שלכם קבוע ל־</p><p class="when"></p>' +
+        '<button class="btn btn-primary btn-block" type="button" id="cx-go">ביטול המפגש</button>' +
+        '<button class="link-btn" type="button" data-go="home">השארת המפגש כמו שהוא</button>' +
+        '<p class="bk-fine">המועד ישוחרר, ואפשר לקבוע מועד חדש בכל רגע.</p>';
+      box.querySelector('.when').textContent = res.when;
+      $('cx-go').addEventListener('click', function () {
+        var b = this; b.disabled = true; b.textContent = 'מבטלת…';
+        api('POST', '', { action: 'cancel', token: token, start: start }).then(function (r) {
+          box.innerHTML = '';
+          var p = document.createElement('p'); p.textContent = (r && r.msg) || 'בוצע'; box.appendChild(p);
+          if (r && r.ok) box.insertAdjacentHTML('beforeend', '<button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מועד חדש</button>');
+          bk.loadedAt = 0;
+        }).catch(function () {
+          b.disabled = false; b.textContent = 'ביטול המפגש';
+          box.insertAdjacentHTML('beforeend', '<p class="bk-e">הביטול לא הצליח. אפשר לנסות שוב, או לכתוב לי בוואטסאפ.</p>');
+        });
+      });
+    }).catch(function () {
+      box.innerHTML = '<p>לא הצלחתי לבדוק את המפגש כרגע. אפשר לרענן את הדף, או לכתוב לי בוואטסאפ.</p>';
+    });
   }
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go],[data-wa]');
     if (!t) return;
-    if (t.getAttribute('data-go') === 'book') setTx(t.getAttribute('data-tx'));
-    if (t.hasAttribute('data-go')) { go(t.getAttribute('data-go'), t.getAttribute('data-anchor')); return; }
+    if (t.getAttribute('data-go') === 'book') {
+      // כפתור מטיפול מסוים בוחר אותו; כפתור כללי לא מוחק בחירה שכבר נעשתה
+      if (t.hasAttribute('data-tx')) { setTx(t.getAttribute('data-tx')); setType('אישי'); }
+      if (t.hasAttribute('data-type')) setType(t.getAttribute('data-type'));
+    }
+    if (t.hasAttribute('data-go')) {
+      go(t.getAttribute('data-go'), t.getAttribute('data-anchor'));
+      if (t.getAttribute('data-go') === 'book') openBook();
+      return;
+    }
     var k = t.getAttribute('data-wa');
     var a = document.createElement('a');
     a.href = WA + encodeURIComponent(WA_TEXT[k] || WA_TEXT.ask);
@@ -568,8 +956,17 @@
   // ניתוב לפי כתובת (#treat, #personal וכו׳)
   var h = (location.hash || '').replace('#', '');
   var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team'];
-  if (TREAT.indexOf(h) > -1) go('treat', h, false);
-  else if (SCREENS.indexOf(h) > -1) go(h, null, false);
+  var tq = /[?&]t=([a-z0-9]+)/.exec(location.search); // קישורים ישנים עם ?t=<טיפול>
+  if (tq && TX[tq[1]]) { setTx(tq[1]); if (!h) h = 'book'; }
+  if (h.indexOf('cancel') === 0) {
+    // הטוקן יורד מהכתובת מיד, כדי שלא יישאר בהיסטוריה או בצילום מסך
+    var raw = h.replace(/^cancel=?/, '');
+    go('cancel', null, false);
+    try { history.replaceState(null, '', location.pathname + '#cancel'); } catch (e) {}
+    openCancel(raw);
+  }
+  else if (TREAT.indexOf(h) > -1) go('treat', h, false);
+  else if (SCREENS.indexOf(h) > -1) { go(h, null, false); if (h === 'book') openBook(); }
 
   // ---------- כפתור הוואטסאפ הצף מפנה מקום ----------
   // כשכפתור אחר עובר ברצועה התחתונה של המסך, שם יושב הצף, הצף נעלם עד שהכפתור עובר.
