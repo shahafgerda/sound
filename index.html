@@ -603,8 +603,13 @@
         <details><summary>האם יש מגע?</summary><p>כל מגע נעשה רק בהסכמתכם, ואפשר לבחור מפגש בלי מגע בכלל. נדבר על זה מראש בשיחה הקצרה. במפגש הזוגי העבודה נשארת ברובד העוטף.</p></details>
         <details><summary>אף פעם לא ניסיתי משהו כזה. זה מתאים לי?</summary><p>לא צריך שום ניסיון. מתחילים במפגש היכרות, ובשיחה הקצרה שבתחילתו נחליט יחד מה מתאים לכם.</p></details>
         <details><summary>מה ההבדל בין מפגש אישי לקבוצה?</summary><p>במפגש האישי הכול מותאם לכם, ואפשר לעבוד גם עם קערות על הגוף. בקבוצה כולם שוכבים יחד, והצליל עוטף את כל החדר.</p></details>
-        <details><summary>ואם צריך לבטל?</summary><p>אפשר לבטל בקלות בקישור שמגיע במייל האישור, או לכתוב לי בוואטסאפ.</p></details>
-        <!-- [[למלא: מדיניות ביטול, אם יש (למשל עד כמה זמן לפני)]] -->
+        <details><summary>ואם צריך לבטל?</summary>
+          <p><b>מפגש אישי:</b> אפשר לבטל עד 12 שעות לפני, בקישור שמגיע במייל האישור.</p>
+          <p><b>מפגש זוגי:</b> אפשר לבטל עד 24 שעות לפני, באותו קישור.</p>
+          <p>אחרי זה כתבו לי בוואטסאפ, ונמצא יחד מועד אחר. ביטול ברגע האחרון משאיר מקום ריק שמישהו אחר היה שמח לקבל.</p>
+          <p><b>ערב לקבוצה או מפגש צוות:</b> הערב נסגר עם מקדמה של 30% מהסכום. ביטול עד 72 שעות לפני מחזיר את המקדמה במלואה. אחר כך המקדמה נשארת אצלי, ואפשר להעביר אותה לערב במועד אחר בתוך שלושה חודשים.</p>
+          <p>ואם אני צריכה לבטל, אודיע מוקדם ככל האפשר ואציע מועד אחר.</p>
+        </details>
         <details><summary>יש מצבים שבהם צריך לבדוק קודם?</summary><p>המפגשים מיועדים לגילאי 18 ומעלה. יש קוצב לב, שתלים מתכתיים או היריון? ספרו לי לפני שקובעים, ונבדוק יחד.</p></details>
       </div>
 
@@ -672,7 +677,7 @@
               <p class="bk-e bk-err" id="bk-err" role="alert"></p>
               <button class="btn btn-primary btn-block" type="submit" id="bk-submit">לקביעת המפגש</button>
               <button class="link-btn bk-back" type="button" id="bk-back">לבחירת מועד אחר</button>
-              <p class="bk-fine">הפרטים משמשים רק לקביעת המפגש, לאישור ולתזכורת, ואינם מועברים לאף אחד. אפשר לבטל בקלות בקישור שיגיע במייל.</p>
+              <p class="bk-fine">הפרטים משמשים רק לקביעת המפגש, לאישור ולתזכורת, ואינם מועברים לאף אחד. אפשר לבטל בקישור שיגיע במייל, עד 12 שעות לפני מפגש אישי ועד 24 שעות לפני מפגש זוגי.</p>
             </form>
           </div>
 
@@ -735,6 +740,7 @@
     group: 'היי שחף, אשמח לתאם ערב צלילים לקבוצה',
     team: 'היי שחף, אשמח לתאם מפגש צלילים לצוות',
     ask: 'היי שחף, יש לי שאלה על המפגשים',
+    cancel: 'היי שחף, אני צריך/ה לבטל או להזיז את המפגש שלי',
     book: 'היי שחף, אשמח למצוא מועד למפגש'
   };
   var screens = document.querySelectorAll('[data-screen]');
@@ -1018,8 +1024,14 @@
     api('GET', 'api=cancelinfo&tk=' + encodeURIComponent(token) + '&t=' + start).then(function (res) {
       if (!res || !res.ok) {
         box.innerHTML = '';
+        if (res && res.late && res.when) {
+          box.insertAdjacentHTML('beforeend', '<p>המפגש שלכם קבוע ל־</p><p class="when"></p>');
+          box.querySelector('.when').textContent = res.when;
+        }
         var p = document.createElement('p'); p.textContent = (res && res.msg) || 'הקישור אינו בתוקף.'; box.appendChild(p);
-        box.insertAdjacentHTML('beforeend', '<button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button>');
+        box.insertAdjacentHTML('beforeend', res && res.late
+          ? '<button class="btn btn-primary btn-block" type="button" data-wa="cancel">לכתוב לי בוואטסאפ</button>'
+          : '<button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button>');
         return;
       }
       box.innerHTML = '<p>המפגש שלכם קבוע ל־</p><p class="when"></p>' +
@@ -1027,12 +1039,18 @@
         '<button class="link-btn" type="button" data-go="home">השארת המפגש כמו שהוא</button>' +
         '<p class="bk-fine">המועד ישוחרר, ואפשר לקבוע מועד חדש בכל רגע.</p>';
       box.querySelector('.when').textContent = res.when;
+      if (res.until) {
+        var u = document.createElement('p'); u.className = 'bk-fine';
+        u.textContent = 'אפשר לבטל כאן עד ' + res.until + '. אחר כך בוואטסאפ.';
+        box.appendChild(u);
+      }
       $('cx-go').addEventListener('click', function () {
         var b = this; b.disabled = true; b.textContent = 'מבטלת…';
         api('POST', '', { action: 'cancel', token: token, start: start }).then(function (r) {
           box.innerHTML = '';
           var p = document.createElement('p'); p.textContent = (r && r.msg) || 'בוצע'; box.appendChild(p);
           if (r && r.ok) box.insertAdjacentHTML('beforeend', '<button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מועד חדש</button>');
+          else if (r && r.late) box.insertAdjacentHTML('beforeend', '<button class="btn btn-primary btn-block" type="button" data-wa="cancel">לכתוב לי בוואטסאפ</button>');
           bk.loadedAt = 0;
         }).catch(function () {
           b.disabled = false; b.textContent = 'ביטול המפגש';
