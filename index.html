@@ -18,6 +18,16 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="שחף מנגנת בקערות וגונגים בחדר ברמת גן">
 <meta name="twitter:card" content="summary_large_image">
+<!-- נתונים מובנים לגוגל. בלי כתובת מלאה, עד ששחף תחליט לפרסם אותה. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"שחף · איזונים וחיבורים בצלילים",
+ "description":"מפגשי צלילים ברמת גן: מפגש אישי, זוגי, ערבים קבוצתיים ומפגשים לצוותים.",
+ "url":"https://shahafgerda.github.io/sound/","image":"https://shahafgerda.github.io/sound/assets/og.jpg",
+ "telephone":"+972-50-408-2863","address":{"@type":"PostalAddress","addressLocality":"רמת גן","addressCountry":"IL"}}
+</script>
+<!-- מדידה: כאן ייכנס קוד Google Analytics או Meta Pixel, אם שחף תחליט. כרגע אין שום קוד מעקב.
+     כל לחיצה על קביעה או וואטסאפ כבר עוברת דרך track() שבסקריפט למטה. -->
+
 <link rel="icon" type="image/jpeg" href="assets/logo-mark.jpg">
 <link rel="apple-touch-icon" href="assets/logo-mark.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,6 +162,25 @@
   .offer:hover .tt { color: var(--a700); }
   .index .cta-stack { margin-top: 22px; }
 
+  .index .first { font-size: 15px; color: var(--n700); text-align: center; margin-top: -2px; }
+
+  /* המלצות: גלילה אופקית בטלפון. מוסתר עד שיש המלצות אמיתיות */
+  .testimonials { padding-block: 30px 6px; }
+  .testimonials h2, .fit h2 { font-size: 30px; line-height: 1.15; margin-bottom: 14px; }
+  .tm-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+  .tm-row::-webkit-scrollbar { display: none; }
+  .tm { flex: 0 0 82%; scroll-snap-align: start; margin: 0; padding: 20px 18px; background: var(--surface); border-radius: 4px; display: grid; gap: 12px; align-content: space-between; }
+  .tm blockquote { margin: 0; font-family: var(--head); font-size: 22px; line-height: 1.35; }
+  .tm figcaption { font-size: 14px; color: var(--n700); }
+  .tm figcaption b { font-weight: 500; color: var(--text); }
+
+  /* למי זה מתאים */
+  .fit { padding-block: 30px 4px; }
+  .fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .fit li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 18px; color: var(--n800); max-width: 34ch; }
+  .fit li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--a400); margin-top: 11px; }
+  .notes .link-btn { min-height: 0; font-size: inherit; }
+
   .room { padding-block: 40px 0; display: flex; flex-direction: column; align-items: flex-end; }
   .room figure { margin: 0; width: 72%; }
   .room img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; border-radius: 2px; }
@@ -205,6 +234,30 @@
   .picked b { font-weight: 500; color: var(--a700); }
   .picked .link-btn { font-size: 15px; }
   .treat .cta-stack { margin-top: 8px; }
+  /* תשלום, הסכמה למגע ושאלות נפוצות */
+  .info-box { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 12px 14px; background: var(--a100); border-radius: 6px; font-size: 16px; color: var(--n800); }
+  .info-box svg { width: 18px; height: 18px; color: var(--accent); margin-top: 4px; }
+  .pay { margin-top: 30px; padding: 22px 20px; background: var(--surface); display: grid; gap: 10px; scroll-margin-top: 70px; }
+  .pay h2, .faq h2 { font-size: 30px; line-height: 1.15; }
+  .pay p { color: var(--n800); max-width: 38ch; }
+  .pay .amt { display: grid; gap: 2px; }
+  .pay .amt b { font-weight: 500; color: var(--text); }
+  .faq { padding-block: 34px 4px; }
+  .faq h2 { margin-bottom: 10px; }
+  .faq details { border-bottom: 1px solid var(--divider); }
+  .faq details:first-of-type { border-top: 1px solid var(--divider); }
+  .faq summary {
+    cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+    padding: 14px 2px; font-size: 18px; font-weight: 500; line-height: 1.35;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ''; width: 9px; height: 9px; margin-inline-end: 6px; border-right: 1.6px solid var(--accent); border-bottom: 1.6px solid var(--accent);
+    transform: translateY(-3px) rotate(45deg); transition: transform .2s; /* חץ למטה; פתוח: למעלה */
+  }
+  .faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .faq details p { padding: 0 2px 16px; color: var(--n800); max-width: 38ch; }
+  @media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
   .not-sure { margin-top: 26px; padding: 22px 20px; background: var(--surface); display: grid; gap: 12px; }
   .not-sure p { color: var(--n800); }
 
@@ -406,14 +459,36 @@
         </figcaption>
       </figure>
 
+      <!-- המלצות. מוסתר עד שיש 3 עד 5 המלצות אמיתיות, באישור לפרסם שם פרטי. כשממלאים: להסיר את hidden. אין להמציא המלצות. -->
+      <section class="pad testimonials" id="testimonials" aria-label="מה אומרים אחרי מפגש" hidden>
+        <h2>מה אומרים אחרי מפגש</h2>
+        <div class="tm-row">
+          <figure class="tm"><blockquote>[[למלא: המלצה 1, ציטוט עד 25 מילים]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[אישי/זוגי/קבוצה/צוות]]</figcaption></figure>
+          <figure class="tm"><blockquote>[[למלא: המלצה 2]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[סוג מפגש]]</figcaption></figure>
+          <figure class="tm"><blockquote>[[למלא: המלצה 3]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[סוג מפגש]]</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="pad fit" aria-labelledby="fit-h">
+        <h2 id="fit-h">למי זה מתאים</h2>
+        <ul>
+          <li>כשהראש לא מפסיק לרוץ, גם בלילה</li>
+          <li>כשאין רגע אחד ביום שהוא רק שלכם</li>
+          <li>כשהגוף עייף, והמנוחה הרגילה לא מספיקה</li>
+          <li>לאנשי חינוך וטיפול, שנותנים כל היום</li>
+          <!-- [[למלא: שורות נוספות לפי שחף]] -->
+        </ul>
+      </section>
+
       <div class="pad index">
         <p class="lab">ארבע דרכים להתחיל</p>
-        <button class="offer" type="button" data-go="treat" data-anchor="personal"><span class="num">01</span><span><span class="tt">מפגש אישי</span><span class="sb">סדרת יסוד וטיפולים מתקדמים</span></span><svg><use href="#i-arrow"/></svg></button>
-        <button class="offer" type="button" data-go="treat" data-anchor="couple"><span class="num">02</span><span><span class="tt">מפגש זוגי</span><span class="sb">עטיפה בצלילים לשניים</span></span><svg><use href="#i-arrow"/></svg></button>
-        <button class="offer" type="button" data-go="treat" data-anchor="group"><span class="num">03</span><span><span class="tt">אמבט צלילים בקבוצה</span><span class="sb">קבוצה קטנה</span></span><svg><use href="#i-arrow"/></svg></button>
-        <button class="offer" type="button" data-go="treat" data-anchor="team"><span class="num">04</span><span><span class="tt">צוותים וארגונים</span><span class="sb">מפגש לצוות</span></span><svg><use href="#i-arrow"/></svg></button>
+        <button class="offer" type="button" data-go="treat" data-anchor="personal"><span class="num">01</span><span><span class="tt">מפגש אישי</span><span class="sb">בדאנה · מומלץ 200 עד 300 ₪</span></span><svg><use href="#i-arrow"/></svg></button>
+        <button class="offer" type="button" data-go="treat" data-anchor="couple"><span class="num">02</span><span><span class="tt">מפגש זוגי</span><span class="sb">עטיפה בצלילים לשניים · מומלץ 300 עד 400 ₪</span></span><svg><use href="#i-arrow"/></svg></button>
+        <button class="offer" type="button" data-go="treat" data-anchor="group"><span class="num">03</span><span><span class="tt">אמבט צלילים בקבוצה</span><span class="sb">אצלי או אצלכם: ערב בנות, ערב חברים</span></span><svg><use href="#i-arrow"/></svg></button>
+        <button class="offer" type="button" data-go="treat" data-anchor="team"><span class="num">04</span><span><span class="tt">צוותים וארגונים</span><span class="sb">מפגש צלילים לצוות, אצלכם או אצלי</span></span><svg><use href="#i-arrow"/></svg></button>
         <div class="cta-stack">
           <button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש ראשון</button>
+          <p class="first">המפגש הראשון כשעה וחצי, ומתחיל בשיחה קצרה.</p>
           <div class="cta-pair">
             <button class="btn btn-secondary" type="button" data-wa="series"><svg><use href="#i-stack"/></svg>סדרה של 4</button>
             <button class="btn btn-secondary" type="button" data-wa="gift"><svg><use href="#i-gift"/></svg>שובר מתנה</button>
@@ -440,7 +515,10 @@
         <img src="assets/personal.jpg" alt="מפגש אישי: אדם שוכב מכוסה בשמיכה בין קערות וגונגים" loading="lazy" width="1200" height="900">
         <div class="inner">
           <div class="title-row"><h2>מפגש אישי</h2><span class="tag accent">עשרה טיפולים לבחירה</span></div>
+          <div class="title-row"><span class="tag">מפגש ראשון כשעה וחצי · אחר כך כשעה</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">בדאנה · מומלץ 200 עד 300 ₪</a></div>
           <p class="body">אפשר לבחור כל טיפול מהרשימה. ההמלצה שלי היא להתחיל בארבעת מפגשי היסוד לפי הסדר, כי הם בונים את הדרך בהדרגה, מהמעטפת שבחוץ פנימה. אבל זו המלצה, לא תנאי.</p>
+          <p class="body">המפגש הראשון הוא גם מפגש ההיכרות שלנו: מתחילים בשיחה קצרה, ולכן הוא ארוך יותר.</p>
+          <div class="info-box"><svg aria-hidden="true"><use href="#i-info"/></svg><span>כל מגע נעשה רק בהסכמתכם, ואפשר לבחור מפגש בלי מגע בכלל. נדבר על זה מראש בשיחה הקצרה.</span></div>
 
           <div class="track" id="yesod">
             <div class="track-head"><h3>סדרת היסוד</h3><span class="tag accent">ארבעה מפגשים · מומלץ להתחיל כאן</span></div>
@@ -472,6 +550,7 @@
         <img src="assets/couple.jpg" alt="מפגש זוגי: שניים שוכבים זה לצד זה בין קערות צלילים באור נרות" loading="lazy" width="1200" height="900">
         <div class="inner">
           <h2>מפגש זוגי</h2>
+          <div class="title-row"><span class="tag">מפגש ראשון כשעה וחצי · אחר כך כשעה</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">בדאנה · מומלץ 300 עד 400 ₪ לזוג</a></div>
           <p class="body">עטיפה בצלילים לשניים, זה לצד זה. המפגש הזוגי נשאר ברובד העוטף; העבודה הגופנית העמוקה שמורה למפגש האישי.</p>
           <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-go="book" data-type="זוגי">לקביעת מפגש זוגי</button></div>
         </div>
@@ -481,10 +560,11 @@
         <img src="assets/group.jpg" alt="אמבט צלילים בקבוצה: משתתפים שוכבים על מזרנים מול הקערות והגונגים" loading="lazy" width="1200" height="900">
         <div class="inner">
           <h2>אמבט צלילים בקבוצה</h2>
-          <p class="body">קבוצה קטנה על מזרנים, חדר אחד מלא צליל. דרך רכה להכיר.</p>
-          <p class="body">כל ערב יכול להתמקד בנושא אחד מתוך הטיפולים, ואת הנושא תמצאו בהזמנה לערב. למשל:</p>
+          <div class="title-row"><span class="tag accent">אצלי או אצלכם</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">המחיר בטלפון, לפי גודל הקבוצה והמיקום</a></div>
+          <p class="body">ערב צלילים לקבוצה שלכם, אצלי או אצלכם: ערב של בנות, ערב של חברים וחברות, מה שרוצים. כולם שוכבים, עוצמים עיניים, והחדר כולו מתמלא צליל. דרך רכה להכיר.</p>
+          <p class="body">אפשר לבחור לערב נושא אחד מתוך הטיפולים, למשל:</p>
           <div class="themes"><span class="tag accent">שורשים והתקרקעות</span><span class="tag accent">הכלת השקט בתוך הסערה</span><span class="tag accent">המסה וריכוך</span><span class="tag accent">מעוף, השראה והגשמה</span></div>
-          <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-wa="group">להרשמה לקבוצה</button></div>
+          <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-wa="group">לתיאום ערב לקבוצה</button></div>
         </div>
       </article>
 
@@ -492,10 +572,40 @@
         <img src="assets/shahaf-playing.jpg" alt="החדר ברמת גן עם הגונגים והקערות" loading="lazy" width="960" height="720" style="object-position:50% 45%">
         <div class="inner">
           <h2>צוותים וארגונים</h2>
-          <p class="body">הפסקה אמיתית לצוות: מפגש צלילים משותף. את המקום והמועד נתאם יחד.</p>
+          <div class="title-row"><span class="tag accent">אצלכם או אצלי</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">המחיר בשיחה, לפי גודל הצוות והמיקום</a></div>
+          <p class="body">הפסקה אמיתית לצוות: מפגש צלילים משותף. מתאים לצוותי חינוך, טיפול וארגונים שנותנים הרבה כל היום.</p>
+          <p class="body">את המקום, המועד ומספר המשתתפים נתאם יחד בשיחה קצרה.</p>
+          <!-- [[למלא: המלצה מצוות: ציטוט קצר, שם הצוות או הארגון (באישור)]] -->
+          <!-- [[למלא: מה צריך במקום אצל הצוות: גודל חדר, מזרנים, משך המפגש]] -->
           <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-wa="team">לתיאום מפגש צוות</button></div>
         </div>
       </article>
+
+      <div class="pay" id="pay">
+        <h2>על התשלום</h2>
+        <p>במפגש האישי ובמפגש הזוגי התשלום הוא בדאנה: כל אחד משלם ככל יכולתו.</p>
+        <div class="amt">
+          <p><b>מפגש אישי:</b> הסכום המומלץ בין 200 ל־300 ₪ למפגש.</p>
+          <p><b>מפגש זוגי:</b> הסכום המומלץ בין 300 ל־400 ₪ לזוג.</p>
+        </div>
+        <p>אם אין ביכולתכם לשלם סכום כזה כרגע, זה בסדר גמור. בואו בכל זאת.</p>
+        <p>ערבים קבוצתיים ומפגשי צוות מתומחרים בשיחת טלפון, לפי גודל הקבוצה והמיקום.</p>
+      </div>
+
+      <div class="pad faq" id="faq">
+        <h2>שאלות נפוצות</h2>
+        <details><summary>כמה זמן נמשך מפגש?</summary><p>המפגש הראשון נמשך כשעה וחצי, כי הוא מתחיל בשיחה קצרה. המפגשים הבאים נמשכים כשעה.</p></details>
+        <details><summary>איפה זה?</summary><p>המפגשים האישיים והזוגיים מתקיימים בחדר שלי ברמת גן, והכתובת המלאה מגיעה עם אישור הקביעה. ערבים קבוצתיים ומפגשי צוות יכולים להתקיים גם אצלכם.</p></details>
+        <!-- [[למלא: חניה ליד החדר, אם שחף רוצה לציין]] -->
+        <details><summary>צריך להביא משהו?</summary><p>רק לבוא בלבוש נוח, בלי ברזלים, כפתורים או רוכסנים.</p></details>
+        <details><summary>מה אם נרדמים באמצע?</summary><p>זה קורה לפעמים, וזה בסדר גמור.</p></details>
+        <details><summary>האם יש מגע?</summary><p>כל מגע נעשה רק בהסכמתכם, ואפשר לבחור מפגש בלי מגע בכלל. נדבר על זה מראש בשיחה הקצרה. במפגש הזוגי העבודה נשארת ברובד העוטף.</p></details>
+        <details><summary>אף פעם לא ניסיתי משהו כזה. זה מתאים לי?</summary><p>לא צריך שום ניסיון. מתחילים במפגש היכרות, ובשיחה הקצרה שבתחילתו נחליט יחד מה מתאים לכם.</p></details>
+        <details><summary>מה ההבדל בין מפגש אישי לקבוצה?</summary><p>במפגש האישי הכול מותאם לכם, ואפשר לעבוד גם עם קערות על הגוף. בקבוצה כולם שוכבים יחד, והצליל עוטף את כל החדר.</p></details>
+        <details><summary>ואם צריך לבטל?</summary><p>אפשר לבטל בקלות בקישור שמגיע במייל האישור, או לכתוב לי בוואטסאפ.</p></details>
+        <!-- [[למלא: מדיניות ביטול, אם יש (למשל עד כמה זמן לפני)]] -->
+        <details><summary>יש מצבים שבהם צריך לבדוק קודם?</summary><p>המפגשים מיועדים לגילאי 18 ומעלה. יש קוצב לב, שתלים מתכתיים או היריון? ספרו לי לפני שקובעים, ונבדוק יחד.</p></details>
+      </div>
 
       <div class="not-sure">
         <p>לא בטוחים מה מתאים? נחליט יחד בשיחה הראשונה.</p>
@@ -578,8 +688,8 @@
         </div>
         <div class="choice">
           <h3>אמבט צלילים בקבוצה</h3>
-          <p>הערבים הקבוצתיים נקבעים מראש. כתבו לי ואעדכן על הערב הבא.</p>
-          <button class="btn btn-secondary" type="button" data-wa="group"><svg><use href="#i-chat"/></svg>להרשמה בוואטסאפ</button>
+          <p>ערב לקבוצה שלכם, אצלי או אצלכם: ערב של בנות, ערב של חברים וחברות, מה שרוצים. כתבו לי, ונתאם מועד ומחיר לפי גודל הקבוצה והמיקום.</p>
+          <button class="btn btn-secondary" type="button" data-wa="group"><svg><use href="#i-chat"/></svg>לתיאום בוואטסאפ</button>
         </div>
         <div class="choice">
           <h3>סדרה, צוות או שובר מתנה</h3>
@@ -588,6 +698,9 @@
         </div>
       </div>
       <div class="pad notes">
+        <div><svg><use href="#i-info"/></svg><span>המפגש הראשון נמשך כשעה וחצי, והמפגשים הבאים כשעה.</span></div>
+        <div><svg><use href="#i-info"/></svg><span>כל מגע נעשה רק בהסכמתכם, ואפשר לבחור מפגש בלי מגע בכלל. נדבר על זה מראש בשיחה הקצרה.</span></div>
+        <div><svg><use href="#i-info"/></svg><span>התשלום במפגש אישי וזוגי בדאנה, כל אחד ככל יכולתו. <button class="link-btn" type="button" data-go="treat" data-anchor="pay">פרטים</button></span></div>
         <div><svg><use href="#i-info"/></svg><span>המפגשים מיועדים לגילאי 18 ומעלה.</span></div>
         <div><svg><use href="#i-info"/></svg><span>יש קוצב לב, שתלים מתכתיים או היריון? ספרו לי לפני שקובעים, ונבדוק יחד.</span></div>
         <div><svg><use href="#i-info"/></svg><span>בואו בלבוש נוח, בלי ברזלים, כפתורים או רוכסנים.</span></div>
@@ -618,7 +731,7 @@
   var WA_TEXT = {
     gift: 'היי שחף, אשמח לשמוע על שובר מתנה',
     series: 'היי שחף, אשמח לתאם סדרה של 4 מפגשים',
-    group: 'היי שחף, אשמח להירשם לאמבט הצלילים הקבוצתי הבא',
+    group: 'היי שחף, אשמח לתאם ערב צלילים לקבוצה',
     team: 'היי שחף, אשמח לתאם מפגש צלילים לצוות',
     ask: 'היי שחף, יש לי שאלה על המפגשים',
     book: 'היי שחף, אשמח למצוא מועד למפגש'
@@ -930,9 +1043,15 @@
     });
   }
 
+  // נקודת החיבור למדידה. היום לא שולחת דבר. לחיבור Analytics: למשל gtag('event', name, { label: label }).
+  function track(name, label) { /* אין מעקב כרגע */ }
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go],[data-wa]');
     if (!t) return;
+    if (t.hasAttribute('data-wa')) track('whatsapp', t.getAttribute('data-wa'));
+    else if (t.getAttribute('data-go') === 'book') track('book_open', t.getAttribute('data-tx') || t.getAttribute('data-type') || '');
+    if (t.tagName === 'A') e.preventDefault(); // תגיות-קישור למסך אחר: הניווט נעשה ב-go()
     if (t.getAttribute('data-go') === 'book') {
       // כפתור מטיפול מסוים בוחר אותו; כפתור כללי לא מוחק בחירה שכבר נעשתה
       if (t.hasAttribute('data-tx')) { setTx(t.getAttribute('data-tx')); setType('אישי'); }
@@ -955,7 +1074,7 @@
 
   // ניתוב לפי כתובת (#treat, #personal וכו׳)
   var h = (location.hash || '').replace('#', '');
-  var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team'];
+  var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team', 'pay', 'faq'];
   var tq = /[?&]t=([a-z0-9]+)/.exec(location.search); // קישורים ישנים עם ?t=<טיפול>
   if (tq && TX[tq[1]]) { setTx(tq[1]); if (!h) h = 'book'; }
   if (h.indexOf('cancel') === 0) {
