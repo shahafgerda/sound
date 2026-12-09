@@ -259,6 +259,8 @@
   .tx .n.dot { width: 9px; height: 9px; min-width: 0; border-radius: 50%; background: var(--a400); margin: 9px 6px 0; }
   .tx .nm { display: block; font-size: 19px; font-weight: 500; line-height: 1.3; }
   .tx .ln { display: block; font-size: 16px; color: var(--n800); line-height: 1.55; margin-top: 2px; }
+  .tx .term { display: block; font-size: 13.5px; color: var(--a700); font-style: italic; margin-top: 4px; }
+  .terms-note { font-size: 15px; color: var(--n800); }
   .tx .go { font-size: 14px; color: var(--a700); white-space: nowrap; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
   .tx .go svg { width: 16px; height: 16px; }
   .tx:hover .nm { color: var(--a700); }
@@ -569,23 +571,25 @@
           <p class="body">המפגש הראשון הוא גם מפגש ההיכרות שלנו: מתחילים בשיחה קצרה, ולכן הוא ארוך יותר.</p>
           <div class="info-box"><svg aria-hidden="true"><use href="#i-info"/></svg><span>אין מגע במפגשים. במידת היכולת שלכם אניח עליכם קערות, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה.</span></div>
 
+          <p class="body terms-note">את השמות המסורתיים של עבודת הצליל, כמו הילה וצ׳אקרות, אני מביאה כמפה. לא צריך להאמין בהם כדי שזה יעבוד.</p>
+
           <div class="track" id="yesod">
             <div class="track-head"><h3>סדרת היסוד</h3><span class="tag accent">ארבעה מפגשים · מומלץ להתחיל כאן</span></div>
-            <button class="tx" type="button" data-go="book" data-tx="t1"><span class="n">1</span><span><span class="nm">אמנות ההקשבה</span><span class="ln">ההיכרות עם הקערות: הרפיה עמוקה, והקשבה לכל צליל מהבסיס ועד הכתר, בלי מאמץ ובלי להירדם.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="t2"><span class="n">2</span><span><span class="nm">ניקוי והרחבת ההילה</span><span class="ln">לפני שנכנסים פנימה מנקים את המעטפת: הצלילים נעים סביב הגוף ומפנים את מה שנאסף מבחוץ.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
+            <button class="tx" type="button" data-go="book" data-tx="t1"><span class="n">1</span><span><span class="nm">אמנות ההקשבה</span><span class="ln">ההיכרות עם הקערות: הגוף לומד להרפות עמוק ולהקשיב לכל צליל, בלי מאמץ ובלי להירדם.</span><span class="term">מהבסיס ועד הכתר</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
+            <button class="tx" type="button" data-go="book" data-tx="t2"><span class="n">2</span><span><span class="nm">להוריד את העומס שנאסף מבחוץ</span><span class="ln">הצלילים נעים סביב הגוף ומפנים את מה שהצטבר ביום, לפני שנכנסים פנימה.</span><span class="term">ניקוי והרחבת ההילה</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
             <button class="tx" type="button" data-go="book" data-tx="t3"><span class="n">3</span><span><span class="nm">הדהוד פנימי ומרחב</span><span class="ln">הצליל עובר מהאוזניים אל תוך הגוף, ובסוף נשארים בדממה ארוכה שבה הכול מתיישב.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="t4"><span class="n">4</span><span><span class="nm">ניקוי ואיזון צ׳אקרות</span><span class="ln">המפגש שבו הקערות פוגשות את הגוף ישירות, ורטט עובר דרך כל אחד ממרכזי האנרגיה.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
+            <button class="tx" type="button" data-go="book" data-tx="t4"><span class="n">4</span><span><span class="nm">רטט שעובר בכל הגוף</span><span class="ln">הקערות מונחות על הגוף, והרטט עובר מהאגן ועד הראש.</span><span class="term">ניקוי ואיזון צ׳אקרות</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
           </div>
 
           <div class="track" id="advanced">
             <div class="track-head"><h3>טיפולים מתקדמים</h3><span class="tag outline">מהמפגש החמישי, בכל סדר</span></div>
             <p>אחרי סדרת היסוד בוחרים בכל פעם את מה שמתאים לתקופה.</p>
-            <button class="tx" type="button" data-go="book" data-tx="roots"><span class="n dot" aria-hidden="true"></span><span><span class="nm">שורשים והתקרקעות</span><span class="ln">עבודה על צ׳אקרת הבסיס עם גונגים עמוקים, לתחושת יציבות וקרקע מתחת לרגליים.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
+            <button class="tx" type="button" data-go="book" data-tx="roots"><span class="n dot" aria-hidden="true"></span><span><span class="nm">יציבות וקרקע מתחת לרגליים</span><span class="ln">גונגים עמוקים שמרגישים בבטן וברגליים, לימים שבהם הכול מתנדנד.</span><span class="term">שורשים והתקרקעות · צ׳אקרת הבסיס</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
             <button class="tx" type="button" data-go="book" data-tx="storm"><span class="n dot" aria-hidden="true"></span><span><span class="nm">הכלת השקט בתוך הסערה</span><span class="ln">לתקופות של לחץ והצפה: קצב איטי מאוד, שמיכה כבדה, המהום שקט וגונג רך, כדי למצוא את השקט שבמרכז.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
             <button class="tx" type="button" data-go="book" data-tx="water"><span class="n dot" aria-hidden="true"></span><span><span class="nm">המסה וריכוך: עבודת מים</span><span class="ln">לנוקשות ולתחושת תקיעות: צליל רציף כמו מים חמימים, וקערה שמונחת ומחליקה על הגוף.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
             <button class="tx" type="button" data-go="book" data-tx="flight"><span class="n dot" aria-hidden="true"></span><span><span class="nm">מעוף, השראה והגשמה</span><span class="ln">לצומת או לחלום שמחכה: קערות גבוהות ופעמוני רוח פותחים מרחב, ושואלים בשקט לאן הלב מבקש ללכת.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
             <button class="tx" type="button" data-go="book" data-tx="vast"><span class="n dot" aria-hidden="true"></span><span><span class="nm">טיפול ברטט ותנוחות יוגה</span><span class="ln">תנוחות יוגה משקמות ונתמכות, וקערות שמונחות על הגוף בכל תנוחה, לאורך כל עמוד השדרה.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
-            <button class="tx" type="button" data-go="book" data-tx="kundalini"><span class="n dot" aria-hidden="true"></span><span><span class="nm">ריפוי קונדליני</span><span class="ln">המפגש העמוק בסדרה: מנטרה וקצב הקשה לכל צ׳אקרה, ועבודה לאורך הציר המרכזי של הגוף.</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
+            <button class="tx" type="button" data-go="book" data-tx="kundalini"><span class="n dot" aria-hidden="true"></span><span><span class="nm">לאורך כל עמוד השדרה</span><span class="ln">קצב הקשה ומנטרה שעולים לאט לאורך הגב. המפגש העמוק בסדרה.</span><span class="term">ריפוי קונדליני</span></span><span class="go">לקביעה<svg><use href="#i-arrow"/></svg></span></button>
           </div>
 
           <div class="cta-stack">
@@ -826,11 +830,12 @@
   }
 
   // הטיפולים. המזהים זהים ל-TREATMENTS ב-Code.gs ובמערכת הקביעה (Index.html): שינוי שם או טיפול נעשה בשלושתם.
+  // השמות כאן הם שמות התצוגה באתר, בשפת הגוף (9.12.2026, הכרעת שחף), ושונים בכוונה מהשמות ב-Code.gs. לשרת עובר רק המזהה.
   var TX = {
-    t1: 'מפגש 1 · אמנות ההקשבה', t2: 'מפגש 2 · ניקוי והרחבת ההילה',
-    t3: 'מפגש 3 · הדהוד פנימי ומרחב', t4: 'מפגש 4 · ניקוי ואיזון צ׳אקרות',
-    roots: 'שורשים והתקרקעות', storm: 'הכלת השקט בתוך הסערה', water: 'המסה וריכוך: עבודת מים',
-    flight: 'מעוף, השראה והגשמה', vast: 'טיפול ברטט ותנוחות יוגה', kundalini: 'ריפוי קונדליני'
+    t1: 'מפגש 1 · אמנות ההקשבה', t2: 'מפגש 2 · להוריד את העומס שנאסף מבחוץ',
+    t3: 'מפגש 3 · הדהוד פנימי ומרחב', t4: 'מפגש 4 · רטט שעובר בכל הגוף',
+    roots: 'יציבות וקרקע מתחת לרגליים', storm: 'הכלת השקט בתוך הסערה', water: 'המסה וריכוך: עבודת מים',
+    flight: 'מעוף, השראה והגשמה', vast: 'טיפול ברטט ותנוחות יוגה', kundalini: 'לאורך כל עמוד השדרה'
   };
   // ================= הקביעה =================
   // השרת: Apps Script בחשבון הפרטי (אתר-קביעת-מפגשים-שחף\Code.gs). האתר מדבר איתו ברקע, והמבקר לא עוזב את האתר.
