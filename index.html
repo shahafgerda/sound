@@ -148,7 +148,7 @@
   /* שלושת המשפטים יושבים זה על זה באותו תא, כדי שהגובה ייקבע לפי הארוך ושום דבר לא יקפוץ */
   .hero .rotor { display: grid; max-width: 30ch; }
   .hero .rotor p { grid-area: 1 / 1; margin: 0; font-size: 18px; line-height: 1.45; color: rgb(251 248 242 / .92); text-wrap: pretty;
-    opacity: 0; transform: translateY(6px); transition: opacity 1.6s ease, transform 1.6s ease; }
+    opacity: 0; transform: translateY(6px); transition: opacity 2.4s ease, transform 2.4s ease; }
   .hero .rotor p.on { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .hero .rotor p { transition: opacity .3s; transform: none; } }
   .lede { font-size: 19px; max-width: 28ch; text-wrap: pretty; }
@@ -1214,14 +1214,14 @@
   })();
 
   // ---------- שלושת המשפטים בפתיחה ----------
-  // מתחלפים כל 7 שניות בדעיכה איטית. עם הפחתת תנועה: נשאר המשפט הראשון.
+  // מתחלפים כל 12 שניות בדעיכה איטית. עם הפחתת תנועה: נשאר המשפט הראשון.
   (function () {
     var ps = document.querySelectorAll('#rotor p'), i = 0;
     if (ps.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     setInterval(function () {
       if (document.hidden) return;
       ps[i].classList.remove('on'); i = (i + 1) % ps.length; ps[i].classList.add('on');
-    }, 7000);
+    }, 12000);
   })();
 
   // ---------- רצף התמונות בדף הבית ----------
