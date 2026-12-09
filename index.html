@@ -588,7 +588,8 @@
           <p><b>מפגש אישי:</b> הסכום המומלץ בין 200 ל־300 ₪ למפגש.</p>
           <p><b>מפגש זוגי:</b> הסכום המומלץ בין 300 ל־400 ₪ לזוג.</p>
         </div>
-        <p>אם אין ביכולתכם לשלם סכום כזה כרגע, זה בסדר גמור. בואו בכל זאת.</p>
+        <p>התשלום מאפשר לי להמשיך לרכוש כלים חדשים, ואת אותם כלים אני מביאה גם לעבודה עם ילדים עם צרכים מיוחדים.</p>
+        <p>אם המחיר מונע מכם להגיע, <button class="link-btn" type="button" data-wa="ask">כתבו לי</button>. אף אחד לא יישאר בחוץ בגלל כסף.</p>
         <p>ערבים קבוצתיים ומפגשי צוות מתומחרים בשיחת טלפון, לפי גודל הקבוצה והמיקום.</p>
       </div>
 
@@ -887,7 +888,7 @@
   }
 
   function pickSlot(id, start, end) {
-    bk.picked = { id: id, start: start, end: end || start + 3600000 };
+    bk.picked = { id: id, start: start, end: end || start + 5400000 };
     renderSlots();
     $('bk-chosen-when').textContent = whenText(start);
     $('bk-err').textContent = '';
