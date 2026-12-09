@@ -121,18 +121,18 @@
   .cta-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   /* ---------- בית ---------- */
-  /* הפתיחה: עננים שנפתחים אל העמק, השאלה, שלושה משפטים מתחלפים, ועיגולי תהודה מתוך הפתח */
+  /* הפתיחה: עננים שנפתחים אל העמק וקרני שמש, השאלה, שלושה משפטים מתחלפים, ועיגולי תהודה מתוך הפתח */
   .hero {
     position: relative; overflow: hidden; isolation: isolate;
     min-height: min(78svh, 640px); display: flex; flex-direction: column; justify-content: flex-end;
     padding-block: 48px 26px; color: #fbf8f2;
-    background: #2a2236 url('assets/hero-clouds.jpg') 55% 50% / cover no-repeat;
+    background: #2a2236 url('assets/hero-clouds.jpg') 46% 50% / cover no-repeat;
   }
   .hero::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, oklch(0.22 0.04 300 / 0) 0%, oklch(0.22 0.04 300 / .38) 34%, oklch(0.2 0.045 300 / .9) 72%);
+    background: linear-gradient(180deg, oklch(0.24 0.03 270 / 0) 0%, oklch(0.24 0.03 270 / .2) 24%, oklch(0.22 0.035 285 / .55) 48%, oklch(0.2 0.045 300 / .9) 74%);
   }
-  .hero .rings { position: absolute; z-index: -1; inset-inline-start: 50%; top: 38%; width: 0; height: 0; pointer-events: none; }
+  .hero .rings { position: absolute; z-index: -1; inset-inline-start: 50%; top: 30%; width: 0; height: 0; pointer-events: none; }
   .hero .rings i {
     position: absolute; left: -180px; top: -180px; width: 360px; height: 360px; border-radius: 50%;
     border: 1px solid rgb(251 248 242 / .55); opacity: 0; transform: scale(.15);
@@ -141,9 +141,9 @@
   .hero .rings i:nth-child(2) { animation-delay: 3s; }
   .hero .rings i:nth-child(3) { animation-delay: 6s; }
   @keyframes ring { 0% { opacity: 0; transform: scale(.15); } 12% { opacity: .7; } 100% { opacity: 0; transform: scale(2.4); } }
-  .hero .kicker { font-size: 15px; letter-spacing: .08em; color: rgb(251 248 242 / .78); margin-bottom: 10px; }
+  .hero .kicker { font-size: 15px; letter-spacing: .08em; color: #fbf8f2; text-shadow: 0 1px 10px rgb(20 14 30 / .6); margin-bottom: 10px; }
   .hero h1 { font-size: clamp(44px, 12.5vw, 66px); line-height: 1; letter-spacing: -.01em; margin-bottom: 14px; text-shadow: 0 2px 18px rgb(20 14 30 / .35); }
-  .hero .q2 { font-family: var(--head); font-size: clamp(23px, 6.4vw, 30px); line-height: 1.25; max-width: 18ch; margin-bottom: 14px; color: #fbf8f2; }
+  .hero .q2 { font-family: var(--head); font-size: clamp(23px, 6.4vw, 30px); line-height: 1.25; max-width: 18ch; margin-bottom: 14px; color: #fbf8f2; text-shadow: 0 1px 14px rgb(20 14 30 / .45); }
   .hero .lede { color: rgb(251 248 242 / .9); }
   /* שלושת המשפטים יושבים זה על זה באותו תא, כדי שהגובה ייקבע לפי הארוך ושום דבר לא יקפוץ */
   .hero .rotor { display: grid; max-width: 30ch; }
