@@ -121,12 +121,38 @@
   .cta-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   /* ---------- בית ---------- */
-  .hero { padding-block: 22px 8px; }
-  .hero h1 { font-size: clamp(46px, 13vw, 64px); line-height: .98; letter-spacing: -.01em; margin-bottom: 18px; }
-  .hero h1 span { display: block; }
-  .hero h1 span:last-child { color: var(--a700); }
+  /* הפתיחה: הרים בערפל מנפאל (מהמצגת), השאלה, ועיגולי תהודה כמו צליל של קערה */
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: min(78svh, 640px); display: flex; flex-direction: column; justify-content: flex-end;
+    padding-block: 48px 26px; color: #fbf8f2;
+    background: #2a2236 url('assets/hero-mist.jpg') center 35% / cover no-repeat;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, oklch(0.22 0.04 300 / .25) 0%, oklch(0.22 0.04 300 / .55) 45%, oklch(0.2 0.045 300 / .9) 100%);
+  }
+  .hero .rings { position: absolute; z-index: -1; inset-inline-start: 50%; top: 34%; width: 0; height: 0; pointer-events: none; }
+  .hero .rings i {
+    position: absolute; left: -180px; top: -180px; width: 360px; height: 360px; border-radius: 50%;
+    border: 1px solid rgb(251 248 242 / .55); opacity: 0; transform: scale(.15);
+    animation: ring 9s cubic-bezier(.2,.6,.3,1) infinite;
+  }
+  .hero .rings i:nth-child(2) { animation-delay: 3s; }
+  .hero .rings i:nth-child(3) { animation-delay: 6s; }
+  @keyframes ring { 0% { opacity: 0; transform: scale(.15); } 12% { opacity: .7; } 100% { opacity: 0; transform: scale(2.4); } }
+  .hero .kicker { font-size: 15px; letter-spacing: .08em; color: rgb(251 248 242 / .78); margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(44px, 12.5vw, 66px); line-height: 1; letter-spacing: -.01em; margin-bottom: 14px; text-shadow: 0 2px 18px rgb(20 14 30 / .35); }
+  .hero .q2 { font-family: var(--head); font-size: clamp(23px, 6.4vw, 30px); line-height: 1.25; max-width: 18ch; margin-bottom: 14px; color: #fbf8f2; }
+  .hero .lede { color: rgb(251 248 242 / .9); }
   .lede { font-size: 19px; max-width: 28ch; text-wrap: pretty; }
-  .hero-cta { display: grid; gap: 4px; justify-items: center; margin-top: 20px; }
+  .hero-cta { display: grid; gap: 4px; justify-items: center; margin-top: 22px; }
+  .hero .btn-primary { background: #fbf8f2; color: var(--a800); }
+  .hero .btn-primary:hover { background: var(--a100); color: var(--a800); }
+  .hero .link-btn { color: #fbf8f2; }
+  .hero .link-btn:hover { color: var(--a200); }
+  .hero + .reel { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) { .hero .rings i { animation: none; opacity: 0; } .hero .rings i:first-child { opacity: .35; transform: scale(.8); } }
   .link-btn {
     all: unset; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center;
     font-size: 16px; color: var(--a700); text-decoration: underline; text-underline-offset: 4px;
@@ -438,8 +464,11 @@
     <!-- ================= בית ================= -->
     <section data-screen="home" aria-label="דף הבית">
       <div class="pad hero">
-        <h1><span>לנשום.</span><span>להקשיב.</span><span>לנוח.</span></h1>
-        <p class="lede">במפגש צלילים שוכבים ועוצמים עיניים, והקערות והגונגים עושים את השאר. מנוחה אמיתית, בלי עוד משימה.</p>
+        <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p class="kicker">לנשום · להקשיב · לנוח</p>
+        <h1>מתי נחת לאחרונה?</h1>
+        <p class="q2">אבל באמת נחת? נתת מנוחה למוח ולגוף שלך?</p>
+        <p class="lede">מפגש עם הצלילים יכול להביא אותך למנוחה אמיתית. שוכבים, עוצמים עיניים, והקערות והגונגים עושים את השאר.</p>
         <div class="hero-cta">
           <button class="btn btn-primary btn-block" type="button" data-go="book"><svg><use href="#i-calendar"/></svg>לקביעת מפגש</button>
           <button class="link-btn" type="button" data-go="treat">מה יש במפגשים?</button>
@@ -472,7 +501,8 @@
       <section class="pad fit" aria-labelledby="fit-h">
         <h2 id="fit-h">למי זה מתאים</h2>
         <ul>
-          <li>כשהראש לא מפסיק לרוץ, גם בלילה</li>
+          <li>לאנשים שרוצים למצוא את השקט, וללמוד הגדרה חדשה לשקט</li>
+          <li>כשהראש לא מפסיק לחשוב, גם בלילה</li>
           <li>כשאין רגע אחד ביום שהוא רק שלכם</li>
           <li>כשהגוף עייף, והמנוחה הרגילה לא מספיקה</li>
           <li>לאנשי חינוך וטיפול, שנותנים כל היום</li>
