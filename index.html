@@ -121,18 +121,18 @@
   .cta-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   /* ---------- בית ---------- */
-  /* הפתיחה: הרים בערפל מנפאל (מהמצגת), השאלה, ועיגולי תהודה כמו צליל של קערה */
+  /* הפתיחה: הגונגים והקערות בחדר, השאלה, שלושה משפטים מתחלפים, ועיגולי תהודה שיוצאים מהגונג הגדול */
   .hero {
     position: relative; overflow: hidden; isolation: isolate;
     min-height: min(78svh, 640px); display: flex; flex-direction: column; justify-content: flex-end;
     padding-block: 48px 26px; color: #fbf8f2;
-    background: #2a2236 url('assets/hero-mist.jpg') center 35% / cover no-repeat;
+    background: #2a2236 url('assets/shahaf-playing.jpg') center 30% / cover no-repeat;
   }
   .hero::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, oklch(0.22 0.04 300 / .25) 0%, oklch(0.22 0.04 300 / .55) 45%, oklch(0.2 0.045 300 / .9) 100%);
+    background: linear-gradient(180deg, oklch(0.22 0.04 300 / .15) 0%, oklch(0.22 0.04 300 / .5) 42%, oklch(0.2 0.045 300 / .93) 78%);
   }
-  .hero .rings { position: absolute; z-index: -1; inset-inline-start: 50%; top: 34%; width: 0; height: 0; pointer-events: none; }
+  .hero .rings { position: absolute; z-index: -1; inset-inline-start: 50%; top: 24%; width: 0; height: 0; pointer-events: none; }
   .hero .rings i {
     position: absolute; left: -180px; top: -180px; width: 360px; height: 360px; border-radius: 50%;
     border: 1px solid rgb(251 248 242 / .55); opacity: 0; transform: scale(.15);
@@ -145,6 +145,12 @@
   .hero h1 { font-size: clamp(44px, 12.5vw, 66px); line-height: 1; letter-spacing: -.01em; margin-bottom: 14px; text-shadow: 0 2px 18px rgb(20 14 30 / .35); }
   .hero .q2 { font-family: var(--head); font-size: clamp(23px, 6.4vw, 30px); line-height: 1.25; max-width: 18ch; margin-bottom: 14px; color: #fbf8f2; }
   .hero .lede { color: rgb(251 248 242 / .9); }
+  /* שלושת המשפטים יושבים זה על זה באותו תא, כדי שהגובה ייקבע לפי הארוך ושום דבר לא יקפוץ */
+  .hero .rotor { display: grid; max-width: 30ch; }
+  .hero .rotor p { grid-area: 1 / 1; margin: 0; font-size: 18px; line-height: 1.45; color: rgb(251 248 242 / .92); text-wrap: pretty;
+    opacity: 0; transform: translateY(6px); transition: opacity 1.6s ease, transform 1.6s ease; }
+  .hero .rotor p.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .hero .rotor p { transition: opacity .3s; transform: none; } }
   .lede { font-size: 19px; max-width: 28ch; text-wrap: pretty; }
   .hero-cta { display: grid; gap: 4px; justify-items: center; margin-top: 22px; }
   .hero .btn-primary { background: #fbf8f2; color: var(--a800); }
@@ -202,6 +208,9 @@
 
   /* למי זה מתאים */
   .fit { padding-block: 30px 4px; }
+  .why { padding-block: 30px 0; }
+  .why h2 { font-size: 30px; line-height: 1.15; margin-bottom: 12px; }
+  .why p { font-size: 18px; color: var(--n800); max-width: 34ch; text-wrap: pretty; }
   .fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .fit li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 18px; color: var(--n800); max-width: 34ch; }
   .fit li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--a400); margin-top: 11px; }
@@ -470,7 +479,11 @@
         <p class="kicker">לנשום · להקשיב · לנוח</p>
         <h1>מתי נחת לאחרונה?</h1>
         <p class="q2">אבל באמת נחת? נתת מנוחה למוח ולגוף שלך?</p>
-        <p class="lede">מפגש עם הצלילים יכול להביא אותך למנוחה אמיתית. שוכבים, עוצמים עיניים, והקערות והגונגים עושים את השאר.</p>
+        <div class="rotor" id="rotor" aria-live="off">
+          <p class="on">בואו לעצור לרגע את המרוץ, לנשום עמוק ולתת לצלילים לעשות את העבודה: מפגש של שקט ורוגע שעוזר לגוף ולראש לשחרר מתחים ולהיטען מחדש.</p>
+          <p>הצלילים המרגיעים מורידים את הווליום של הרעש והלחץ היומיומי, מרגיעים את מערכת העצבים ומאפשרים לגוף לחזור לאיזון הטבעי שלו, בקלות וללא מאמץ.</p>
+          <p>מרחב בטוח ונעים שבו פשוט שוכבים, מקשיבים ומרפים, ונותנים לתחושת השלווה להחליף את העומס, העייפות והדאגות.</p>
+        </div>
         <div class="hero-cta">
           <button class="btn btn-primary btn-block" type="button" data-go="book"><svg><use href="#i-calendar"/></svg>לקביעת מפגש</button>
           <button class="link-btn" type="button" data-go="treat">מה יש במפגשים?</button>
@@ -479,14 +492,13 @@
 
       <figure class="reel" id="reel" aria-roledescription="רצף תמונות" aria-label="איך נראה מפגש צלילים">
         <div class="frames">
-          <img class="on" src="assets/shahaf-playing.jpg" alt="החדר ברמת גן: קערות וגונגים מחכים" width="960" height="1200" style="object-position:50% 55%">
-          <img src="assets/personal.jpg" alt="אדם שוכב מכוסה בשמיכה בין הקערות" width="1200" height="900" loading="lazy">
+          <img class="on" src="assets/personal.jpg" alt="אדם שוכב מכוסה בשמיכה בין הקערות" width="1200" height="900">
           <img src="assets/couple.jpg" alt="שניים שוכבים זה לצד זה באור נרות" width="1200" height="900" loading="lazy">
           <img src="assets/group.jpg" alt="קבוצה שוכבת על מזרנים מול הקערות והגונגים" width="1200" height="900" loading="lazy">
         </div>
         <figcaption class="pad">
-          <span class="cap" aria-live="polite">הקערות והגונגים מחכים</span>
-          <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+          <span class="cap" aria-live="polite">שוכבים, מתכסים ועוצמים עיניים</span>
+          <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
         </figcaption>
       </figure>
 
@@ -498,6 +510,11 @@
           <figure class="tm"><blockquote>[[למלא: המלצה 2]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[סוג מפגש]]</figcaption></figure>
           <figure class="tm"><blockquote>[[למלא: המלצה 3]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[סוג מפגש]]</figcaption></figure>
         </div>
+      </section>
+
+      <section class="pad why" aria-labelledby="why-h">
+        <h2 id="why-h">למה זה עובד</h2>
+        <p>צלילי הקערות והגונגים בנויים משכבות רבות של גלי קול וצלילים עיליים, המצטברים זה על גבי זה, עד שהמוח החושב אינו מסוגל לנתח אותם. הוא מוותר, ונכנס למצב של מדיטציה ספונטנית.</p>
       </section>
 
       <section class="pad fit" aria-labelledby="fit-h">
@@ -1169,6 +1186,17 @@
     check();
   })();
 
+  // ---------- שלושת המשפטים בפתיחה ----------
+  // מתחלפים כל 7 שניות בדעיכה איטית. עם הפחתת תנועה: נשאר המשפט הראשון.
+  (function () {
+    var ps = document.querySelectorAll('#rotor p'), i = 0;
+    if (ps.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    setInterval(function () {
+      if (document.hidden) return;
+      ps[i].classList.remove('on'); i = (i + 1) % ps.length; ps[i].classList.add('on');
+    }, 7000);
+  })();
+
   // ---------- רצף התמונות בדף הבית ----------
   // מתחלף כל 3.5 שניות, נעצר כשהלשונית מוסתרת או כשעוזבים את דף הבית. עם הפחתת תנועה: רק בלחיצה.
   (function () {
@@ -1176,7 +1204,7 @@
     var imgs = reel.querySelectorAll('img');
     var dots = reel.querySelectorAll('.dots i');
     var cap = reel.querySelector('.cap');
-    var CAPS = ['הקערות והגונגים מחכים', 'שוכבים, מתכסים ועוצמים עיניים', 'הצליל עוטף, לבד או בזוג', 'ולפעמים גם יחד, בקבוצה'];
+    var CAPS = ['שוכבים, מתכסים ועוצמים עיניים', 'הצליל עוטף, לבד או בזוג', 'ולפעמים גם יחד, בקבוצה'];
     var i = 0, timer = null;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function show(n) {
