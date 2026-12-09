@@ -121,18 +121,18 @@
   .cta-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   /* ---------- בית ---------- */
-  /* הפתיחה: הגונגים והקערות בחדר, השאלה, שלושה משפטים מתחלפים, ועיגולי תהודה שיוצאים מהגונג הגדול */
+  /* הפתיחה: עננים שנפתחים אל העמק, השאלה, שלושה משפטים מתחלפים, ועיגולי תהודה מתוך הפתח */
   .hero {
     position: relative; overflow: hidden; isolation: isolate;
     min-height: min(78svh, 640px); display: flex; flex-direction: column; justify-content: flex-end;
     padding-block: 48px 26px; color: #fbf8f2;
-    background: #2a2236 url('assets/shahaf-playing.jpg') center 30% / cover no-repeat;
+    background: #2a2236 url('assets/hero-clouds.jpg') 55% 50% / cover no-repeat;
   }
   .hero::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, oklch(0.22 0.04 300 / .15) 0%, oklch(0.22 0.04 300 / .5) 42%, oklch(0.2 0.045 300 / .93) 78%);
+    background: linear-gradient(180deg, oklch(0.22 0.04 300 / 0) 0%, oklch(0.22 0.04 300 / .38) 34%, oklch(0.2 0.045 300 / .9) 72%);
   }
-  .hero .rings { position: absolute; z-index: -1; inset-inline-start: 50%; top: 24%; width: 0; height: 0; pointer-events: none; }
+  .hero .rings { position: absolute; z-index: -1; inset-inline-start: 50%; top: 38%; width: 0; height: 0; pointer-events: none; }
   .hero .rings i {
     position: absolute; left: -180px; top: -180px; width: 360px; height: 360px; border-radius: 50%;
     border: 1px solid rgb(251 248 242 / .55); opacity: 0; transform: scale(.15);
