@@ -210,14 +210,7 @@
   .index .first { font-size: 15px; color: var(--n700); text-align: center; margin-top: -2px; }
 
   /* המלצות: גלילה אופקית בטלפון. מוסתר עד שיש המלצות אמיתיות */
-  .testimonials { padding-block: 30px 6px; }
-  .testimonials h2, .fit h2 { font-size: 30px; line-height: 1.15; margin-bottom: 14px; }
-  .tm-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
-  .tm-row::-webkit-scrollbar { display: none; }
-  .tm { flex: 0 0 82%; scroll-snap-align: start; margin: 0; padding: 20px 18px; background: var(--surface); border-radius: 4px; display: grid; gap: 12px; align-content: space-between; }
-  .tm blockquote { margin: 0; font-family: var(--head); font-size: 22px; line-height: 1.35; }
-  .tm figcaption { font-size: 14px; color: var(--n700); }
-  .tm figcaption b { font-weight: 500; color: var(--text); }
+  .fit h2 { font-size: 30px; line-height: 1.15; margin-bottom: 14px; }
 
   /* למי זה מתאים */
   .fit { padding-block: 30px 4px; }
@@ -599,15 +592,6 @@
         <button class="link-btn" type="button" data-go="about">עוד עליי ועל הדרך שלי</button>
       </section>
 
-      <!-- המלצות. מוסתר עד שיש 3 עד 5 המלצות אמיתיות, באישור לפרסם שם פרטי. כשממלאים: להסיר את hidden. אין להמציא המלצות. -->
-      <section class="pad testimonials" id="testimonials" aria-label="מה אומרים אחרי מפגש" hidden>
-        <h2>מה אומרים אחרי מפגש</h2>
-        <div class="tm-row">
-          <figure class="tm"><blockquote>[[למלא: המלצה 1, ציטוט עד 25 מילים]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[אישי/זוגי/קבוצה/צוות]]</figcaption></figure>
-          <figure class="tm"><blockquote>[[למלא: המלצה 2]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[סוג מפגש]]</figcaption></figure>
-          <figure class="tm"><blockquote>[[למלא: המלצה 3]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[סוג מפגש]]</figcaption></figure>
-        </div>
-      </section>
 
       <section class="pad why" aria-labelledby="why-h">
         <h2 id="why-h">למה זה עובד</h2>
@@ -771,11 +755,12 @@
         <img src="assets/group.jpg" alt="אמבט צלילים בקבוצה: משתתפים שוכבים על מזרנים מול הקערות והגונגים" loading="lazy" width="1200" height="900">
         <div class="inner">
           <h2>אמבט צלילים בקבוצה</h2>
-          <div class="title-row"><span class="tag accent">אצלי או אצלך</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">המחיר בטלפון, לפי גודל הקבוצה והמיקום</a></div>
+          <div class="title-row"><span class="tag accent">אצלי או אצלך</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">החל מ־1,500 ₪</a></div>
           <p class="body">ערב צלילים לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. בשכיבה או בישיבה, לפי מה שנוח לכל אחד, עוצמים עיניים והחדר כולו מתמלא צליל. דרך רכה להכיר.</p>
           <p class="body">אפשר לבחור לערב נושא אחד מתוך הטיפולים, למשל:</p>
           <div class="themes"><span class="tag accent">שורשים והתקרקעות</span><span class="tag accent">הכלת השקט בתוך הסערה</span><span class="tag accent">המסה וריכוך</span><span class="tag accent">מעוף, השראה והגשמה</span></div>
           <p class="body">וכל ערב נבנה לפי מה שהקבוצה צריכה: ערב יום הולדת עם כוונה לשנה החדשה, ערב שמסכם תקופה, או ערב שכולו מנוחה. נתכנן אותו יחד בשיחה קצרה.</p>
+          <p class="body"><b>מחיר:</b> החל מ־1,500 ₪. המחיר הסופי תלוי במספר המשתתפים, במיקום ובצורך בהגברה.</p>
           <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-wa="group">לתיאום ערב לקבוצה</button></div>
         </div>
       </article>
@@ -878,7 +863,7 @@
           <li>אם הסכום לא מתאפשר לך כרגע, <button class="link-btn" type="button" data-wa="ask">אפשר לכתוב לי</button> ונמצא יחד סכום שמתאים. בלי הסברים ובלי שאלות.</li>
           <li>ואם גם לך יש עשייה טובה למען הקהילה, אשמח לשמוע. זה המעגל שאני רוצה לבנות כאן.</li>
         </ul>
-        <p>מפגש צוות החל מ־1,500 ₪. ערבים קבוצתיים ומפגשי צוות מתומחרים סופית בשיחת טלפון, לפי גודל הקבוצה והמיקום.</p>
+        <p><b>ערב לקבוצה ומפגש צוות:</b> החל מ־1,500 ₪. המחיר הסופי נקבע בשיחה קצרה, לפי מספר המשתתפים, המיקום והצורך בהגברה.</p>
       </div>
 
       <div class="pad faq" id="faq">
@@ -903,6 +888,7 @@
 
       <div class="not-sure">
         <p>עוד לא ברור מה מתאים? נחליט יחד בשיחה הראשונה.</p>
+        <button class="btn btn-primary" type="button" data-go="book"><svg><use href="#i-calendar"/></svg>לקביעת מפגש</button>
         <button class="btn btn-secondary" type="button" data-wa="ask"><svg><use href="#i-chat"/></svg>לשאול בוואטסאפ</button>
       </div>
     </section>
@@ -1001,7 +987,7 @@
         </div>
         <div class="choice">
           <h3>אמבט צלילים בקבוצה</h3>
-          <p>ערב לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. אפשר לכתוב לי, ונתאם מועד ומחיר לפי גודל הקבוצה והמיקום.</p>
+          <p>ערב לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. החל מ־1,500 ₪. אפשר לכתוב לי, ונתאם מועד ומחיר לפי גודל הקבוצה והמיקום.</p>
           <button class="btn btn-secondary" type="button" data-wa="group"><svg><use href="#i-chat"/></svg>לתיאום בוואטסאפ</button>
         </div>
         <div class="choice">
