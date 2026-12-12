@@ -316,6 +316,7 @@
   .pay .amt b { font-weight: 500; color: var(--text); }
   .pay-list { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 6px; color: var(--n800); max-width: 38ch; }
   .pay-list li::marker { color: var(--accent); }
+  .pay-list .link-btn { display: inline; min-height: 0; font-size: inherit; } /* קישור בתוך משפט, בלי שבירת שורה */
   .faq { padding-block: 34px 4px; }
   /* שובר מתנה: כרטיס שובר עם הלוגו, סרט ופפיון */
   .voucher { --cu: oklch(0.66 0.08 55); position: relative; margin: 0 20px; padding: 26px 64px 24px 24px; border-radius: 10px; background: radial-gradient(120% 90% at 50% 0%, #fffdf8 0%, #f6f0e5 70%, #efe6d6 100%); box-shadow: 0 16px 32px oklch(0.25 0.025 300 / .18), 0 2px 6px oklch(0.25 0.025 300 / .08); display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; overflow: hidden; isolation: isolate; }
@@ -435,7 +436,7 @@
   }
   .bk-day .w { display: block; font-size: 14px; color: var(--n700); }
   .bk-day .d { display: block; font-family: var(--head); font-size: 22px; }
-  .bk-day .c { display: block; font-size: 12px; color: var(--n500); }
+  .bk-day .c { display: block; font-size: 12px; color: var(--n700); }
   .bk-day:hover { border-color: var(--a400); }
   .bk-day[aria-pressed="true"] { border-color: var(--accent); background: var(--a100); }
   .bk-day[aria-pressed="true"] .c { color: var(--a700); }
@@ -446,7 +447,7 @@
     border: 1px solid var(--divider); border-radius: 4px; display: grid; align-content: center; line-height: 1.2;
   }
   .bk-slot .t { font-size: 20px; font-variant-numeric: tabular-nums; }
-  .bk-slot .e { font-size: 12px; color: var(--n500); }
+  .bk-slot .e { font-size: 12px; color: var(--n700); }
   .bk-slot:hover { border-color: var(--a400); }
   .bk-slot[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
   .bk-slot[aria-pressed="true"] .e { color: var(--a200); }
@@ -584,7 +585,7 @@
           <img src="assets/group.jpg" alt="קבוצה שוכבת על מזרנים מול הקערות והגונגים" width="1200" height="900" loading="lazy">
         </div>
         <figcaption class="pad">
-          <span class="cap" aria-live="polite">שוכבים, מתכסים ועוצמים עיניים</span>
+          <span class="cap">שוכבים, מתכסים ועוצמים עיניים</span>
           <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
         </figcaption>
       </figure>
@@ -856,7 +857,7 @@
               <p class="bk-done-h">ההזמנה התקבלה 🤍</p>
               <p id="gf-done-msg"></p>
               <div class="gf-pay" id="gf-pay"></div>
-              <p class="bk-fine">יש שאלה? <button class="link-btn" type="button" data-wa="gift_personal">אפשר לכתוב לי בוואטסאפ</button></p>
+              <p class="bk-fine">יש שאלה? <button class="link-btn" type="button" data-wa="gift_personal" id="gf-wa">אפשר לכתוב לי בוואטסאפ</button></p>
             </div>
           </div>
         </div>
@@ -1017,7 +1018,7 @@
       <div class="pad notes">
         <div><svg><use href="#i-info"/></svg><span>המפגש הראשון נמשך כשעה וחצי, והמפגשים הבאים כשעה.</span></div>
         <div><svg><use href="#i-info"/></svg><span>אין מגע במפגשים. אם נוח לך, אניח קערות על הגוף, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה.</span></div>
-        <div><svg><use href="#i-info"/></svg><span>מפגש אישי 300 ₪, מפגש זוגי 450 ₪ לזוג.<button class="link-btn" type="button" data-go="treat" data-anchor="pay">פרטים</button></span></div>
+        <div><svg><use href="#i-info"/></svg><span>מפגש אישי 300 ₪, מפגש זוגי 450 ₪ לזוג. <button class="link-btn" type="button" data-go="treat" data-anchor="pay">פרטים</button></span></div>
         <div><svg><use href="#i-info"/></svg><span>המפגשים מיועדים לגילאי 18 ומעלה.</span></div>
         <div><svg><use href="#i-info"/></svg><span>יש קוצב לב, שתלים מתכתיים או היריון? חשוב לספר לי לפני שקובעים, ונבדוק יחד.</span></div>
         <div><svg><use href="#i-info"/></svg><span>כדאי להגיע בלבוש נוח, בלי ברזלים, כפתורים או רוכסנים.</span></div>
@@ -1053,7 +1054,7 @@
     group: 'היי שחף, אשמח לתאם ערב צלילים לקבוצה',
     team: 'היי שחף, אשמח לתאם מפגש צלילים לצוות',
     ask: 'היי שחף, יש לי שאלה על המפגשים',
-    cancel: 'היי שחף, אני צריך/ה לבטל או להזיז את המפגש שלי',
+    cancel: 'היי שחף, רציתי לבטל או להזיז את המפגש שלי',
     book: 'היי שחף, אשמח למצוא מועד למפגש'
   };
   var screens = document.querySelectorAll('[data-screen]');
@@ -1079,9 +1080,9 @@
     if (push !== false && location.hash !== '#' + (anchor || id)) { try { history.pushState(null, '', '#' + (anchor || id)); } catch (e) {} }
     if (anchor) {
       var el = document.getElementById(anchor);
-      if (el) { requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); }); return; }
+      if (el) { requestAnimationFrame(function () { el.scrollIntoView({ block: 'start', behavior: 'instant' }); }); return; }
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' }); // מסך חדש נפתח מלמעלה, בלי גלילה חלקה לאורך כל העמוד
   }
 
   // הטיפולים. המזהים זהים ל-TREATMENTS ב-Code.gs ובמערכת הקביעה (Index.html): שינוי שם או טיפול נעשה בשלושתם.
@@ -1471,6 +1472,7 @@
         $('gf-pay').innerHTML = '<b>נשאר רק לשלם ' + amount + ' ₪</b> בביט או בפייבוקס למספר <b dir="ltr">' + PAY_PHONE + '</b>, ' +
           'ולכתוב בהערה <b>שובר ' + r.order + '</b>.<br>כשהתשלום יתקבל אכין את השובר ואשלח אותו ' +
           { recipient: 'ישירות ל' + safeTo + ' במייל.', both: 'במייל, גם אליך וגם ל' + safeTo + '.', none: 'אליך בוואטסאפ.', buyer: 'אליך במייל.' }[gf.send];
+        $('gf-wa').setAttribute('data-wa', gf.type === 'couple' ? 'gift_couple' : 'gift_personal');
         $('gf-form').hidden = true; $('gf-done').hidden = false; $('gf-done').focus();
       })
       .catch(function (err) {
@@ -1507,6 +1509,8 @@
     setMenu(false);
   });
   menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  // לחיצה מחוץ לתפריט הפתוח סוגרת אותו
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   // ניתוב לפי כתובת (#treat, #personal וכו׳), גם בכניסה וגם בכפתור "חזרה"
