@@ -228,6 +228,19 @@
   .fit li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 18px; color: var(--n800); max-width: 34ch; }
   .fit li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--a400); margin-top: 11px; }
   .why p + p { margin-top: 12px; }
+  /* מה קורה בגוף ובראש */
+  .sci { padding-block: 30px 0; }
+  .sci h2 { font-size: 30px; line-height: 1.15; margin-bottom: 8px; }
+  .sci-lead { font-size: 17px; color: var(--n700); max-width: 36ch; margin-bottom: 14px; }
+  .sci-card { display: grid; gap: 8px; padding-block: 18px; border-top: 1px solid var(--divider); }
+  .sci-card:last-child { border-bottom: 1px solid var(--divider); }
+  .sci-research { background: var(--surface); border: 0; border-radius: 4px; padding: 20px 18px; margin-bottom: 8px; }
+  .sci-tag { font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--accent); }
+  .sci-card h3 { font-family: var(--head); font-size: 23px; line-height: 1.2; font-weight: 400; }
+  .sci-card p { font-size: 17px; color: var(--n800); max-width: 36ch; text-wrap: pretty; }
+  .sci-card .sci-honest { color: var(--text); font-weight: 500; }
+  .sci-card .sci-src { font-size: 13px; color: var(--n700); }
+  .sci-card .sci-src a { color: var(--accent); text-underline-offset: 2px; }
   .after .fine { margin-top: 12px; font-size: 14px; color: var(--n700); max-width: 38ch; }
   .notes .link-btn { min-height: 0; font-size: inherit; }
 
@@ -318,6 +331,10 @@
   .about-copy { display: grid; gap: 14px; padding-block: 18px 10px; }
   .about-copy h1 { font-size: 38px; line-height: 1.1; }
   .about-copy p { font-size: 18px; max-width: 36ch; }
+  .about-journey { padding-block: 30px 0; }
+  .about-journey h2 { font-size: 30px; line-height: 1.15; }
+  .about-journey .journey-steps { font-size: 16px; color: var(--accent); letter-spacing: .02em; margin-top: -6px; }
+  .journey-photo { margin-top: 20px; }
   .creds { display: grid; gap: 18px; padding-block: 24px; }
   .cred { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
   .cred svg { width: 26px; height: 26px; color: var(--accent); margin-top: 3px; }
@@ -543,6 +560,45 @@
         <p>הצלילים מורידים את הווליום של הרעש והלחץ היומיומי, ומאפשרים לגוף לחזור לאיזון הטבעי שלו, בקלות וללא מאמץ. מרחב בטוח ונעים שבו פשוט שוכבים, מקשיבים ומרפים, ונותנים לשלווה להחליף את העומס, העייפות והדאגות.</p>
       </section>
 
+      <!-- מה קורה בגוף ובראש: כל טענה כאן נבדקה מול מקור. לא להוסיף טענות בלי מחקר אמיתי
+           (לא "צליל מהיר פי 15 בגוף", לא גשר טקומה, לא "שעה = 6 שעות שינה", לא קערה↔צ'אקרה או גלי מוח כעובדה). -->
+      <section class="pad sci" aria-labelledby="sci-h">
+        <h2 id="sci-h">מה קורה בגוף ובראש</h2>
+        <p class="sci-lead">קצת מדע מאחורי הצליל: מה שכבר ידוע, ומה שעוד לא.</p>
+
+        <article class="sci-card sci-research">
+          <span class="sci-tag">מחקר</span>
+          <h3>מה המחקר מראה עד היום</h3>
+          <p>במחקר של Goldsby ועמיתיו (2017) השתתפו 62 אנשים במדיטציית קערות של כשעה. אחריה דיווחו על פחות מתח, כעס ועייפות, והירידה במתח הייתה גדולה יותר אצל מי שניסו בפעם הראשונה.</p>
+          <p>סקירה שיטתית של 14 מחקרים (2025) מצאה ירידה עקבית בחרדה, וסימנים ראשונים, עדיין לא אחידים, לרגיעה של הדופק.</p>
+          <p class="sci-honest">ובכנות: רוב המחקרים קטנים, וחלקם בלי קבוצת ביקורת. המחקר על קערות עוד צעיר.</p>
+          <p class="sci-src">מקורות: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5871151/" target="_blank" rel="noopener">Goldsby et al., 2017</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12385955/" target="_blank" rel="noopener">Lin, Yang &amp; Wang, 2025</a></p>
+        </article>
+
+        <article class="sci-card">
+          <span class="sci-tag">פיזיקה</span>
+          <h3>איך קערה שרה, ולמה מרגישים אותה בגוף</h3>
+          <p>מכה רכה מרעידה את דופן הקערה, והרטט יוצא לאוויר כגל קול. מעל צליל היסוד יש צלילים עיליים שדועכים לאט, ולכן הצליל נמשך כל כך הרבה זמן. כששני צלילים קרובים בתדר נפגשים, נוצר הגל האיטי שעולה ויורד, ה"גלגול" המוכר של הקערות.</p>
+          <p>זו גם תהודה: גוף שמכוון לתדר דומה מתחיל לרטוט כשהגל מגיע אליו, כמו מזלג קול שמתעורר ליד מזלג קול אחר. וכשהקערה מונחת על הגוף, הרטט עובר דרך העור. בעור יש חיישני מגע שרגישים במיוחד לרטט, ולכן את הצליל לא רק שומעים, גם מרגישים.</p>
+        </article>
+
+        <article class="sci-card">
+          <span class="sci-tag">קשב</span>
+          <h3>"מוח קוף" זה נורמלי</h3>
+          <p>במחקר שפורסם ב-Science, אנשים דיווחו שהמחשבות שלהם נודדות כמעט במחצית מהזמן. אז אם הראש קופץ ממחשבה למחשבה בתחילת המפגש, הכול בסדר.</p>
+          <p>מוח קוף, מוח פרפר, מיקוד רגוע ושקט פנימי הם תחנות בדרך, לא ציון. בכל פעם שהקשב חוזר לצליל ועוקב אחריו עד שהוא נעלם, הוא מתאמן בחזרה.</p>
+          <p class="sci-src">מקור: <a href="https://doi.org/10.1126/science.1192439" target="_blank" rel="noopener">Killingsworth &amp; Gilbert, 2010</a></p>
+        </article>
+
+        <article class="sci-card">
+          <span class="sci-tag">שקט</span>
+          <h3>הגדרה חדשה לשקט</h3>
+          <p>בניסוי מפורסם התבקשו אנשים לא לחשוב על דוב לבן, והדוב חזר אליהם שוב ושוב. ניסיון להשתיק מחשבות דווקא מחזק אותן.</p>
+          <p>לכן שקט, כמו שאני מלמדת אותו, הוא לא ראש ריק. המחשבות ממשיכות לעבור, ואפשר פשוט להפסיק להגיב להן.</p>
+          <p class="sci-src">מקור: <a href="https://doi.org/10.1037/0022-3514.53.1.5" target="_blank" rel="noopener">Wegner et al., 1987</a></p>
+        </article>
+      </section>
+
       <!-- מה מרגישים אחרי: חוויה שאנשים מתארים, לא הבטחה רפואית. לא להוסיף טענות כמו "מוריד לחץ דם" או "מרפא חרדה". -->
       <section class="pad fit after" aria-labelledby="after-h">
         <h2 id="after-h">מה אנשים מתארים אחרי מפגש</h2>
@@ -609,7 +665,7 @@
           <div class="track" id="yesod">
             <div class="track-head"><h3>סדרת היסוד</h3><span class="tag accent">ארבעה מפגשים · מומלץ להתחיל כאן</span></div>
             <p>ברכישת סדרה של 4 מפגשים: 1,020 ₪ במקום 1,200 (15% הנחה).</p>
-            <div class="tx" data-txid="t1"><span class="n">1</span><span><span class="nm">אמנות ההקשבה</span><span class="ln">ההיכרות עם הקערות: הגוף לומד להרפות עמוק ולהקשיב לכל צליל, בלי מאמץ ובלי להירדם.</span><span class="term">מהבסיס ועד הכתר</span></span></div>
+            <div class="tx" data-txid="t1"><span class="n">1</span><span><span class="nm">אמנות ההקשבה</span><span class="ln">ההיכרות עם הקערות: הגוף לומד להרפות עמוק ולהקשיב לכל צליל, בלי מאמץ ובלי להירדם. התרגול: 80% מהקשב הולכים אחרי הצליל עד שהוא נעלם, ו־20% לתחושות בגוף ולנשימה.</span><span class="term">מהבסיס ועד הכתר</span></span></div>
             <div class="tx" data-txid="t2"><span class="n">2</span><span><span class="nm">להוריד את העומס שנאסף מבחוץ</span><span class="ln">הצלילים נעים סביב הגוף ומפנים את מה שהצטבר ביום, לפני שנכנסים פנימה.</span><span class="term">ניקוי והרחבת ההילה</span></span></div>
             <div class="tx" data-txid="t3"><span class="n">3</span><span><span class="nm">הדהוד פנימי ומרחב</span><span class="ln">הצליל עובר מהאוזניים אל תוך הגוף, ובסוף נשארים בדממה ארוכה שבה הכול מתיישב.</span></span></div>
             <div class="tx" data-txid="t4"><span class="n">4</span><span><span class="nm">רטט שעובר בכל הגוף</span><span class="ln">הקערות מונחות על הגוף, והרטט עובר מהאגן ועד הראש.</span><span class="term">ניקוי ואיזון צ׳אקרות</span></span></div>
@@ -726,16 +782,23 @@
         <figure><img src="assets/bowls-shop.jpg" alt="שחף בוחרת קערות צליל בחנות בנפאל" loading="lazy" width="720" height="900"><figcaption>בוחרת קערות, קערה אחרי קערה</figcaption></figure>
       </div>
 
+      <div class="pad about-copy about-journey">
+        <h2>המסע שלי לנפאל</h2>
+        <p class="journey-steps">ללמוד · לחוות · להתנסות</p>
+        <p>רציתי ללמוד את עבודת הצליל במקום שבו היא חיה. בנפאל למדתי ב־Pragya Yoga School, חוויתי את הצלילים על הגוף שלי והתנסיתי בהם בעצמי, ובסוף הדרך קיבלתי שם את ההסמכה המורחבת.</p>
+        <p>שם גם בחרתי את הקערות שלי, אחת אחרי השנייה. והן נושאות איתן מסורת ארוכה: בפאטן, אחת הערים העתיקות של עמק קטמנדו, יש מסורת ארוכה של אומני מתכת. המסורת מספרת שכלי המתכת האלה התחילו את דרכם במטבח, ושכאשר נסיכה מנפאל נישאה למלך טיבט, היא הזמינה אחריה אומני מתכת מנפאל. כך, לפי הסיפור, עברה המלאכה לטיבט.</p>
+        <p>ועכשיו, מה שלמדתי שם מחכה לך כאן, ברמת גן.</p>
+      </div>
+      <figure class="photo-full journey-photo">
+        <img src="assets/certification.jpg" alt="שחף עם המורים שלה בטקס הסיום ב־Pragya Yoga School בנפאל, מחזיקים יחד את תעודת ההסמכה" loading="lazy" width="1080" height="1080">
+        <figcaption>טקס הסיום ב־Pragya Yoga School בנפאל, עם המורים שלי</figcaption>
+      </figure>
+
       <div class="pad creds">
         <div class="cred"><svg><use href="#i-cert"/></svg><div><b>הסמכה בטיפול בצלילים</b><span>ישראל</span></div></div>
         <div class="cred"><svg><use href="#i-mountains"/></svg><div><b>הסמכה מורחבת מהמקורות</b><span>Pragya Yoga School, נפאל</span></div></div>
         <div class="cred"><svg><use href="#i-ear"/></svg><div><b>26 שנה בעולם הטיפולי</b><span>עם ילדים, מבוגרים וצוותים, ו־7 שנות עבודה בסאונד הילינג.</span></div></div>
       </div>
-
-      <figure class="photo-full">
-        <img src="assets/certification.jpg" alt="טקס ההסמכה של שחף ב־Pragya Yoga School בנפאל" loading="lazy" width="1080" height="1080">
-        <figcaption>טקס ההסמכה בנפאל, Pragya Yoga School</figcaption>
-      </figure>
 
       <div class="pad about-cta"><button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button></div>
     </section>
