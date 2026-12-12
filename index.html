@@ -168,7 +168,7 @@
   .meet h2 .yrs { display: block; font-size: 54px; line-height: .95; color: var(--accent); font-variant-numeric: tabular-nums; }
   .meet p.txt { font-size: 18px; color: var(--n800); max-width: 36ch; text-wrap: pretty; margin-top: 12px; }
   .meet .link-btn { justify-self: start; }
-  .meet + .reel { margin-top: 22px; }
+  .reel + .meet { margin-top: 34px; } /* אחרי תמונות המפגשים: קודם עונים על "מה יש במפגשים", ואז ההיכרות */
   .link-btn {
     all: unset; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center;
     font-size: 16px; color: var(--a700); text-decoration: underline; text-underline-offset: 4px;
@@ -500,19 +500,10 @@
         </div>
         <p class="hero-me"><img src="assets/shahaf-face.jpg" alt="" width="160" height="160"><span><b>שחף</b>, מטפלת בצלילים · 26 שנה בעולם הטיפולי</span></p>
         <div class="hero-cta">
-          <button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first"><svg><use href="#i-calendar"/></svg>לקביעת מפגש ראשון</button>
+          <button class="btn btn-primary btn-block" type="button" data-go="book"><svg><use href="#i-calendar"/></svg>לקביעת מפגש</button>
           <button class="link-btn" type="button" data-go="treat">מה יש במפגשים?</button>
         </div>
       </div>
-
-      <!-- מי אני: התמונה והוותק גם בעמוד הבית. רק עובדות שכבר מופיעות בעמוד האודות. -->
-      <section class="pad meet" aria-labelledby="meet-h">
-        <img src="assets/shahaf-studio.jpg" alt="שחף יושבת בין הקערות והגונגים בחדר הטיפולים שלה" width="800" height="600" loading="lazy">
-        <p class="hi">נעים להכיר, אני שחף</p>
-        <h2 id="meet-h"><span class="yrs">26 שנה</span>בעולם הטיפולי</h2>
-        <p class="txt">עם ילדים ומבוגרים במצבים רגשיים מורכבים, ולצד צוותים שעושים את העבודה הזאת יום אחרי יום. וכבר 7 שנים אני עובדת בסאונד הילינג, עם הסמכה בארץ והסמכה מורחבת בנפאל.</p>
-        <button class="link-btn" type="button" data-go="about">עוד עליי ועל הדרך שלי</button>
-      </section>
 
       <figure class="reel" id="reel" aria-roledescription="רצף תמונות" aria-label="איך נראה מפגש צלילים">
         <div class="frames">
@@ -525,6 +516,15 @@
           <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
         </figcaption>
       </figure>
+
+      <!-- מי אני: התמונה והוותק גם בעמוד הבית, מיד אחרי תמונות המפגשים. רק עובדות שכבר מופיעות בעמוד האודות. -->
+      <section class="pad meet" aria-labelledby="meet-h">
+        <img src="assets/shahaf-studio.jpg" alt="שחף יושבת בין הקערות והגונגים בחדר הטיפולים שלה" width="800" height="600" loading="lazy">
+        <p class="hi">נעים להכיר, אני שחף</p>
+        <h2 id="meet-h"><span class="yrs">26 שנה</span>בעולם הטיפולי</h2>
+        <p class="txt">עם ילדים ומבוגרים במצבים רגשיים מורכבים, ולצד צוותים שעושים את העבודה הזאת יום אחרי יום. וכבר 7 שנים אני עובדת בסאונד הילינג, עם הסמכה בארץ והסמכה מורחבת בנפאל.</p>
+        <button class="link-btn" type="button" data-go="about">עוד עליי ועל הדרך שלי</button>
+      </section>
 
       <!-- המלצות. מוסתר עד שיש 3 עד 5 המלצות אמיתיות, באישור לפרסם שם פרטי. כשממלאים: להסיר את hidden. אין להמציא המלצות. -->
       <section class="pad testimonials" id="testimonials" aria-label="מה אומרים אחרי מפגש" hidden>
@@ -574,8 +574,8 @@
         <button class="offer" type="button" data-go="treat" data-anchor="group"><span class="num">03</span><span><span class="tt">אמבט צלילים בקבוצה</span><span class="sb">אצלי או אצלך: ערב בנות, ערב חברים</span></span><svg><use href="#i-arrow"/></svg></button>
         <button class="offer" type="button" data-go="treat" data-anchor="team"><span class="num">04</span><span><span class="tt">צוותים וארגונים</span><span class="sb">מפגש צלילים לצוות, אצלכם או אצלי</span></span><svg><use href="#i-arrow"/></svg></button>
         <div class="cta-stack">
-          <button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first">לקביעת מפגש ראשון</button>
-          <p class="first">כשעה וחצי, ומתחילים בשיחה קצרה. לא צריך לבחור טיפול מראש: את הדרך נבחר יחד.</p>
+          <button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button>
+          <p class="first">מפגש ראשון נמשך כשעה וחצי, ומתחילים בשיחה קצרה. לא צריך לבחור טיפול מראש: את הדרך נבחר יחד.</p>
           <p class="also">אפשר גם: <button class="link-btn" type="button" data-wa="series">סדרה של 4 מפגשים</button> · <button class="link-btn" type="button" data-wa="gift">שובר מתנה</button></p>
         </div>
       </div>
@@ -627,7 +627,7 @@
           </div>
 
           <div class="cta-stack">
-            <button class="btn btn-primary btn-block" type="button" data-go="book" data-type="אישי" data-visit="first">לקביעת מפגש ראשון</button>
+            <button class="btn btn-primary btn-block" type="button" data-go="book" data-type="אישי">לקביעת מפגש</button>
             <button class="btn btn-secondary btn-block" type="button" data-wa="series"><svg><use href="#i-stack"/></svg>לתיאום סדרה של 4 מפגשים</button>
           </div>
         </div>
@@ -737,7 +737,7 @@
         <figcaption>טקס ההסמכה בנפאל, Pragya Yoga School</figcaption>
       </figure>
 
-      <div class="pad about-cta"><button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first">לקביעת מפגש ראשון</button></div>
+      <div class="pad about-cta"><button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button></div>
     </section>
 
     <!-- ================= קביעה ================= -->
