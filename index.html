@@ -455,7 +455,7 @@
   .bk-chosen small { font-size: 13px; color: var(--a700); }
   .bk-chosen b { font-weight: 500; font-size: 18px; }
   .bk-f { display: grid; gap: 4px; }
-  .bk-f label { font-size: 15px; font-weight: 500; }
+  .bk-f label, .bk-f .bk-lbl { font-size: 15px; font-weight: 500; }
   .bk-opt { font-weight: 300; color: var(--n700); }
   .bk-f input, .bk-f textarea {
     font: inherit; font-size: 17px; color: var(--text); background: var(--bg); width: 100%;
@@ -930,6 +930,12 @@
               <div class="bk-f"><label for="bk-name">שם מלא</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="bk-name-e"><span class="bk-e" id="bk-name-e"></span></div>
               <div class="bk-f"><label for="bk-phone">טלפון</label><input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="050-0000000" dir="ltr" aria-describedby="bk-phone-e"><span class="bk-e" id="bk-phone-e"></span></div>
               <div class="bk-f"><label for="bk-email">אימייל <span class="bk-opt">(לאישור, להזמנה ליומן ולתזכורת)</span></label><input id="bk-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@email.com" dir="ltr" aria-describedby="bk-email-e"><span class="bk-e" id="bk-email-e"></span></div>
+              <div class="bk-f"><span class="bk-lbl" id="bk-pay-h">איך משלמים?</span>
+                <div class="bk-seg bk-seg-sm" role="group" aria-labelledby="bk-pay-h">
+                  <button type="button" data-bpay="pay" aria-pressed="true">ביט או פייבוקס</button>
+                  <button type="button" data-bpay="voucher" aria-pressed="false">יש לי שובר מתנה</button>
+                </div></div>
+              <div class="bk-f" id="bk-voucher-f" hidden><label for="bk-voucher">מספר השובר <span class="bk-opt">(כתוב על השובר, למשל SG-26-K7M4QX)</span></label><input id="bk-voucher" name="voucher" type="text" maxlength="20" placeholder="SG-26-XXXXXX" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="bk-voucher-e"><span class="bk-e" id="bk-voucher-e"></span></div>
               <div class="bk-f"><label for="bk-note">משהו שחשוב לך שאדע מראש <span class="bk-opt">(לא חובה)</span></label><textarea id="bk-note" name="note" maxlength="1000" rows="2" placeholder="למשל: זו הפעם הראשונה שלי"></textarea></div>
               <div class="bk-hp" aria-hidden="true"><label for="bk-website">אתר</label><input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
               <p class="bk-e bk-err" id="bk-err" role="alert"></p>
@@ -1046,7 +1052,7 @@
   var TZ = 'Asia/Jerusalem';
   var HE_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
   var $ = function (id) { return document.getElementById(id); };
-  var bk = { type: 'אישי', visit: 'first', tx: '', groups: {}, order: [], day: null, picked: null, loadedAt: 0, last: null };
+  var bk = { pay: 'pay', type: 'אישי', visit: 'first', tx: '', groups: {}, order: [], day: null, picked: null, loadedAt: 0, last: null };
 
   function fmtTime(ts) { return new Date(ts).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: TZ }); }
   function dayKey(ts) { return new Date(ts).toLocaleDateString('en-CA', { timeZone: TZ }); }
@@ -1089,6 +1095,16 @@
   }
   document.querySelectorAll('[data-btype]').forEach(function (b) {
     b.addEventListener('click', function () { setType(b.getAttribute('data-btype')); });
+  });
+  // תשלום או מימוש שובר. הקוד נבדק ידנית מול גיליון השוברים הפרטי, לא כאן.
+  function setPay(v) {
+    bk.pay = v;
+    document.querySelectorAll('[data-bpay]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bpay') === v)); });
+    $('bk-voucher-f').hidden = v !== 'voucher';
+    if (v === 'voucher') $('bk-voucher').focus(); else fieldErr('bk-voucher', '');
+  }
+  document.querySelectorAll('[data-bpay]').forEach(function (b) {
+    b.addEventListener('click', function () { setPay(b.getAttribute('data-bpay')); });
   });
   document.querySelectorAll('[data-bvisit]').forEach(function (b) {
     b.addEventListener('click', function () { setVisit(b.getAttribute('data-bvisit')); });
@@ -1209,6 +1225,13 @@
     check('bk-name', name ? '' : 'חסר שם.');
     check('bk-phone', !phone ? 'חסר מספר טלפון.' : (digits.length < 9 || digits.length > 15 ? 'המספר נראה חסר. אפשר לבדוק אותו רגע?' : ''));
     check('bk-email', !email ? 'חסרה כתובת אימייל. לשם יישלחו האישור והתזכורת.' : (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'כתובת האימייל נראית לא תקינה.' : ''));
+    var voucher = '';
+    if (bk.pay === 'voucher') {
+      var vc = $('bk-voucher').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      var vm = vc.match(/^([A-Z]{2})(\d{2})([A-Z0-9]{4,10})$/);
+      voucher = vm ? vm[1] + '-' + vm[2] + '-' + vm[3] : '';
+      check('bk-voucher', !vc ? 'חסר מספר השובר.' : (!vm ? 'המספר נראה לא שלם. הוא כתוב בתחתית השובר, למשל: SG-26-K7M4QX' : ''));
+    }
     $('bk-err').textContent = '';
     if (!ok) { $(first).focus(); return; }
 
@@ -1216,7 +1239,7 @@
     btn.disabled = true; btn.textContent = 'קובעת…';
     var picked = bk.picked;
     // השרת אינו יודע ראשון או המשך, ולכן זה נכתב בראש ההערה: כך זה מגיע ליומן, למייל לשחף וללוג
-    note = (bk.visit === 'first' ? 'מפגש ראשון' : 'מפגש המשך') + (note ? ' · ' + note.slice(0, 980) : '');
+    note = (bk.visit === 'first' ? 'מפגש ראשון' : 'מפגש המשך') + (voucher ? ' · 🎁 מימוש שובר ' + voucher : '') + (note ? ' · ' + note.slice(0, 950) : '');
     api('POST', '', {
       action: 'book', id: picked.id, start: picked.start, type: bk.type,
       treatment: txSent(), name: name, phone: phone, email: email, note: note,
@@ -1241,7 +1264,7 @@
       $('bk-flow').hidden = true; $('bk-done').hidden = false;
       $('bk-done').focus({ preventScroll: true });
       $('bk-done').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      $('bk-form').reset(); bk.picked = null; $('bk-form').hidden = true;
+      $('bk-form').reset(); setPay('pay'); bk.picked = null; $('bk-form').hidden = true;
       bk.loadedAt = 0; // המועד שנתפס ייעלם בטעינה הבאה
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'לקביעת המפגש';
