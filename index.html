@@ -329,6 +329,10 @@
   .facts li { padding: 10px 0; border-bottom: 1px solid var(--divider); color: var(--n800); font-size: 16px; }
   .facts li:first-child { border-top: 1px solid var(--divider); }
   .facts b { font-weight: 500; color: var(--text); }
+  .flow-h { font-size: 22px; line-height: 1.2; margin-top: 4px; }
+  .facts.flow { counter-reset: f; margin-bottom: 10px; }
+  .facts.flow li { counter-increment: f; display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
+  .facts.flow li::before { content: counter(f); color: var(--accent); font-size: 20px; line-height: 1.3; }
   .fill { background: oklch(0.93 0.12 95); color: var(--text); padding: 0 4px; border-radius: 3px; } /* [[למלא]]: חייב להתמלא לפני מיזוג */
   .gift-home { padding-block: 34px 10px; display: grid; gap: 12px; }
   .gift-home .voucher { margin: 0; }
@@ -755,6 +759,12 @@
           <h2>צוותים וארגונים</h2>
           <div class="title-row"><span class="tag accent">אצלכם או אצלי</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">החל מ־1,500 ₪</a></div>
           <p class="body">הפסקה אמיתית לצוות: מפגש צלילים משותף. מתאים לצוותי חינוך, טיפול וארגונים שנותנים הרבה כל היום.</p>
+          <h3 class="flow-h">מה קורה במפגש</h3>
+          <ol class="facts flow">
+            <li><span><b>שיחה קצרה על הצליל:</b> מהו טיפול בצלילים, מאיפה מגיעות הקערות ואיך מייצרים אותן, ומה קורה בגוף כשמקשיבים לצליל ומרגישים את הרטט.</span></li>
+            <li><span><b>גלי המוח:</b> נכיר את גלי המוח שמלווים אותנו ביום־יום, מהעירנות של גלי בטא ועד גלי תטא, שמופיעים ברגעים של הרפיה עמוקה, ונדבר על הדרך אל השקט.</span></li>
+            <li><span><b>התנסות:</b> כולם שוכבים, עוצמים עיניים, ונכנסים יחד לאמבט צלילים בקערות ובגונגים, כדי לחוות את הדרך הזאת בגוף.</span></li>
+          </ol>
           <ul class="facts">
             <li><b>משך המפגש:</b> כשעתיים</li>
             <li><b>מספר משתתפים:</b> מ־3 ועד 30</li>
