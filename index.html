@@ -210,14 +210,7 @@
   .index .first { font-size: 15px; color: var(--n700); text-align: center; margin-top: -2px; }
 
   /* המלצות: גלילה אופקית בטלפון. מוסתר עד שיש המלצות אמיתיות */
-  .testimonials { padding-block: 30px 6px; }
-  .testimonials h2, .fit h2 { font-size: 30px; line-height: 1.15; margin-bottom: 14px; }
-  .tm-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
-  .tm-row::-webkit-scrollbar { display: none; }
-  .tm { flex: 0 0 82%; scroll-snap-align: start; margin: 0; padding: 20px 18px; background: var(--surface); border-radius: 4px; display: grid; gap: 12px; align-content: space-between; }
-  .tm blockquote { margin: 0; font-family: var(--head); font-size: 22px; line-height: 1.35; }
-  .tm figcaption { font-size: 14px; color: var(--n700); }
-  .tm figcaption b { font-weight: 500; color: var(--text); }
+  .fit h2 { font-size: 30px; line-height: 1.15; margin-bottom: 14px; }
 
   /* למי זה מתאים */
   .fit { padding-block: 30px 4px; }
@@ -316,6 +309,7 @@
   .pay .amt b { font-weight: 500; color: var(--text); }
   .pay-list { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 6px; color: var(--n800); max-width: 38ch; }
   .pay-list li::marker { color: var(--accent); }
+  .pay-list .link-btn { display: inline; min-height: 0; font-size: inherit; } /* קישור בתוך משפט, בלי שבירת שורה */
   .faq { padding-block: 34px 4px; }
   /* שובר מתנה: כרטיס שובר עם הלוגו, סרט ופפיון */
   /* השובר הוא תמונה אחת (assets/voucher.webp), כי מצב כהה של Samsung Internet צובע מחדש כל רקע וטקסט ואי אפשר לבטל אותו מהאתר. תמונות הוא לא צובע. */
@@ -417,7 +411,7 @@
   }
   .bk-day .w { display: block; font-size: 14px; color: var(--n700); }
   .bk-day .d { display: block; font-family: var(--head); font-size: 22px; }
-  .bk-day .c { display: block; font-size: 12px; color: var(--n500); }
+  .bk-day .c { display: block; font-size: 12px; color: var(--n700); }
   .bk-day:hover { border-color: var(--a400); }
   .bk-day[aria-pressed="true"] { border-color: var(--accent); background: var(--a100); }
   .bk-day[aria-pressed="true"] .c { color: var(--a700); }
@@ -428,7 +422,7 @@
     border: 1px solid var(--divider); border-radius: 4px; display: grid; align-content: center; line-height: 1.2;
   }
   .bk-slot .t { font-size: 20px; font-variant-numeric: tabular-nums; }
-  .bk-slot .e { font-size: 12px; color: var(--n500); }
+  .bk-slot .e { font-size: 12px; color: var(--n700); }
   .bk-slot:hover { border-color: var(--a400); }
   .bk-slot[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
   .bk-slot[aria-pressed="true"] .e { color: var(--a200); }
@@ -566,7 +560,7 @@
           <img src="assets/group.jpg" alt="קבוצה שוכבת על מזרנים מול הקערות והגונגים" width="1200" height="900" loading="lazy">
         </div>
         <figcaption class="pad">
-          <span class="cap" aria-live="polite">שוכבים, מתכסים ועוצמים עיניים</span>
+          <span class="cap">שוכבים, מתכסים ועוצמים עיניים</span>
           <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
         </figcaption>
       </figure>
@@ -580,15 +574,6 @@
         <button class="link-btn" type="button" data-go="about">עוד עליי ועל הדרך שלי</button>
       </section>
 
-      <!-- המלצות. מוסתר עד שיש 3 עד 5 המלצות אמיתיות, באישור לפרסם שם פרטי. כשממלאים: להסיר את hidden. אין להמציא המלצות. -->
-      <section class="pad testimonials" id="testimonials" aria-label="מה אומרים אחרי מפגש" hidden>
-        <h2>מה אומרים אחרי מפגש</h2>
-        <div class="tm-row">
-          <figure class="tm"><blockquote>[[למלא: המלצה 1, ציטוט עד 25 מילים]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[אישי/זוגי/קבוצה/צוות]]</figcaption></figure>
-          <figure class="tm"><blockquote>[[למלא: המלצה 2]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[סוג מפגש]]</figcaption></figure>
-          <figure class="tm"><blockquote>[[למלא: המלצה 3]]</blockquote><figcaption><b>[[שם פרטי]]</b>, [[גיל או תיאור קצר]] · [[סוג מפגש]]</figcaption></figure>
-        </div>
-      </section>
 
       <section class="pad why" aria-labelledby="why-h">
         <h2 id="why-h">למה זה עובד</h2>
@@ -752,11 +737,12 @@
         <img src="assets/group.jpg" alt="אמבט צלילים בקבוצה: משתתפים שוכבים על מזרנים מול הקערות והגונגים" loading="lazy" width="1200" height="900">
         <div class="inner">
           <h2>אמבט צלילים בקבוצה</h2>
-          <div class="title-row"><span class="tag accent">אצלי או אצלך</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">המחיר בטלפון, לפי גודל הקבוצה והמיקום</a></div>
+          <div class="title-row"><span class="tag accent">אצלי או אצלך</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">החל מ־1,500 ₪</a></div>
           <p class="body">ערב צלילים לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. בשכיבה או בישיבה, לפי מה שנוח לכל אחד, עוצמים עיניים והחדר כולו מתמלא צליל. דרך רכה להכיר.</p>
           <p class="body">אפשר לבחור לערב נושא אחד מתוך הטיפולים, למשל:</p>
           <div class="themes"><span class="tag accent">שורשים והתקרקעות</span><span class="tag accent">הכלת השקט בתוך הסערה</span><span class="tag accent">המסה וריכוך</span><span class="tag accent">מעוף, השראה והגשמה</span></div>
           <p class="body">וכל ערב נבנה לפי מה שהקבוצה צריכה: ערב יום הולדת עם כוונה לשנה החדשה, ערב שמסכם תקופה, או ערב שכולו מנוחה. נתכנן אותו יחד בשיחה קצרה.</p>
+          <p class="body"><b>מחיר:</b> החל מ־1,500 ₪. המחיר הסופי תלוי במספר המשתתפים, במיקום ובצורך בהגברה.</p>
           <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-wa="group">לתיאום ערב לקבוצה</button></div>
         </div>
       </article>
@@ -838,7 +824,7 @@
               <p class="bk-done-h">ההזמנה התקבלה 🤍</p>
               <p id="gf-done-msg"></p>
               <div class="gf-pay" id="gf-pay"></div>
-              <p class="bk-fine">יש שאלה? <button class="link-btn" type="button" data-wa="gift_personal">אפשר לכתוב לי בוואטסאפ</button></p>
+              <p class="bk-fine">יש שאלה? <button class="link-btn" type="button" data-wa="gift_personal" id="gf-wa">אפשר לכתוב לי בוואטסאפ</button></p>
             </div>
           </div>
         </div>
@@ -859,7 +845,7 @@
           <li>אם הסכום לא מתאפשר לך כרגע, <button class="link-btn" type="button" data-wa="ask">אפשר לכתוב לי</button> ונמצא יחד סכום שמתאים. בלי הסברים ובלי שאלות.</li>
           <li>ואם גם לך יש עשייה טובה למען הקהילה, אשמח לשמוע. זה המעגל שאני רוצה לבנות כאן.</li>
         </ul>
-        <p>מפגש צוות החל מ־1,500 ₪. ערבים קבוצתיים ומפגשי צוות מתומחרים סופית בשיחת טלפון, לפי גודל הקבוצה והמיקום.</p>
+        <p><b>ערב לקבוצה ומפגש צוות:</b> החל מ־1,500 ₪. המחיר הסופי נקבע בשיחה קצרה, לפי מספר המשתתפים, המיקום והצורך בהגברה.</p>
       </div>
 
       <div class="pad faq" id="faq">
@@ -884,6 +870,7 @@
 
       <div class="not-sure">
         <p>עוד לא ברור מה מתאים? נחליט יחד בשיחה הראשונה.</p>
+        <button class="btn btn-primary" type="button" data-go="book"><svg><use href="#i-calendar"/></svg>לקביעת מפגש</button>
         <button class="btn btn-secondary" type="button" data-wa="ask"><svg><use href="#i-chat"/></svg>לשאול בוואטסאפ</button>
       </div>
     </section>
@@ -982,7 +969,7 @@
         </div>
         <div class="choice">
           <h3>אמבט צלילים בקבוצה</h3>
-          <p>ערב לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. אפשר לכתוב לי, ונתאם מועד ומחיר לפי גודל הקבוצה והמיקום.</p>
+          <p>ערב לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. החל מ־1,500 ₪. אפשר לכתוב לי, ונתאם מועד ומחיר לפי גודל הקבוצה והמיקום.</p>
           <button class="btn btn-secondary" type="button" data-wa="group"><svg><use href="#i-chat"/></svg>לתיאום בוואטסאפ</button>
         </div>
         <div class="choice">
@@ -999,7 +986,7 @@
       <div class="pad notes">
         <div><svg><use href="#i-info"/></svg><span>המפגש הראשון נמשך כשעה וחצי, והמפגשים הבאים כשעה.</span></div>
         <div><svg><use href="#i-info"/></svg><span>אין מגע במפגשים. אם נוח לך, אניח קערות על הגוף, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה.</span></div>
-        <div><svg><use href="#i-info"/></svg><span>מפגש אישי 300 ₪, מפגש זוגי 450 ₪ לזוג.<button class="link-btn" type="button" data-go="treat" data-anchor="pay">פרטים</button></span></div>
+        <div><svg><use href="#i-info"/></svg><span>מפגש אישי 300 ₪, מפגש זוגי 450 ₪ לזוג. <button class="link-btn" type="button" data-go="treat" data-anchor="pay">פרטים</button></span></div>
         <div><svg><use href="#i-info"/></svg><span>המפגשים מיועדים לגילאי 18 ומעלה.</span></div>
         <div><svg><use href="#i-info"/></svg><span>יש קוצב לב, שתלים מתכתיים או היריון? חשוב לספר לי לפני שקובעים, ונבדוק יחד.</span></div>
         <div><svg><use href="#i-info"/></svg><span>כדאי להגיע בלבוש נוח, בלי ברזלים, כפתורים או רוכסנים.</span></div>
@@ -1035,7 +1022,7 @@
     group: 'היי שחף, אשמח לתאם ערב צלילים לקבוצה',
     team: 'היי שחף, אשמח לתאם מפגש צלילים לצוות',
     ask: 'היי שחף, יש לי שאלה על המפגשים',
-    cancel: 'היי שחף, אני צריך/ה לבטל או להזיז את המפגש שלי',
+    cancel: 'היי שחף, רציתי לבטל או להזיז את המפגש שלי',
     book: 'היי שחף, אשמח למצוא מועד למפגש'
   };
   var screens = document.querySelectorAll('[data-screen]');
@@ -1061,9 +1048,9 @@
     if (push !== false && location.hash !== '#' + (anchor || id)) { try { history.pushState(null, '', '#' + (anchor || id)); } catch (e) {} }
     if (anchor) {
       var el = document.getElementById(anchor);
-      if (el) { requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); }); return; }
+      if (el) { requestAnimationFrame(function () { el.scrollIntoView({ block: 'start', behavior: 'instant' }); }); return; }
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' }); // מסך חדש נפתח מלמעלה, בלי גלילה חלקה לאורך כל העמוד
   }
 
   // הטיפולים. המזהים זהים ל-TREATMENTS ב-Code.gs ובמערכת הקביעה (Index.html): שינוי שם או טיפול נעשה בשלושתם.
@@ -1453,6 +1440,7 @@
         $('gf-pay').innerHTML = '<b>נשאר רק לשלם ' + amount + ' ₪</b> בביט או בפייבוקס למספר <b dir="ltr">' + PAY_PHONE + '</b>, ' +
           'ולכתוב בהערה <b>שובר ' + r.order + '</b>.<br>כשהתשלום יתקבל אכין את השובר ואשלח אותו ' +
           { recipient: 'ישירות ל' + safeTo + ' במייל.', both: 'במייל, גם אליך וגם ל' + safeTo + '.', none: 'אליך בוואטסאפ.', buyer: 'אליך במייל.' }[gf.send];
+        $('gf-wa').setAttribute('data-wa', gf.type === 'couple' ? 'gift_couple' : 'gift_personal');
         $('gf-form').hidden = true; $('gf-done').hidden = false; $('gf-done').focus();
       })
       .catch(function (err) {
@@ -1489,6 +1477,8 @@
     setMenu(false);
   });
   menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  // לחיצה מחוץ לתפריט הפתוח סוגרת אותו
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   // ניתוב לפי כתובת (#treat, #personal וכו׳), גם בכניסה וגם בכפתור "חזרה"
