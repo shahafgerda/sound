@@ -235,6 +235,15 @@
   .sci-card { display: grid; gap: 8px; padding-block: 18px; border-top: 1px solid var(--divider); }
   .sci-card:last-child { border-bottom: 1px solid var(--divider); }
   .sci-research { background: var(--surface); border: 0; border-radius: 4px; padding: 20px 18px; margin-bottom: 8px; }
+  .sci-card { grid-template-columns: 76px 1fr; column-gap: 14px; }
+  .sci-card > * { grid-column: 1 / -1; }
+  .sci-card > .sci-tag, .sci-card > h3 { grid-column: 2; }
+  .sci-card > .sci-ill { grid-column: 1; grid-row: 1 / span 2; width: 76px; height: 76px; padding: 8px; border-radius: 50%; background: var(--a100); color: var(--accent); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; align-self: center; }
+  .sci-research > .sci-ill { background: var(--bg); }
+  .sci-ill .ln-soft { stroke: var(--a400); }
+  .sci-ill .wave { stroke: var(--teal); }
+  .sci-ill .dot { fill: var(--copper); stroke: none; }
+  .sci-ill .sun { stroke: var(--copper); }
   .sci-tag { font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--accent); }
   .sci-card h3 { font-family: var(--head); font-size: 23px; line-height: 1.2; font-weight: 400; }
   .sci-card p { font-size: 17px; color: var(--n800); max-width: 36ch; text-wrap: pretty; }
@@ -567,6 +576,7 @@
         <p class="sci-lead">קצת מדע מאחורי הצליל: מה שכבר ידוע, ומה שעוד לא.</p>
 
         <article class="sci-card sci-research">
+          <svg class="sci-ill" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 52h46M12 52V10" class="ln-soft"/><path d="M16 18l10 9 9-3 10 13 9 6"/><circle cx="16" cy="18" r="2.4" class="dot"/><circle cx="26" cy="27" r="2.4" class="dot"/><circle cx="35" cy="24" r="2.4" class="dot"/><circle cx="45" cy="37" r="2.4" class="dot"/><circle cx="54" cy="43" r="2.4" class="dot"/></svg>
           <span class="sci-tag">מחקר</span>
           <h3>מה המחקר מראה עד היום</h3>
           <p>במחקר של Goldsby ועמיתיו (2017) השתתפו 62 אנשים במדיטציית קערות של כשעה. אחריה דיווחו על פחות מתח, כעס ועייפות, והירידה במתח הייתה גדולה יותר אצל מי שניסו בפעם הראשונה.</p>
@@ -576,6 +586,7 @@
         </article>
 
         <article class="sci-card">
+          <svg class="sci-ill" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 40h36c0 9-8 15-18 15s-18-6-18-15z"/><path d="M12 40h40" class="ln-soft"/><path d="M24 31c5-4 11-4 16 0" class="wave"/><path d="M19 24c8-7 18-7 26 0" class="wave"/><path d="M14 17c11-10 25-10 36 0" class="wave"/></svg>
           <span class="sci-tag">פיזיקה</span>
           <h3>איך קערה שרה, ולמה מרגישים אותה בגוף</h3>
           <p>מכה רכה מרעידה את דופן הקערה, והרטט יוצא לאוויר כגל קול. מעל צליל היסוד יש צלילים עיליים שדועכים לאט, ולכן הצליל נמשך כל כך הרבה זמן. כששני צלילים קרובים בתדר נפגשים, נוצר הגל האיטי שעולה ויורד, ה"גלגול" המוכר של הקערות.</p>
@@ -583,6 +594,7 @@
         </article>
 
         <article class="sci-card">
+          <svg class="sci-ill" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="34" r="15"/><circle cx="14" cy="32" r="5"/><circle cx="50" cy="32" r="5"/><path d="M23 38c0-6 4-9 9-9s9 3 9 9c0 5-4 8-9 8s-9-3-9-8z" class="ln-soft"/><circle cx="27" cy="31" r="1.6" class="dot"/><circle cx="37" cy="31" r="1.6" class="dot"/><path d="M28 40c2.5 2 5.5 2 8 0"/><path d="M43 15l3-5 3 5 3-5 3 5" class="wave"/></svg>
           <span class="sci-tag">קשב</span>
           <h3>"מוח קוף" זה נורמלי</h3>
           <p>במחקר שפורסם ב-Science, אנשים דיווחו שהמחשבות שלהם נודדות כמעט במחצית מהזמן. אז אם הראש קופץ ממחשבה למחשבה בתחילת המפגש, הכול בסדר.</p>
@@ -591,6 +603,7 @@
         </article>
 
         <article class="sci-card">
+          <svg class="sci-ill" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 46c8-3 16-3 24 0s16 3 24 0" class="wave"/><path d="M8 53c8-2 16-2 24 0s16 2 24 0" class="ln-soft"/><circle cx="32" cy="34" r="7" class="sun"/><path d="M12 20a5 5 0 0 1 9-3 4 4 0 0 1 7 3H12z" class="ln-soft"/><path d="M38 14a5 5 0 0 1 9-3 4 4 0 0 1 7 3H38z" class="ln-soft"/></svg>
           <span class="sci-tag">שקט</span>
           <h3>הגדרה חדשה לשקט</h3>
           <p>בניסוי מפורסם התבקשו אנשים לא לחשוב על דוב לבן, והדוב חזר אליהם שוב ושוב. ניסיון להשתיק מחשבות דווקא מחזק אותן.</p>
