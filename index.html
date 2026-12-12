@@ -318,26 +318,8 @@
   .pay-list li::marker { color: var(--accent); }
   .faq { padding-block: 34px 4px; }
   /* שובר מתנה: כרטיס שובר עם הלוגו, סרט ופפיון */
-  .voucher { --cu: oklch(0.66 0.08 55); position: relative; margin: 0 20px; padding: 26px 64px 24px 24px; border-radius: 10px; background: radial-gradient(120% 90% at 50% 0%, #fffdf8 0%, #f6f0e5 70%, #efe6d6 100%); box-shadow: 0 16px 32px oklch(0.25 0.025 300 / .18), 0 2px 6px oklch(0.25 0.025 300 / .08); display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; overflow: hidden; isolation: isolate; }
-  .voucher::before, .voucher::after { content: ""; position: absolute; border-radius: 6px; pointer-events: none; z-index: -1; }
-  .voucher::before { inset: 9px; border: 1px solid oklch(0.66 0.08 55 / .6); }
-  .voucher::after { inset: 13px; border: 1px solid oklch(0.66 0.08 55 / .28); }
-  .voucher img { width: min(78%, 230px); height: auto; }
-  .voucher .v-rule { display: flex; align-items: center; gap: 8px; width: min(70%, 190px); color: var(--cu); }
-  .voucher .v-rule::before, .voucher .v-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--cu)); }
-  .voucher .v-rule::after { background: linear-gradient(90deg, var(--cu), transparent); }
-  .voucher .v-rule i { width: 6px; height: 6px; transform: rotate(45deg); background: var(--cu); }
-  .voucher .v1 { font-family: var(--head); font-size: 40px; line-height: 1; color: var(--accent); letter-spacing: .01em; }
-  .voucher .v2 { font-size: 14px; color: var(--n700); letter-spacing: .03em; }
-  .voucher .ribbon { position: absolute; top: 0; bottom: 0; left: 30px; width: 20px; background: linear-gradient(90deg, #4a3c66, #7563a0 45%, #5a4a78 60%, #43375c); box-shadow: 1px 0 2px oklch(0.25 0.025 300 / .25); }
-  .voucher .bow { position: absolute; top: 34px; left: 40px; width: 0; height: 0; z-index: 1; }
-  .voucher .bow::before, .voucher .bow::after { content: ""; position: absolute; top: -14px; width: 30px; height: 24px; border-radius: 55% 45% 45% 55% / 60% 50% 50% 60%; background: radial-gradient(70% 70% at 35% 40%, #8a77b4 0%, #5a4a78 55%, #3f3358 100%); box-shadow: inset 0 0 0 4px oklch(0.28 0.05 300 / .0), inset -6px 0 8px oklch(0.2 0.04 300 / .35), 0 2px 4px oklch(0.25 0.025 300 / .3); }
-  .voucher .bow::before { right: 3px; transform: rotate(-18deg); border-radius: 60% 40% 40% 60% / 60% 50% 50% 60%; }
-  .voucher .bow::after { left: 3px; transform: rotate(18deg) scaleX(-1); }
-  .voucher .knot { position: absolute; top: 25px; left: 33px; width: 14px; height: 17px; border-radius: 5px; background: linear-gradient(90deg, #43375c, #6b5a90 50%, #43375c); box-shadow: 0 1px 3px oklch(0.25 0.025 300 / .4); z-index: 2; }
-  .voucher .knot::before, .voucher .knot::after { content: ""; position: absolute; top: 12px; width: 9px; height: 26px; background: linear-gradient(180deg, #5a4a78, #43375c); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
-  .voucher .knot::before { left: -4px; transform: rotate(16deg); transform-origin: top; }
-  .voucher .knot::after { right: -4px; transform: rotate(-16deg); transform-origin: top; }
+  /* השובר הוא תמונה אחת (assets/voucher.webp), כי מצב כהה של Samsung Internet צובע מחדש כל רקע וטקסט ואי אפשר לבטל אותו מהאתר. תמונות הוא לא צובע. */
+  .voucher { display: block; width: calc(100% - 40px); height: auto; margin: 0 20px; border-radius: 10px; box-shadow: 0 16px 32px oklch(0.25 0.025 300 / .18), 0 2px 6px oklch(0.25 0.025 300 / .08); }
   .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; max-width: 40ch; }
   .facts li { padding: 10px 0; border-bottom: 1px solid var(--divider); color: var(--n800); font-size: 16px; }
   .facts li:first-child { border-top: 1px solid var(--divider); }
@@ -349,7 +331,7 @@
   .facts.flow li::before { content: counter(f); color: var(--accent); font-size: 20px; line-height: 1.3; }
   .fill { background: oklch(0.93 0.12 95); color: var(--text); padding: 0 4px; border-radius: 3px; } /* [[למלא]]: חייב להתמלא לפני מיזוג */
   .gift-home { padding-block: 34px 10px; display: grid; gap: 12px; }
-  .gift-home .voucher { margin: 0; }
+  .gift-home .voucher { margin: 0; width: 100%; }
   .gift-home h2 { font-size: 30px; line-height: 1.15; margin-top: 6px; }
   .gift-home p { color: var(--n800); max-width: 36ch; }
   .gift-home .btn { justify-self: stretch; }
@@ -703,7 +685,7 @@
       </div>
 
       <section class="pad gift-home" aria-labelledby="gift-home-h">
-        <div class="voucher" aria-hidden="true"><span class="ribbon"></span><span class="bow"></span><span class="knot"></span><img src="assets/logo-voucher.png" alt="" width="520" height="301" loading="lazy"><span class="v-rule"><i></i></span><span class="v1">שובר מתנה</span><span class="v2">מפגש צלילים · אישי או זוגי</span></div>
+        <img class="voucher" src="assets/voucher.webp" alt="" aria-hidden="true" width="1560" height="828" loading="lazy">
         <h2 id="gift-home-h">שובר מתנה</h2>
         <p>מתנה של שקט, ליום הולדת, ליום האם, לסוף שנה או סתם כי מגיע. מפגש אישי 300 ₪ או זוגי 450 ₪. מזמינים כאן באתר בדקה, ושובר מעוצב עם הברכה שלך נשלח במייל או בוואטסאפ.</p>
         <button class="btn btn-primary btn-block" type="button" data-go="treat" data-anchor="gf"><svg><use href="#i-gift"/></svg>להזמנת שובר מתנה</button>
@@ -811,7 +793,7 @@
       </article>
 
       <article class="treat" id="gift">
-        <div class="voucher" aria-hidden="true"><span class="ribbon"></span><span class="bow"></span><span class="knot"></span><img src="assets/logo-voucher.png" alt="" width="520" height="301" loading="lazy"><span class="v-rule"><i></i></span><span class="v1">שובר מתנה</span><span class="v2">מפגש צלילים · אישי או זוגי</span></div>
+        <img class="voucher" src="assets/voucher.webp" alt="" aria-hidden="true" width="1560" height="828" loading="lazy">
         <div class="inner">
           <h2>שובר מתנה</h2>
           <div class="title-row"><span class="tag accent">מתנה של שקט</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">אישי 300 ₪ · זוגי 450 ₪</a></div>
