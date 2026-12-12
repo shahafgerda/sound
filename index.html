@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>שחף · איזונים וחיבורים בצלילים</title>
-<meta name="description" content="מפגשי צלילים ברמת גן: מפגש אישי, זוגי, אמבט צלילים בקבוצה ומפגשים לצוותים. שוכבים, עוצמים עיניים, ונחים.">
+<title>סאונד הילינג ברמת גן · שחף, איזונים וחיבורים בצלילים</title>
+<meta name="description" content="סאונד הילינג ברמת גן: מפגשי צלילים עם קערות טיבטיות וגונגים. מפגש אישי, זוגי, אמבט צלילים בקבוצה ומפגשים לצוותים. שוכבים, עוצמים עיניים, ונחים.">
 <meta name="theme-color" content="#f5f1ea">
 <!-- תצוגה מקדימה בוואטסאפ ובפייסבוק. הכתובות חייבות להיות מלאות; לעדכן אם האתר יעלה לכתובת אחרת. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="שחף · איזונים וחיבורים בצלילים">
-<meta property="og:title" content="לנשום. להקשיב. לנוח. מפגשי צלילים ברמת גן">
-<meta property="og:description" content="מפגש אישי, זוגי, אמבט צלילים בקבוצה ומפגשים לצוותים. שוכבים, עוצמים עיניים, והקערות והגונגים עושים את השאר.">
+<meta property="og:title" content="לנשום. להקשיב. לנוח. סאונד הילינג ברמת גן">
+<meta property="og:description" content="סאונד הילינג עם קערות טיבטיות וגונגים: מפגש אישי, זוגי, אמבט צלילים בקבוצה ומפגשים לצוותים. שוכבים, עוצמים עיניים, והצליל עושה את השאר.">
 <meta property="og:url" content="https://shahafgerda.github.io/sound/">
 <meta property="og:image" content="https://shahafgerda.github.io/sound/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <!-- נתונים מובנים לגוגל. בלי כתובת מלאה, עד ששחף תחליט לפרסם אותה. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"שחף · איזונים וחיבורים בצלילים",
- "description":"מפגשי צלילים ברמת גן: מפגש אישי, זוגי, ערבים קבוצתיים ומפגשים לצוותים.",
+ "description":"סאונד הילינג ברמת גן: מפגשי צלילים עם קערות טיבטיות וגונגים. מפגש אישי, זוגי, ערבים קבוצתיים ומפגשים לצוותים.",
  "url":"https://shahafgerda.github.io/sound/","image":"https://shahafgerda.github.io/sound/assets/og.jpg",
  "telephone":"+972-50-408-2863","address":{"@type":"PostalAddress","addressLocality":"רמת גן","addressCountry":"IL"}}
 </script>
@@ -121,7 +121,7 @@
   .cta-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   /* ---------- בית ---------- */
-  /* הפתיחה: עננים שנפתחים אל העמק וקרני שמש, השאלה, שלושה משפטים מתחלפים, ועיגולי תהודה מתוך הפתח */
+  /* הפתיחה: עננים שנפתחים אל העמק וקרני שמש, השאלה, משפט אחד קבוע, ועיגולי תהודה מתוך הפתח */
   .hero {
     position: relative; overflow: hidden; isolation: isolate;
     min-height: min(78svh, 640px); display: flex; flex-direction: column; justify-content: flex-end;
@@ -145,12 +145,8 @@
   .hero h1 { font-size: clamp(44px, 12.5vw, 66px); line-height: 1; letter-spacing: -.01em; margin-bottom: 14px; text-shadow: 0 2px 18px rgb(20 14 30 / .35); }
   .hero .q2 { font-family: var(--head); font-size: clamp(23px, 6.4vw, 30px); line-height: 1.25; max-width: 18ch; margin-bottom: 14px; color: #fbf8f2; text-shadow: 0 1px 14px rgb(20 14 30 / .45); }
   .hero .lede { color: rgb(251 248 242 / .9); }
-  /* שלושת המשפטים יושבים זה על זה באותו תא, כדי שהגובה ייקבע לפי הארוך ושום דבר לא יקפוץ */
-  .hero .rotor { display: grid; max-width: 30ch; }
-  .hero .rotor p { grid-area: 1 / 1; margin: 0; font-size: 18px; line-height: 1.45; color: rgb(251 248 242 / .92); text-wrap: pretty;
-    opacity: 0; transform: translateY(6px); transition: opacity 2.4s ease, transform 2.4s ease; }
-  .hero .rotor p.on { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .hero .rotor p { transition: opacity .3s; transform: none; } }
+  /* משפט אחד קבוע מתחת לשאלה (12.12.2026: במקום שלושה מתחלפים; הם עברו לגוף העמוד) */
+  .hero .hero-sub p { margin: 0; font-size: 18px; line-height: 1.45; max-width: 30ch; color: rgb(251 248 242 / .92); text-wrap: pretty; }
   .lede { font-size: 19px; max-width: 28ch; text-wrap: pretty; }
   .hero-cta { display: grid; gap: 4px; justify-items: center; margin-top: 22px; }
   .hero .btn-primary { background: #fbf8f2; color: var(--a800); }
@@ -217,6 +213,8 @@
   .fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .fit li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 18px; color: var(--n800); max-width: 34ch; }
   .fit li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--a400); margin-top: 11px; }
+  .why p + p { margin-top: 12px; }
+  .after .fine { margin-top: 12px; font-size: 14px; color: var(--n700); max-width: 38ch; }
   .notes .link-btn { min-height: 0; font-size: inherit; }
 
   .room { padding-block: 40px 0; display: flex; flex-direction: column; align-items: flex-end; }
@@ -417,6 +415,7 @@
   .wa:hover { background: var(--a600); color: var(--on-accent); }
   .wa { transition: opacity .2s, transform .2s; }
   .wa.away { opacity: 0; transform: scale(.8); pointer-events: none; }
+  body[data-now="book"] .wa, body[data-now="cancel"] .wa { display: none; }
   .wa svg { width: 30px; height: 30px; }
 
   /* ---------- כותרת תחתונה ---------- */
@@ -479,13 +478,11 @@
     <section data-screen="home" aria-label="דף הבית">
       <div class="pad hero">
         <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
-        <p class="kicker">לנשום · להקשיב · לנוח</p>
+        <p class="kicker">סאונד הילינג · לנשום · להקשיב · לנוח</p>
         <h1>מתי נחת לאחרונה?</h1>
         <p class="q2">אבל באמת נחת? נתת מנוחה למוח ולגוף שלך?</p>
-        <div class="rotor" id="rotor" aria-live="off">
-          <p class="on">בואו לעצור לרגע את המרוץ, לנשום עמוק ולתת לצלילים לעשות את העבודה: מפגש של שקט ורוגע שעוזר לגוף ולראש לשחרר מתחים ולהיטען מחדש.</p>
-          <p>הצלילים המרגיעים מורידים את הווליום של הרעש והלחץ היומיומי, מרגיעים את מערכת העצבים ומאפשרים לגוף לחזור לאיזון הטבעי שלו, בקלות וללא מאמץ.</p>
-          <p>מרחב בטוח ונעים שבו פשוט שוכבים, מקשיבים ומרפים, ונותנים לתחושת השלווה להחליף את העומס, העייפות והדאגות.</p>
+        <div class="hero-sub">
+          <p>שעה של שכיבה בין קערות טיבטיות וגונגים. בלי מאמץ, בלי מגע, ובלי לדעת כלום מראש.</p>
         </div>
         <div class="hero-cta">
           <button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first"><svg><use href="#i-calendar"/></svg>לקביעת מפגש ראשון</button>
@@ -517,7 +514,21 @@
 
       <section class="pad why" aria-labelledby="why-h">
         <h2 id="why-h">למה זה עובד</h2>
-        <p>צלילי הקערות והגונגים בנויים משכבות רבות של גלי קול וצלילים עיליים, המצטברים זה על גבי זה, עד שהמוח החושב אינו מסוגל לנתח אותם. הוא מוותר, ונכנס למצב של מדיטציה ספונטנית.</p>
+        <p>אפשר לעצור לרגע את המרוץ, לנשום עמוק ולתת לצלילים לעשות את העבודה: מפגש של שקט ורוגע שעוזר לגוף ולראש לשחרר מתחים ולהיטען מחדש.</p>
+        <p>צלילי הקערות הטיבטיות והגונגים בנויים משכבות רבות של גלי קול וצלילים עיליים, המצטברים זה על גבי זה, עד שהמוח החושב אינו מסוגל לנתח אותם. הוא מוותר, ונכנס למצב של מדיטציה ספונטנית.</p>
+        <p>הצלילים מורידים את הווליום של הרעש והלחץ היומיומי, ומאפשרים לגוף לחזור לאיזון הטבעי שלו, בקלות וללא מאמץ. מרחב בטוח ונעים שבו פשוט שוכבים, מקשיבים ומרפים, ונותנים לשלווה להחליף את העומס, העייפות והדאגות.</p>
+      </section>
+
+      <!-- מה מרגישים אחרי: חוויה שאנשים מתארים, לא הבטחה רפואית. לא להוסיף טענות כמו "מוריד לחץ דם" או "מרפא חרדה". -->
+      <section class="pad fit after" aria-labelledby="after-h">
+        <h2 id="after-h">מה אנשים מתארים אחרי מפגש</h2>
+        <ul>
+          <li>שינה עמוקה יותר, כבר באותו לילה</li>
+          <li>ראש שקט יותר, עם פחות רעש</li>
+          <li>גוף רפוי, וכתפיים שירדו קצת</li>
+          <li>תחושה של "חזרתי לעצמי"</li>
+        </ul>
+        <p class="fine">אלה תחושות שאנשים מספרים עליהן. כל אדם וכל מפגש שונים, וזו אינה הבטחה רפואית.</p>
       </section>
 
       <section class="pad fit" aria-labelledby="fit-h">
@@ -526,7 +537,7 @@
           <li>לאנשי חינוך וטיפול, שנותנים כל היום</li>
           <li>לאנשים שרוצים למצוא את השקט, וללמוד הגדרה חדשה לשקט</li>
           <li>כשהראש לא מפסיק לחשוב, גם בלילה</li>
-          <li>כשאין רגע אחד ביום שהוא רק שלכם</li>
+          <li>כשאין רגע אחד ביום שהוא רק שלך</li>
           <li>כשהגוף עייף, והמנוחה הרגילה לא מספיקה</li>
           <!-- [[למלא: שורות נוספות לפי שחף]] -->
         </ul>
@@ -536,7 +547,7 @@
         <p class="lab">ארבע דרכים להתחיל</p>
         <button class="offer" type="button" data-go="treat" data-anchor="personal"><span class="num">01</span><span><span class="tt">מפגש אישי</span><span class="sb">300 ₪ למפגש</span></span><svg><use href="#i-arrow"/></svg></button>
         <button class="offer" type="button" data-go="treat" data-anchor="couple"><span class="num">02</span><span><span class="tt">מפגש זוגי</span><span class="sb">עטיפה בצלילים לשניים · 450 ₪</span></span><svg><use href="#i-arrow"/></svg></button>
-        <button class="offer" type="button" data-go="treat" data-anchor="group"><span class="num">03</span><span><span class="tt">אמבט צלילים בקבוצה</span><span class="sb">אצלי או אצלכם: ערב בנות, ערב חברים</span></span><svg><use href="#i-arrow"/></svg></button>
+        <button class="offer" type="button" data-go="treat" data-anchor="group"><span class="num">03</span><span><span class="tt">אמבט צלילים בקבוצה</span><span class="sb">אצלי או אצלך: ערב בנות, ערב חברים</span></span><svg><use href="#i-arrow"/></svg></button>
         <button class="offer" type="button" data-go="treat" data-anchor="team"><span class="num">04</span><span><span class="tt">צוותים וארגונים</span><span class="sb">מפגש צלילים לצוות, אצלכם או אצלי</span></span><svg><use href="#i-arrow"/></svg></button>
         <div class="cta-stack">
           <button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first">לקביעת מפגש ראשון</button>
@@ -547,7 +558,7 @@
 
       <div class="pad steps">
         <p class="pull">גם כשהכול כבד, משהו יכול להשתחרר.</p>
-        <div class="step"><h3><span>1</span>מגיעים ומדברים קצת</h3><p>על מה שמביא אתכם, בלי לחץ ובלי תוויות.</p></div>
+        <div class="step"><h3><span>1</span>מגיעים ומדברים קצת</h3><p>על מה שמביא אותך, בלי לחץ ובלי תוויות.</p></div>
         <div class="step"><h3><span>2</span>שוכבים ונעטפים בצליל</h3><p>קערות, גונגים ורטט עדין. אין מה לעשות, רק להיות.</p></div>
         <div class="step"><h3><span>3</span>קמים לאט</h3><p>עם קצת יותר מקום בפנים, וזמן לחזור בנחת.</p></div>
       </div>
@@ -557,7 +568,7 @@
     <section data-screen="treat" aria-label="המפגשים" hidden>
       <div class="pad screen-head">
         <h1>המפגשים</h1>
-        <p>כל דרך מתחילה בשיחה קצרה. יחד נבחר מה מתאים לכם עכשיו.</p>
+        <p>סאונד הילינג בקערות טיבטיות ובגונגים. כל דרך מתחילה בשיחה קצרה, ויחד נבחר מה מתאים לך עכשיו.</p>
       </div>
 
       <article class="treat" id="personal">
@@ -567,7 +578,7 @@
           <div class="title-row"><span class="tag">מפגש ראשון כשעה וחצי · אחר כך כשעה</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">300 ₪ למפגש</a></div>
           <p class="body lead">מתחילים במפגש ראשון. הוא גם מפגש ההיכרות שלנו: מדברים קצת, ואז שוכבים ונעטפים בצליל. לא צריך לבחור מראש שום טיפול.</p>
           <p class="body">למטה תפריט הטיפולים שלי. את הדרך בו נבחר יחד, אחרי המפגש הראשון. בדרך כלל אני ממליצה על ארבעת מפגשי היסוד לפי הסדר, כי הם בונים את הדרך בהדרגה, מהמעטפת שבחוץ פנימה. אבל זו המלצה, לא תנאי.</p>
-          <div class="info-box"><svg aria-hidden="true"><use href="#i-info"/></svg><span>אין מגע במפגשים. במידת היכולת שלכם אניח עליכם קערות, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה.</span></div>
+          <div class="info-box"><svg aria-hidden="true"><use href="#i-info"/></svg><span>אין מגע במפגשים. אם נוח לך, אניח קערות על הגוף, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה.</span></div>
 
           <p class="body terms-note">את השמות המסורתיים של עבודת הצליל, כמו הילה וצ׳אקרות, אני מביאה כמפה. לא צריך להאמין בהם כדי שזה יעבוד.</p>
 
@@ -612,8 +623,8 @@
         <img src="assets/group.jpg" alt="אמבט צלילים בקבוצה: משתתפים שוכבים על מזרנים מול הקערות והגונגים" loading="lazy" width="1200" height="900">
         <div class="inner">
           <h2>אמבט צלילים בקבוצה</h2>
-          <div class="title-row"><span class="tag accent">אצלי או אצלכם</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">המחיר בטלפון, לפי גודל הקבוצה והמיקום</a></div>
-          <p class="body">ערב צלילים לקבוצה שלכם, אצלי או אצלכם: ערב של בנות, ערב של חברים וחברות, מה שרוצים. כולם שוכבים, עוצמים עיניים, והחדר כולו מתמלא צליל. דרך רכה להכיר.</p>
+          <div class="title-row"><span class="tag accent">אצלי או אצלך</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">המחיר בטלפון, לפי גודל הקבוצה והמיקום</a></div>
+          <p class="body">ערב צלילים לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. כולם שוכבים, עוצמים עיניים, והחדר כולו מתמלא צליל. דרך רכה להכיר.</p>
           <p class="body">אפשר לבחור לערב נושא אחד מתוך הטיפולים, למשל:</p>
           <div class="themes"><span class="tag accent">שורשים והתקרקעות</span><span class="tag accent">הכלת השקט בתוך הסערה</span><span class="tag accent">המסה וריכוך</span><span class="tag accent">מעוף, השראה והגשמה</span></div>
           <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-wa="group">לתיאום ערב לקבוצה</button></div>
@@ -640,14 +651,12 @@
           <p><b>מפגש זוגי:</b> 450 ₪ לזוג.</p>
           <p><b>סדרה של 4 מפגשים, 15% הנחה:</b> אישי 1,020 ₪ במקום 1,200 · זוגי 1,530 ₪ במקום 1,800.</p>
         </div>
-        <ul class="pay-list">
-          <li>התשלום מאפשר לי להמשיך לרכוש כלים חדשים.</li>
-          <li>את אותם כלים אני מביאה גם לעבודה עם ילדים עם צרכים מיוחדים.</li>
-        </ul>
+        <p><b>המפגש הראשון נמשך כשעה וחצי, באותו מחיר:</b> כולל שיחת היכרות קצרה לפני שנכנסים לצליל.</p>
+        <p><b>איך משלמים:</b> בביט או בפייבוקס.</p>
         <ul class="pay-list">
           <li>חשוב לי לבנות קהילה תומכת, שבה צליל וריפוי פתוחים לכל מי שזקוק להם.</li>
-          <li>אם הסכום אינו מתאפשר לכם כרגע, <button class="link-btn" type="button" data-wa="ask">כתבו לי</button> ונמצא יחד סכום שמתאים. בלי הסברים ובלי שאלות.</li>
-          <li>ואם אתם עושים בעצמכם משהו טוב למען הקהילה, אשמח לשמוע. זה המעגל שאני רוצה לבנות כאן.</li>
+          <li>אם הסכום לא מתאפשר לך כרגע, <button class="link-btn" type="button" data-wa="ask">אפשר לכתוב לי</button> ונמצא יחד סכום שמתאים. בלי הסברים ובלי שאלות.</li>
+          <li>ואם גם לך יש עשייה טובה למען הקהילה, אשמח לשמוע. זה המעגל שאני רוצה לבנות כאן.</li>
         </ul>
         <p>ערבים קבוצתיים ומפגשי צוות מתומחרים בשיחת טלפון, לפי גודל הקבוצה והמיקום.</p>
       </div>
@@ -655,25 +664,25 @@
       <div class="pad faq" id="faq">
         <h2>שאלות נפוצות</h2>
         <details><summary>כמה זמן נמשך מפגש?</summary><p>המפגש הראשון נמשך כשעה וחצי, כי הוא מתחיל בשיחה קצרה. המפגשים הבאים נמשכים כשעה.</p></details>
-        <details><summary>איפה זה?</summary><p>המפגשים האישיים והזוגיים מתקיימים בחדר שלי ברמת גן, והכתובת המלאה מגיעה עם אישור הקביעה. ערבים קבוצתיים ומפגשי צוות יכולים להתקיים גם אצלכם.</p></details>
+        <details><summary>איפה זה?</summary><p>המפגשים האישיים והזוגיים מתקיימים בחדר שלי ברמת גן, והכתובת המלאה מגיעה עם אישור הקביעה. ערבים קבוצתיים ומפגשי צוות יכולים להתקיים גם במקום שלך.</p></details>
         <!-- [[למלא: חניה ליד החדר, אם שחף רוצה לציין]] -->
         <details><summary>צריך להביא משהו?</summary><p>רק לבוא בלבוש נוח, בלי ברזלים, כפתורים או רוכסנים.</p></details>
         <details><summary>מה אם נרדמים באמצע?</summary><p>זה קורה לפעמים, וזה בסדר גמור.</p></details>
-        <details><summary>האם יש מגע?</summary><p>אין מגע במפגשים. במידת היכולת שלכם אניח עליכם קערות, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה. במפגש הזוגי העבודה נשארת ברובד העוטף.</p></details>
-        <details><summary>אף פעם לא ניסיתי משהו כזה. זה מתאים לי?</summary><p>לא צריך שום ניסיון. מתחילים במפגש היכרות, ובשיחה הקצרה שבתחילתו נחליט יחד מה מתאים לכם.</p></details>
-        <details><summary>מה ההבדל בין מפגש אישי לקבוצה?</summary><p>במפגש האישי הכול מותאם לכם, ואפשר לעבוד גם עם קערות על הגוף. בקבוצה כולם שוכבים יחד, והצליל עוטף את כל החדר.</p></details>
+        <details><summary>האם יש מגע?</summary><p>אין מגע במפגשים. אם נוח לך, אניח קערות על הגוף, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה. במפגש הזוגי העבודה נשארת ברובד העוטף.</p></details>
+        <details><summary>אף פעם לא ניסיתי משהו כזה. זה מתאים לי?</summary><p>לא צריך שום ניסיון. מתחילים במפגש היכרות, ובשיחה הקצרה שבתחילתו נחליט יחד מה מתאים לך.</p></details>
+        <details><summary>מה ההבדל בין מפגש אישי לקבוצה?</summary><p>במפגש האישי הכול מותאם לך, ואפשר לעבוד גם עם קערות על הגוף. בקבוצה כולם שוכבים יחד, והצליל עוטף את כל החדר.</p></details>
         <details><summary>ואם צריך לבטל?</summary>
           <p><b>מפגש אישי:</b> אפשר לבטל עד 12 שעות לפני, בקישור שמגיע במייל האישור.</p>
           <p><b>מפגש זוגי:</b> אפשר לבטל עד 24 שעות לפני, באותו קישור.</p>
-          <p>אחרי זה כתבו לי בוואטסאפ, ונמצא יחד מועד אחר. ביטול ברגע האחרון משאיר מקום ריק שמישהו אחר היה שמח לקבל.</p>
+          <p>אחרי זה אפשר לכתוב לי בוואטסאפ, ונמצא יחד מועד אחר. ביטול ברגע האחרון משאיר מקום ריק שמישהו אחר היה שמח לקבל.</p>
           <p><b>ערב לקבוצה או מפגש צוות:</b> הערב נסגר עם מקדמה של 30% מהסכום. ביטול עד 72 שעות לפני מחזיר את המקדמה במלואה. אחר כך המקדמה נשארת אצלי, ואפשר להעביר אותה לערב במועד אחר בתוך שלושה חודשים.</p>
           <p>ואם אני צריכה לבטל, אודיע מוקדם ככל האפשר ואציע מועד אחר.</p>
         </details>
-        <details><summary>יש מצבים שבהם צריך לבדוק קודם?</summary><p>המפגשים מיועדים לגילאי 18 ומעלה. יש קוצב לב, שתלים מתכתיים או היריון? ספרו לי לפני שקובעים, ונבדוק יחד.</p></details>
+        <details><summary>יש מצבים שבהם צריך לבדוק קודם?</summary><p>המפגשים מיועדים לגילאי 18 ומעלה. יש קוצב לב, שתלים מתכתיים או היריון? חשוב לספר לי לפני שקובעים, ונבדוק יחד.</p></details>
       </div>
 
       <div class="not-sure">
-        <p>לא בטוחים מה מתאים? נחליט יחד בשיחה הראשונה.</p>
+        <p>עוד לא ברור מה מתאים? נחליט יחד בשיחה הראשונה.</p>
         <button class="btn btn-secondary" type="button" data-wa="ask"><svg><use href="#i-chat"/></svg>לשאול בוואטסאפ</button>
       </div>
     </section>
@@ -689,8 +698,8 @@
       </div>
 
       <div class="photo-pair">
-        <figure><img src="assets/nepal-temple.jpg" alt="שחף במקדש בנפאל" loading="lazy" width="960" height="1200"><figcaption>במקדש בנפאל</figcaption></figure>
-        <figure><img src="assets/bowls-shop.jpg" alt="שחף בוחרת קערות צליל בחנות בנפאל" loading="lazy" width="960" height="1200"><figcaption>בוחרת קערות, קערה אחרי קערה</figcaption></figure>
+        <figure><img src="assets/nepal-temple.jpg" alt="שחף במקדש בנפאל" loading="lazy" width="720" height="900"><figcaption>במקדש בנפאל</figcaption></figure>
+        <figure><img src="assets/bowls-shop.jpg" alt="שחף בוחרת קערות צליל בחנות בנפאל" loading="lazy" width="720" height="900"><figcaption>בוחרת קערות, קערה אחרי קערה</figcaption></figure>
       </div>
 
       <div class="pad creds">
@@ -700,7 +709,7 @@
       </div>
 
       <figure class="photo-full">
-        <img src="assets/certification.jpg" alt="טקס ההסמכה של שחף ב־Pragya Yoga School בנפאל" loading="lazy" width="1400" height="1400">
+        <img src="assets/certification.jpg" alt="טקס ההסמכה של שחף ב־Pragya Yoga School בנפאל" loading="lazy" width="1080" height="1080">
         <figcaption>טקס ההסמכה בנפאל, Pragya Yoga School</figcaption>
       </figure>
 
@@ -729,15 +738,15 @@
             </div>
             <div class="picked" id="picked" hidden><label for="bk-tx">הטיפול</label><select id="bk-tx"><option value="">מה שסיכמנו</option></select></div>
 
-            <h4 class="bk-h" id="bk-when-h">מתי נוח לכם?</h4>
+            <h4 class="bk-h" id="bk-when-h">מתי נוח לך?</h4>
             <div id="bk-slots" aria-labelledby="bk-when-h"></div>
 
             <form class="bk-form" id="bk-form" novalidate hidden>
-              <div class="bk-chosen" tabindex="-1" id="bk-chosen"><small>המועד שבחרתם</small><b id="bk-chosen-when"></b></div>
+              <div class="bk-chosen" tabindex="-1" id="bk-chosen"><small>המועד שנבחר</small><b id="bk-chosen-when"></b></div>
               <div class="bk-f"><label for="bk-name">שם מלא</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="bk-name-e"><span class="bk-e" id="bk-name-e"></span></div>
               <div class="bk-f"><label for="bk-phone">טלפון</label><input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="050-0000000" dir="ltr" aria-describedby="bk-phone-e"><span class="bk-e" id="bk-phone-e"></span></div>
               <div class="bk-f"><label for="bk-email">אימייל <span class="bk-opt">(לאישור, להזמנה ליומן ולתזכורת)</span></label><input id="bk-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@email.com" dir="ltr" aria-describedby="bk-email-e"><span class="bk-e" id="bk-email-e"></span></div>
-              <div class="bk-f"><label for="bk-note">משהו שתרצו שאדע מראש <span class="bk-opt">(לא חובה)</span></label><textarea id="bk-note" name="note" maxlength="1000" rows="2" placeholder="למשל: זו הפעם הראשונה שלי"></textarea></div>
+              <div class="bk-f"><label for="bk-note">משהו שחשוב לך שאדע מראש <span class="bk-opt">(לא חובה)</span></label><textarea id="bk-note" name="note" maxlength="1000" rows="2" placeholder="למשל: זו הפעם הראשונה שלי"></textarea></div>
               <div class="bk-hp" aria-hidden="true"><label for="bk-website">אתר</label><input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
               <p class="bk-e bk-err" id="bk-err" role="alert"></p>
               <button class="btn btn-primary btn-block" type="submit" id="bk-submit">לקביעת המפגש</button>
@@ -759,7 +768,7 @@
         </div>
         <div class="choice">
           <h3>אמבט צלילים בקבוצה</h3>
-          <p>ערב לקבוצה שלכם, אצלי או אצלכם: ערב של בנות, ערב של חברים וחברות, מה שרוצים. כתבו לי, ונתאם מועד ומחיר לפי גודל הקבוצה והמיקום.</p>
+          <p>ערב לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. אפשר לכתוב לי, ונתאם מועד ומחיר לפי גודל הקבוצה והמיקום.</p>
           <button class="btn btn-secondary" type="button" data-wa="group"><svg><use href="#i-chat"/></svg>לתיאום בוואטסאפ</button>
         </div>
         <div class="choice">
@@ -770,11 +779,11 @@
       </div>
       <div class="pad notes">
         <div><svg><use href="#i-info"/></svg><span>המפגש הראשון נמשך כשעה וחצי, והמפגשים הבאים כשעה.</span></div>
-        <div><svg><use href="#i-info"/></svg><span>אין מגע במפגשים. במידת היכולת שלכם אניח עליכם קערות, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה.</span></div>
+        <div><svg><use href="#i-info"/></svg><span>אין מגע במפגשים. אם נוח לך, אניח קערות על הגוף, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה.</span></div>
         <div><svg><use href="#i-info"/></svg><span>מפגש אישי 300 ₪, מפגש זוגי 450 ₪ לזוג.<button class="link-btn" type="button" data-go="treat" data-anchor="pay">פרטים</button></span></div>
         <div><svg><use href="#i-info"/></svg><span>המפגשים מיועדים לגילאי 18 ומעלה.</span></div>
-        <div><svg><use href="#i-info"/></svg><span>יש קוצב לב, שתלים מתכתיים או היריון? ספרו לי לפני שקובעים, ונבדוק יחד.</span></div>
-        <div><svg><use href="#i-info"/></svg><span>בואו בלבוש נוח, בלי ברזלים, כפתורים או רוכסנים.</span></div>
+        <div><svg><use href="#i-info"/></svg><span>יש קוצב לב, שתלים מתכתיים או היריון? חשוב לספר לי לפני שקובעים, ונבדוק יחד.</span></div>
+        <div><svg><use href="#i-info"/></svg><span>כדאי להגיע בלבוש נוח, בלי ברזלים, כפתורים או רוכסנים.</span></div>
       </div>
     </section>
 
@@ -794,7 +803,7 @@
   </footer>
 </div>
 
-<a class="wa" href="https://wa.me/972504082863" target="_blank" rel="noopener" aria-label="כתבו לי בוואטסאפ"><svg><use href="#i-chat"/></svg></a>
+<a class="wa" href="https://wa.me/972504082863" target="_blank" rel="noopener" aria-label="לכתוב לי בוואטסאפ"><svg><use href="#i-chat"/></svg></a>
 
 <script>
 (function () {
@@ -826,7 +835,9 @@
       if (b.getAttribute('data-go') === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     setMenu(false);
-    if (push !== false) { try { history.replaceState(null, '', '#' + (anchor || id)); } catch (e) {} }
+    document.body.setAttribute('data-now', id);
+    // מעבר בלחיצה נרשם בהיסטוריה, כדי ש"חזרה" בטלפון תחזיר למסך הקודם ולא תוציא מהאתר
+    if (push !== false && location.hash !== '#' + (anchor || id)) { try { history.pushState(null, '', '#' + (anchor || id)); } catch (e) {} }
     if (anchor) {
       var el = document.getElementById(anchor);
       if (el) { requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); }); return; }
@@ -912,7 +923,7 @@
 
   function renderDays(slots) {
     if (!slots.length) {
-      slotsState('כרגע אין מועדים פנויים ביומן.<button class="btn btn-secondary" type="button" data-wa="book"><svg><use href="#i-chat"/></svg>כתבו לי בוואטסאפ, ונמצא זמן יחד</button>');
+      slotsState('כרגע אין מועדים פנויים ביומן.<button class="btn btn-secondary" type="button" data-wa="book"><svg><use href="#i-chat"/></svg>אפשר לכתוב לי בוואטסאפ, ונמצא זמן יחד</button>');
       return;
     }
     bk.groups = {}; bk.order = [];
@@ -1048,7 +1059,7 @@
       bk.loadedAt = 0; // המועד שנתפס ייעלם בטעינה הבאה
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'לקביעת המפגש';
-      $('bk-err').textContent = 'השליחה לא הצליחה. אפשר לנסות שוב? אם זה חוזר, כתבו לי בוואטסאפ.';
+      $('bk-err').textContent = 'השליחה לא הצליחה. אפשר לנסות שוב? אם זה חוזר, אפשר לכתוב לי בוואטסאפ.';
     });
   });
   function slotsNote(msg) {
@@ -1099,7 +1110,7 @@
     var box = $('cx');
     var m = /^([A-Za-z0-9-]{8,})\.(\d{10,})$/.exec(raw || '');
     if (!m) {
-      box.innerHTML = '<p>כדי לבטל מפגש, פתחו את הקישור שבמייל האישור.</p><p>אפשר גם לכתוב לי בוואטסאפ.</p>';
+      box.innerHTML = '<p>כדי לבטל מפגש, צריך לפתוח את הקישור שבמייל האישור.</p><p>אפשר גם לכתוב לי בוואטסאפ.</p>';
       return;
     }
     var token = m[1], start = Number(m[2]);
@@ -1108,7 +1119,7 @@
       if (!res || !res.ok) {
         box.innerHTML = '';
         if (res && res.late && res.when) {
-          box.insertAdjacentHTML('beforeend', '<p>המפגש שלכם קבוע ל־</p><p class="when"></p>');
+          box.insertAdjacentHTML('beforeend', '<p>המפגש שלך קבוע ל־</p><p class="when"></p>');
           box.querySelector('.when').textContent = res.when;
         }
         var p = document.createElement('p'); p.textContent = (res && res.msg) || 'הקישור אינו בתוקף.'; box.appendChild(p);
@@ -1117,7 +1128,7 @@
           : '<button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button>');
         return;
       }
-      box.innerHTML = '<p>המפגש שלכם קבוע ל־</p><p class="when"></p>' +
+      box.innerHTML = '<p>המפגש שלך קבוע ל־</p><p class="when"></p>' +
         '<button class="btn btn-primary btn-block" type="button" id="cx-go">ביטול המפגש</button>' +
         '<button class="link-btn" type="button" data-go="home">השארת המפגש כמו שהוא</button>' +
         '<p class="bk-fine">המועד ישוחרר, ואפשר לקבוע מועד חדש בכל רגע.</p>';
@@ -1174,20 +1185,25 @@
   menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  // ניתוב לפי כתובת (#treat, #personal וכו׳)
-  var h = (location.hash || '').replace('#', '');
+  // ניתוב לפי כתובת (#treat, #personal וכו׳), גם בכניסה וגם בכפתור "חזרה"
   var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team', 'pay', 'faq'];
+  function route(h) {
+    if (h.indexOf('cancel') === 0) {
+      // הטוקן יורד מהכתובת מיד, כדי שלא יישאר בהיסטוריה או בצילום מסך
+      var raw = h.replace(/^cancel=?/, '');
+      go('cancel', null, false);
+      try { history.replaceState(null, '', location.pathname + '#cancel'); } catch (e) {}
+      openCancel(raw);
+    }
+    else if (TREAT.indexOf(h) > -1) go('treat', h, false);
+    else if (SCREENS.indexOf(h) > -1) { go(h, null, false); if (h === 'book') openBook(); }
+    else go('home', null, false);
+  }
+  var h = (location.hash || '').replace('#', '');
   var tq = /[?&]t=([a-z0-9]+)/.exec(location.search); // קישורים ישנים עם ?t=<טיפול>
   if (tq && TX[tq[1]]) { setTx(tq[1]); setVisit('follow'); if (!h) h = 'book'; }
-  if (h.indexOf('cancel') === 0) {
-    // הטוקן יורד מהכתובת מיד, כדי שלא יישאר בהיסטוריה או בצילום מסך
-    var raw = h.replace(/^cancel=?/, '');
-    go('cancel', null, false);
-    try { history.replaceState(null, '', location.pathname + '#cancel'); } catch (e) {}
-    openCancel(raw);
-  }
-  else if (TREAT.indexOf(h) > -1) go('treat', h, false);
-  else if (SCREENS.indexOf(h) > -1) { go(h, null, false); if (h === 'book') openBook(); }
+  route(h);
+  window.addEventListener('popstate', function () { route((location.hash || '').replace('#', '')); });
 
   // ---------- כפתור הוואטסאפ הצף מפנה מקום ----------
   // כשכפתור אחר עובר ברצועה התחתונה של המסך, שם יושב הצף, הצף נעלם עד שהכפתור עובר.
@@ -1210,18 +1226,8 @@
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     document.addEventListener('click', function () { setTimeout(check, 50); });
+    window.addEventListener('popstate', function () { setTimeout(check, 50); });
     check();
-  })();
-
-  // ---------- שלושת המשפטים בפתיחה ----------
-  // מתחלפים כל 12 שניות בדעיכה איטית. עם הפחתת תנועה: נשאר המשפט הראשון.
-  (function () {
-    var ps = document.querySelectorAll('#rotor p'), i = 0;
-    if (ps.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    setInterval(function () {
-      if (document.hidden) return;
-      ps[i].classList.remove('on'); i = (i + 1) % ps.length; ps[i].classList.add('on');
-    }, 12000);
   })();
 
   // ---------- רצף התמונות בדף הבית ----------
@@ -1248,6 +1254,7 @@
     reel.addEventListener('click', function () { show(i + 1); run(); });
     document.addEventListener('visibilitychange', run);
     document.addEventListener('click', function (e) { if (e.target.closest('[data-go]')) setTimeout(run, 0); });
+    window.addEventListener('popstate', function () { setTimeout(run, 0); });
     run();
   })();
 })();
