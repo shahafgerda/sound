@@ -317,6 +317,24 @@
   .pay-list { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 6px; color: var(--n800); max-width: 38ch; }
   .pay-list li::marker { color: var(--accent); }
   .faq { padding-block: 34px 4px; }
+  /* שובר מתנה: כרטיס "שובר" מצויר, בלי תמונה */
+  .voucher { position: relative; margin: 0 20px; aspect-ratio: 16 / 9; border-radius: 6px; background: linear-gradient(135deg, var(--a100), var(--surface)); display: grid; place-items: center; text-align: center; overflow: hidden; }
+  .voucher::before { content: ""; position: absolute; inset: 10px; border: 1px dashed var(--a400); border-radius: 4px; }
+  .voucher::after { content: ""; position: absolute; width: 150%; aspect-ratio: 1; border-radius: 50%; border: 1px solid oklch(0.68 0.07 300 / .25); box-shadow: 0 0 0 34px oklch(0.68 0.07 300 / .06), 0 0 0 35px oklch(0.68 0.07 300 / .2); }
+  .voucher > span { position: relative; z-index: 1; display: grid; gap: 4px; padding: 0 24px; }
+  .voucher .v1 { font-family: var(--head); font-size: 40px; line-height: 1; color: var(--accent); }
+  .voucher .v2 { font-size: 17px; color: var(--text); }
+  .voucher .v3 { font-size: 13.5px; color: var(--n700); }
+  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; max-width: 40ch; }
+  .facts li { padding: 10px 0; border-bottom: 1px solid var(--divider); color: var(--n800); font-size: 16px; }
+  .facts li:first-child { border-top: 1px solid var(--divider); }
+  .facts b { font-weight: 500; color: var(--text); }
+  .fill { background: oklch(0.93 0.12 95); color: var(--text); padding: 0 4px; border-radius: 3px; } /* [[למלא]]: חייב להתמלא לפני מיזוג */
+  .gift-home { padding-block: 34px 10px; display: grid; gap: 12px; }
+  .gift-home .voucher { margin: 0; }
+  .gift-home h2 { font-size: 30px; line-height: 1.15; margin-top: 6px; }
+  .gift-home p { color: var(--n800); max-width: 36ch; }
+  .gift-home .btn { justify-self: stretch; }
   .faq h2 { margin-bottom: 10px; }
   .faq details { border-bottom: 1px solid var(--divider); }
   .faq details:first-of-type { border-top: 1px solid var(--divider); }
@@ -508,7 +526,7 @@
       <button type="button" data-go="treat">המפגשים</button>
       <button type="button" data-go="about">אודות</button>
       <button type="button" data-go="book">קביעת מפגש</button>
-      <button type="button" data-wa="gift">שובר מתנה</button>
+      <button type="button" data-go="treat" data-anchor="gift">שובר מתנה</button>
     </nav>
     <p class="contact">רמת גן · <a href="tel:0504082863">050-4082863</a></p>
   </div>
@@ -645,7 +663,7 @@
         <div class="cta-stack">
           <button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button>
           <p class="first">מפגש ראשון נמשך כשעה וחצי, ומתחילים בשיחה קצרה. לא צריך לבחור טיפול מראש: את הדרך נבחר יחד.</p>
-          <p class="also">אפשר גם: <button class="link-btn" type="button" data-wa="series">סדרה של 4 מפגשים</button> · <button class="link-btn" type="button" data-wa="gift">שובר מתנה</button></p>
+          <p class="also">אפשר גם לתת במתנה: <button class="link-btn" type="button" data-go="treat" data-anchor="gift">שובר מתנה</button></p>
         </div>
       </div>
 
@@ -655,6 +673,13 @@
         <div class="step"><h3><span>2</span>שוכבים ונעטפים בצליל</h3><p>קערות, גונגים ורטט עדין. אין מה לעשות, רק להיות.</p></div>
         <div class="step"><h3><span>3</span>קמים לאט</h3><p>עם קצת יותר מקום בפנים, וזמן לחזור בנחת.</p></div>
       </div>
+
+      <section class="pad gift-home" aria-labelledby="gift-home-h">
+        <div class="voucher" aria-hidden="true"><span><span class="v1">שובר מתנה</span><span class="v2">מפגש צלילים בקערות טיבטיות ובגונגים</span><span class="v3">שחף · רמת גן</span></span></div>
+        <h2 id="gift-home-h">שובר מתנה</h2>
+        <p>מתנה של שקט, ליום הולדת, ליום האם, לסוף שנה או סתם כי מגיע. מפגש אישי 300 ₪ או זוגי 450 ₪. שובר מעוצב נשלח בוואטסאפ או במייל.</p>
+        <button class="btn btn-secondary btn-block" type="button" data-go="treat" data-anchor="gift">לפרטים על השובר</button>
+      </section>
     </section>
 
     <!-- ================= המפגשים ================= -->
@@ -728,12 +753,37 @@
         <img src="assets/shahaf-playing.jpg" alt="החדר ברמת גן עם הגונגים והקערות" loading="lazy" width="960" height="720" style="object-position:50% 45%">
         <div class="inner">
           <h2>צוותים וארגונים</h2>
-          <div class="title-row"><span class="tag accent">אצלכם או אצלי</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">המחיר בשיחה, לפי גודל הצוות והמיקום</a></div>
+          <div class="title-row"><span class="tag accent">אצלכם או אצלי</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">החל מ־<span class="fill">[[למלא]]</span> ₪</a></div>
           <p class="body">הפסקה אמיתית לצוות: מפגש צלילים משותף. מתאים לצוותי חינוך, טיפול וארגונים שנותנים הרבה כל היום.</p>
-          <p class="body">את המקום, המועד ומספר המשתתפים נתאם יחד בשיחה קצרה.</p>
-          <!-- [[למלא: המלצה מצוות: ציטוט קצר, שם הצוות או הארגון (באישור)]] -->
-          <!-- [[למלא: מה צריך במקום אצל הצוות: גודל חדר, מזרנים, משך המפגש]] -->
+          <ul class="facts">
+            <li><b>משך המפגש:</b> <span class="fill">[[למלא]]</span></li>
+            <li><b>מספר משתתפים:</b> <span class="fill">[[למלא: מ־ עד]]</span></li>
+            <li><b>מה צריך אצלכם:</b> <span class="fill">[[למלא: גודל חדר, מזרנים ושמיכות, מי מביא מה]]</span></li>
+            <li><b>מחיר:</b> החל מ־<span class="fill">[[למלא]]</span> ₪, והמחיר הסופי לפי גודל הצוות והמיקום.</li>
+          </ul>
+          <p class="body">את המקום והמועד נתאם יחד בשיחה קצרה.</p>
           <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-wa="team">לתיאום מפגש צוות</button></div>
+        </div>
+      </article>
+
+      <article class="treat" id="gift">
+        <div class="voucher" aria-hidden="true"><span><span class="v1">שובר מתנה</span><span class="v2">מפגש צלילים בקערות טיבטיות ובגונגים</span><span class="v3">שחף · רמת גן</span></span></div>
+        <div class="inner">
+          <h2>שובר מתנה</h2>
+          <div class="title-row"><span class="tag accent">מתנה של שקט</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">אישי 300 ₪ · זוגי 450 ₪</a></div>
+          <p class="body lead">ליום הולדת, ליום האם, לסוף שנה למורה או לגננת, או סתם כי מגיע.</p>
+          <p class="body">המפגש הראשון נמשך כשעה וחצי ומתחיל בשיחה קצרה, כך שלא צריך לדעת מראש שום דבר על קערות. השובר האישי הוא למפגש של אחד, והזוגי למפגש של שניים, זה לצד זה.</p>
+          <ul class="facts">
+            <li><b>שובר למפגש אישי:</b> 300 ₪</li>
+            <li><b>שובר למפגש זוגי:</b> 450 ₪</li>
+            <li><b>תוקף:</b> <span class="fill">[[למלא]]</span> מיום הקנייה</li>
+            <li><b>איך מקבלים:</b> שובר מעוצב נשלח בוואטסאפ או במייל, עם הברכה שלך.</li>
+            <li><b>תשלום:</b> בביט או בפייבוקס. את מועד המפגש קובעים איתי ישירות, כשנוח.</li>
+          </ul>
+          <div class="cta-stack">
+            <button class="btn btn-primary btn-block" type="button" data-wa="gift_personal">לשובר מתנה למפגש אישי</button>
+            <button class="btn btn-secondary btn-block" type="button" data-wa="gift_couple">לשובר מתנה למפגש זוגי</button>
+          </div>
         </div>
       </article>
 
@@ -743,6 +793,7 @@
           <p><b>מפגש אישי:</b> 300 ₪ למפגש.</p>
           <p><b>מפגש זוגי:</b> 450 ₪ לזוג.</p>
           <p><b>סדרה של 4 מפגשים, 15% הנחה:</b> אישי 1,020 ₪ במקום 1,200 · זוגי 1,530 ₪ במקום 1,800.</p>
+          <p><b>שובר מתנה:</b> אישי 300 ₪ · זוגי 450 ₪. <button class="link-btn" type="button" data-go="treat" data-anchor="gift">פרטים</button></p>
         </div>
         <p><b>המפגש הראשון נמשך כשעה וחצי, באותו מחיר:</b> כולל שיחת היכרות קצרה לפני שנכנסים לצליל.</p>
         <p><b>איך משלמים:</b> בביט או בפייבוקס.</p>
@@ -751,7 +802,7 @@
           <li>אם הסכום לא מתאפשר לך כרגע, <button class="link-btn" type="button" data-wa="ask">אפשר לכתוב לי</button> ונמצא יחד סכום שמתאים. בלי הסברים ובלי שאלות.</li>
           <li>ואם גם לך יש עשייה טובה למען הקהילה, אשמח לשמוע. זה המעגל שאני רוצה לבנות כאן.</li>
         </ul>
-        <p>ערבים קבוצתיים ומפגשי צוות מתומחרים בשיחת טלפון, לפי גודל הקבוצה והמיקום.</p>
+        <p>מפגש צוות החל מ־<span class="fill">[[למלא]]</span> ₪. ערבים קבוצתיים ומפגשי צוות מתומחרים סופית בשיחת טלפון, לפי גודל הקבוצה והמיקום.</p>
       </div>
 
       <div class="pad faq" id="faq">
@@ -910,6 +961,8 @@
   var WA = 'https://wa.me/972504082863?text=';
   var WA_TEXT = {
     gift: 'היי שחף, אשמח לשמוע על שובר מתנה',
+    gift_personal: 'היי שחף, אשמח לשובר מתנה למפגש אישי (300 ₪)',
+    gift_couple: 'היי שחף, אשמח לשובר מתנה למפגש זוגי (450 ₪)',
     series: 'היי שחף, אשמח לתאם סדרה של 4 מפגשים',
     group: 'היי שחף, אשמח לתאם ערב צלילים לקבוצה',
     team: 'היי שחף, אשמח לתאם מפגש צלילים לצוות',
@@ -1286,7 +1339,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   // ניתוב לפי כתובת (#treat, #personal וכו׳), גם בכניסה וגם בכפתור "חזרה"
-  var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team', 'pay', 'faq'];
+  var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team', 'gift', 'pay', 'faq'];
   function route(h) {
     if (h.indexOf('cancel') === 0) {
       // הטוקן יורד מהכתובת מיד, כדי שלא יישאר בהיסטוריה או בצילום מסך
