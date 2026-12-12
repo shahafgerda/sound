@@ -329,6 +329,10 @@
   .facts li { padding: 10px 0; border-bottom: 1px solid var(--divider); color: var(--n800); font-size: 16px; }
   .facts li:first-child { border-top: 1px solid var(--divider); }
   .facts b { font-weight: 500; color: var(--text); }
+  .flow-h { font-size: 22px; line-height: 1.2; margin-top: 4px; }
+  .facts.flow { counter-reset: f; margin-bottom: 10px; }
+  .facts.flow li { counter-increment: f; display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
+  .facts.flow li::before { content: counter(f); color: var(--accent); font-size: 20px; line-height: 1.3; }
   .fill { background: oklch(0.93 0.12 95); color: var(--text); padding: 0 4px; border-radius: 3px; } /* [[למלא]]: חייב להתמלא לפני מיזוג */
   .gift-home { padding-block: 34px 10px; display: grid; gap: 12px; }
   .gift-home .voucher { margin: 0; }
@@ -742,7 +746,7 @@
         <div class="inner">
           <h2>אמבט צלילים בקבוצה</h2>
           <div class="title-row"><span class="tag accent">אצלי או אצלך</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">המחיר בטלפון, לפי גודל הקבוצה והמיקום</a></div>
-          <p class="body">ערב צלילים לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. כולם שוכבים, עוצמים עיניים, והחדר כולו מתמלא צליל. דרך רכה להכיר.</p>
+          <p class="body">ערב צלילים לקבוצה שלך, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, מה שמתאים לך. בשכיבה או בישיבה, לפי מה שנוח לכל אחד, עוצמים עיניים והחדר כולו מתמלא צליל. דרך רכה להכיר.</p>
           <p class="body">אפשר לבחור לערב נושא אחד מתוך הטיפולים, למשל:</p>
           <div class="themes"><span class="tag accent">שורשים והתקרקעות</span><span class="tag accent">הכלת השקט בתוך הסערה</span><span class="tag accent">המסה וריכוך</span><span class="tag accent">מעוף, השראה והגשמה</span></div>
           <div class="cta-stack"><button class="btn btn-primary btn-block" type="button" data-wa="group">לתיאום ערב לקבוצה</button></div>
@@ -755,6 +759,12 @@
           <h2>צוותים וארגונים</h2>
           <div class="title-row"><span class="tag accent">אצלכם או אצלי</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">החל מ־1,500 ₪</a></div>
           <p class="body">הפסקה אמיתית לצוות: מפגש צלילים משותף. מתאים לצוותי חינוך, טיפול וארגונים שנותנים הרבה כל היום.</p>
+          <h3 class="flow-h">מה קורה במפגש</h3>
+          <ol class="facts flow">
+            <li><span><b>שיחה קצרה על הצליל:</b> מהו טיפול בצלילים, מאיפה מגיעות הקערות ואיך מייצרים אותן, ומה קורה בגוף כשמקשיבים לצליל ומרגישים את הרטט.</span></li>
+            <li><span><b>גלי המוח:</b> נכיר את גלי המוח שמלווים אותנו ביום־יום, מהעירנות של גלי בטא ועד גלי תטא, שמופיעים ברגעים של הרפיה עמוקה, ונדבר על הדרך אל השקט.</span></li>
+            <li><span><b>התנסות:</b> נכנסים יחד לאמבט צלילים בקערות ובגונגים, כדי לחוות את הדרך הזאת בגוף. אפשר בשכיבה ואפשר בישיבה, כל אחד לפי מה שנוח לו.</span></li>
+          </ol>
           <ul class="facts">
             <li><b>משך המפגש:</b> כשעתיים</li>
             <li><b>מספר משתתפים:</b> מ־3 ועד 30</li>
@@ -814,7 +824,7 @@
         <details><summary>מה אם נרדמים באמצע?</summary><p>זה קורה לפעמים, וזה בסדר גמור.</p></details>
         <details><summary>האם יש מגע?</summary><p>אין מגע במפגשים. אם נוח לך, אניח קערות על הגוף, כדי שהצלילים והרטט יגיעו ישירות אל העצמות. נדבר על זה מראש בשיחה הקצרה. במפגש הזוגי העבודה נשארת ברובד העוטף.</p></details>
         <details><summary>אף פעם לא ניסיתי משהו כזה. זה מתאים לי?</summary><p>לא צריך שום ניסיון. מתחילים במפגש היכרות, ובשיחה הקצרה שבתחילתו נחליט יחד מה מתאים לך.</p></details>
-        <details><summary>מה ההבדל בין מפגש אישי לקבוצה?</summary><p>במפגש האישי הכול מותאם לך, ואפשר לעבוד גם עם קערות על הגוף. בקבוצה כולם שוכבים יחד, והצליל עוטף את כל החדר.</p></details>
+        <details><summary>מה ההבדל בין מפגש אישי לקבוצה?</summary><p>במפגש האישי הכול מותאם לך, ואפשר לעבוד גם עם קערות על הגוף. בקבוצה כולם נמצאים יחד, בשכיבה או בישיבה, והצליל עוטף את כל החדר.</p></details>
         <details><summary>ואם צריך לבטל?</summary>
           <p><b>מפגש אישי:</b> אפשר לבטל עד 12 שעות לפני, בקישור שמגיע במייל האישור.</p>
           <p><b>מפגש זוגי:</b> אפשר לבטל עד 24 שעות לפני, באותו קישור.</p>
