@@ -159,6 +159,20 @@
   .hero .link-btn:hover { color: var(--a200); }
   .hero + .reel { margin-top: 0; }
   @media (prefers-reduced-motion: reduce) { .hero .rings i { animation: none; opacity: 0; } .hero .rings i:first-child { opacity: .35; transform: scale(.8); } }
+  /* תג ותק בפתיחה: פנים + 26 שנה, מעל הקפל */
+  .hero-me { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; font-size: 15px; line-height: 1.3; color: #fbf8f2; text-shadow: 0 1px 10px rgb(20 14 30 / .6); }
+  .hero-me img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgb(251 248 242 / .85); flex: none; }
+  .hero-me b { font-weight: 500; }
+  .hero-me + .hero-cta { margin-top: 14px; }
+  /* מי אני: בלוק קצר מיד אחרי הפתיחה */
+  .meet { display: grid; grid-template-columns: 112px 1fr; gap: 6px 18px; align-items: center; padding-block: 30px 6px; }
+  .meet img { grid-row: span 2; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--a200), var(--shadow-sm); }
+  .meet .hi { font-size: 15px; color: var(--n700); }
+  .meet h2 { font-size: 30px; line-height: 1.1; }
+  .meet h2 .yrs { display: block; font-size: 54px; line-height: .95; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .meet p.txt { grid-column: 1 / -1; font-size: 18px; color: var(--n800); max-width: 36ch; text-wrap: pretty; margin-top: 12px; }
+  .meet .link-btn { grid-column: 1 / -1; justify-self: start; }
+  .meet + .reel { margin-top: 22px; }
   .link-btn {
     all: unset; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center;
     font-size: 16px; color: var(--a700); text-decoration: underline; text-underline-offset: 4px;
@@ -487,11 +501,21 @@
           <p>הצלילים המרגיעים מורידים את הווליום של הרעש והלחץ היומיומי, מרגיעים את מערכת העצבים ומאפשרים לגוף לחזור לאיזון הטבעי שלו, בקלות וללא מאמץ.</p>
           <p>מרחב בטוח ונעים שבו פשוט שוכבים, מקשיבים ומרפים, ונותנים לתחושת השלווה להחליף את העומס, העייפות והדאגות.</p>
         </div>
+        <p class="hero-me"><img src="assets/shahaf-portrait.jpg" alt="" width="380" height="380"><span><b>שחף</b>, מטפלת בצלילים · 26 שנה בעולם הטיפולי</span></p>
         <div class="hero-cta">
           <button class="btn btn-primary btn-block" type="button" data-go="book" data-visit="first"><svg><use href="#i-calendar"/></svg>לקביעת מפגש ראשון</button>
           <button class="link-btn" type="button" data-go="treat">מה יש במפגשים?</button>
         </div>
       </div>
+
+      <!-- מי אני: התמונה והוותק גם בעמוד הבית. רק עובדות שכבר מופיעות בעמוד האודות. -->
+      <section class="pad meet" aria-labelledby="meet-h">
+        <img src="assets/shahaf-portrait.jpg" alt="שחף, מטפלת בצלילים" width="380" height="380" loading="lazy">
+        <p class="hi">נעים להכיר, אני שחף</p>
+        <h2 id="meet-h"><span class="yrs">26 שנה</span>בעולם הטיפולי</h2>
+        <p class="txt">עם ילדים ומבוגרים במצבים רגשיים מורכבים, ולצד צוותים שעושים את העבודה הזאת יום אחרי יום. וכבר 7 שנים אני עובדת בסאונד הילינג, עם הסמכה בארץ והסמכה מורחבת בנפאל.</p>
+        <button class="link-btn" type="button" data-go="about">עוד עליי ועל הדרך שלי</button>
+      </section>
 
       <figure class="reel" id="reel" aria-roledescription="רצף תמונות" aria-label="איך נראה מפגש צלילים">
         <div class="frames">
