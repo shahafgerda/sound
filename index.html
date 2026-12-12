@@ -148,7 +148,14 @@
   /* משפט אחד קבוע מתחת לשאלה (12.12.2026: במקום שלושה מתחלפים; הם עברו לגוף העמוד) */
   .hero .hero-sub p { margin: 0; font-size: 18px; line-height: 1.45; max-width: 30ch; color: rgb(251 248 242 / .92); text-wrap: pretty; }
   .lede { font-size: 19px; max-width: 28ch; text-wrap: pretty; }
-  .hero-cta { display: grid; gap: 4px; justify-items: center; margin-top: 22px; }
+  .hero-cta { display: grid; gap: 10px; margin-top: 22px; }
+  /* שני כפתורים משניים מתחת לראשי: קוויים, בהירים על הרקע הכהה, פחות בולטים מ"לקביעת מפגש" */
+  .hero .btn-ghost { min-height: 48px; padding: 0 10px; font-size: 16px; color: #fbf8f2; border: 1px solid rgb(251 248 242 / .7); background: rgb(20 14 30 / .25); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .hero .btn-ghost:hover { background: rgb(251 248 242 / .14); border-color: #fbf8f2; color: #fbf8f2; }
+  .hero .btn-ghost svg { width: 18px; height: 18px; }
+  /* שובר מתנה: בגווני הנחושת של הסרט והשובר המעוצב, כדי שיבלוט כמתנה */
+  .hero .btn-gift { background: linear-gradient(135deg, oklch(0.86 0.08 75), oklch(0.74 0.11 55)); border-color: transparent; color: oklch(0.28 0.05 40); font-weight: 500; box-shadow: 0 4px 14px rgb(20 14 30 / .3); }
+  .hero .btn-gift:hover { background: linear-gradient(135deg, oklch(0.9 0.07 75), oklch(0.78 0.1 55)); border-color: transparent; color: oklch(0.25 0.05 40); }
   .hero .btn-primary { background: #fbf8f2; color: var(--a800); }
   .hero .btn-primary:hover { background: var(--a100); color: var(--a800); }
   .hero .link-btn { color: #fbf8f2; }
@@ -549,7 +556,10 @@
         <p class="hero-me"><img src="assets/shahaf-face.jpg" alt="" width="160" height="160"><span><b>שחף</b>, מטפלת בצלילים · 26 שנה בעולם הטיפולי</span></p>
         <div class="hero-cta">
           <button class="btn btn-primary btn-block" type="button" data-go="book"><svg><use href="#i-calendar"/></svg>לקביעת מפגש</button>
-          <button class="link-btn" type="button" data-go="treat">מה יש במפגשים?</button>
+          <div class="cta-pair hero-more">
+            <button class="btn btn-ghost" type="button" data-go="treat"><svg><use href="#i-ear"/></svg>מה קורה במפגש</button>
+            <button class="btn btn-ghost btn-gift" type="button" data-go="treat" data-anchor="gf"><svg><use href="#i-gift"/></svg>שובר מתנה</button>
+          </div>
         </div>
       </div>
 
