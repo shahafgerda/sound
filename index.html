@@ -472,6 +472,11 @@
   .bk-back { justify-self: center; }
   .bk-fine { font-size: 13px; color: var(--n700); text-align: center; }
   .bk-done { text-align: center; outline: none; }
+  .gf { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--divider); }
+  .gf-form { display: grid; gap: 14px; }
+  .gf-h { margin: 0 0 10px; }
+  .gf-pay { background: var(--a100); border-radius: 12px; padding: 14px 16px; line-height: 1.7; }
+  .gf-pay b { white-space: nowrap; }
   .bk-done-h { font-family: var(--head); font-size: 30px; }
   .bk-done-when { font-size: 18px; font-weight: 500; }
   .bk-done .link-btn { justify-self: center; }
@@ -811,11 +816,40 @@
             <li><b>שובר למפגש זוגי:</b> 450 ₪</li>
             <li><b>תוקף:</b> שנתיים מיום הקנייה</li>
             <li><b>איך מקבלים:</b> שובר מעוצב נשלח בוואטסאפ או במייל, עם הברכה שלך.</li>
-            <li><b>תשלום:</b> בביט או בפייבוקס. את מועד המפגש קובעים איתי ישירות, כשנוח.</li>
+            <li><b>תשלום:</b> בביט או בפייבוקס. את מועד המפגש קובעים ישירות באתר, כשנוח.</li>
           </ul>
-          <div class="cta-stack">
-            <button class="btn btn-primary btn-block" type="button" data-wa="gift_personal">לשובר מתנה למפגש אישי</button>
-            <button class="btn btn-secondary btn-block" type="button" data-wa="gift_couple">לשובר מתנה למפגש זוגי</button>
+          <div class="gf" id="gf">
+            <h3 class="bk-h gf-h" id="gf-h">הזמנת שובר</h3>
+            <form class="bk-form gf-form" id="gf-form" novalidate>
+              <div class="bk-seg" role="group" aria-label="סוג השובר">
+                <button type="button" data-gtype="personal" aria-pressed="true">אישי · 300 ₪</button>
+                <button type="button" data-gtype="couple" aria-pressed="false">זוגי · 450 ₪</button>
+              </div>
+              <div class="bk-f"><label for="gf-name">השם שלך</label><input id="gf-name" type="text" autocomplete="name" maxlength="60" aria-describedby="gf-name-e"><span class="bk-e" id="gf-name-e"></span></div>
+              <div class="bk-f"><label for="gf-phone">טלפון</label><input id="gf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="050-0000000" dir="ltr" aria-describedby="gf-phone-e"><span class="bk-e" id="gf-phone-e"></span></div>
+              <div class="bk-f"><label for="gf-email">אימייל <span class="bk-opt">(כדי לקבל את השובר במייל)</span></label><input id="gf-email" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="name@email.com" dir="ltr" aria-describedby="gf-email-e"><span class="bk-e" id="gf-email-e"></span></div>
+              <div class="bk-f"><label for="gf-to">למי השובר? <span class="bk-opt">(השם כפי שיופיע על השובר)</span></label><input id="gf-to" type="text" maxlength="40" aria-describedby="gf-to-e"><span class="bk-e" id="gf-to-e"></span></div>
+              <div class="bk-f"><label for="gf-msg">ברכה <span class="bk-opt">(לא חובה, עד 180 תווים)</span></label><textarea id="gf-msg" maxlength="180" rows="3" placeholder="למשל: מזל טוב! שיהיה לך רגע של שקט, רק בשבילך."></textarea></div>
+              <div class="bk-f"><span class="bk-lbl" id="gf-send-h">לאן לשלוח את השובר?</span>
+                <div class="bk-seg bk-seg-sm" role="group" aria-labelledby="gf-send-h">
+                  <button type="button" data-gsend="buyer" aria-pressed="true">אליי במייל</button>
+                  <button type="button" data-gsend="recipient" aria-pressed="false">למקבל במייל</button>
+                  <button type="button" data-gsend="both" aria-pressed="false">לשנינו במייל</button>
+                  <button type="button" data-gsend="none" aria-pressed="false">אליי בוואטסאפ</button>
+                </div>
+              </div>
+              <div class="bk-f" id="gf-remail-f" hidden><label for="gf-remail">האימייל של המקבל</label><input id="gf-remail" type="email" inputmode="email" maxlength="100" placeholder="name@email.com" dir="ltr" aria-describedby="gf-remail-e"><span class="bk-e" id="gf-remail-e"></span></div>
+              <div class="bk-hp" aria-hidden="true"><label for="gf-website">אתר</label><input id="gf-website" type="text" tabindex="-1" autocomplete="off"></div>
+              <p class="bk-e bk-err" id="gf-err" role="alert"></p>
+              <button class="btn btn-primary btn-block" type="submit" id="gf-submit">לשליחת ההזמנה</button>
+              <p class="bk-fine">אחרי השליחה יופיע איך משלמים. השובר יוצא אחרי שהתשלום מתקבל. הפרטים משמשים רק להכנת השובר ואינם מועברים לאף אחד.</p>
+            </form>
+            <div class="bk-done gf-done" id="gf-done" hidden tabindex="-1">
+              <p class="bk-done-h">ההזמנה התקבלה 🤍</p>
+              <p id="gf-done-msg"></p>
+              <div class="gf-pay" id="gf-pay"></div>
+              <p class="bk-fine">יש שאלה? <button class="link-btn" type="button" data-wa="gift_personal">אפשר לכתוב לי בוואטסאפ</button></p>
+            </div>
           </div>
         </div>
       </article>
@@ -1366,6 +1400,74 @@
   }
 
   // נקודת החיבור למדידה. היום לא שולחת דבר. לחיבור Analytics: למשל gtag('event', name, { label: label }).
+  // ================= הזמנת שובר מתנה =================
+  // הטופס שולח לגיליון הפרטי "שוברי מתנה" (Apps Script נפרד משרת הקביעה). שם ההזמנה נרשמת כ"ממתין לתשלום",
+  // ושחף מפיקה את השובר אחרי שהתשלום נכנס. שום פרט לא נשמר כאן. (Web App נפרד: "מחולל שוברים", פריסה ראשונה 12.12.2026)
+  var GIFT_API = 'https://script.google.com/macros/s/AKfycby4SlCPtqYZjchLccjuXvjGnoUsVFkKbsy00PK8AIXquAJIigIbYkxLAyjYNqkLYIV5/exec';
+  var PAY_PHONE = '050-4082863';
+  var gf = { type: 'personal', send: 'buyer', busy: false };
+  var GF_PRICE = { personal: 300, couple: 450 };
+  function gfSet(attr, key, v) {
+    gf[key] = v;
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === v)); });
+  }
+  document.querySelectorAll('[data-gtype]').forEach(function (b) { b.addEventListener('click', function () { gfSet('data-gtype', 'type', b.getAttribute('data-gtype')); }); });
+  document.querySelectorAll('[data-gsend]').forEach(function (b) {
+    b.addEventListener('click', function () { gfSet('data-gsend', 'send', b.getAttribute('data-gsend')); $('gf-remail-f').hidden = gf.send !== 'recipient' && gf.send !== 'both'; });
+  });
+  function gfErr(id, msg) {
+    $(id + '-e').textContent = msg || '';
+    $(id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  $('gf-form').addEventListener('input', function (e) { var id = e.target.id; if (id && $(id + '-e')) gfErr(id, ''); });
+  $('gf-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (gf.busy) return;
+    $('gf-err').textContent = '';
+    var name = $('gf-name').value.trim(), phone = $('gf-phone').value.trim(), email = $('gf-email').value.trim();
+    var to = $('gf-to').value.trim(), remail = $('gf-remail').value.trim();
+    var ok = [
+      gfErr('gf-name', name ? '' : 'צריך שם, כדי שאדע ממי ההזמנה.'),
+      gfErr('gf-phone', phone.replace(/\D/g, '').length >= 9 ? '' : 'צריך מספר טלפון תקין.'),
+      gfErr('gf-email', !email || EMAIL_RE.test(email) ? ((gf.send === 'buyer' || gf.send === 'both') && !email ? 'כדי לקבל את השובר במייל צריך אימייל. אפשר גם לבחור "בוואטסאפ".' : '') : 'האימייל לא נראה תקין.'),
+      gfErr('gf-to', to ? '' : 'למי השובר? השם יופיע על השובר.'),
+      (gf.send !== 'recipient' && gf.send !== 'both') || gfErr('gf-remail', EMAIL_RE.test(remail) ? '' : 'צריך את האימייל של המקבל.')
+    ];
+    var first = ['gf-name', 'gf-phone', 'gf-email', 'gf-to', 'gf-remail'].filter(function (id, i) { return ok[i] === false; })[0];
+    if (first) { $(first).focus(); return; }
+    if (!GIFT_API) { $('gf-err').textContent = 'הטופס עוד לא מחובר. אפשר לכתוב לי בוואטסאפ ואכין את השובר.'; return; }
+    gf.busy = true;
+    var btn = $('gf-submit'); btn.disabled = true; btn.textContent = 'שולחת…';
+    var body = {
+      type: gf.type, buyerName: name, buyerPhone: phone, buyerEmail: email,
+      recipientName: to, recipientEmail: gf.send === 'recipient' || gf.send === 'both' ? remail : '',
+      message: $('gf-msg').value.trim(), sendTo: gf.send, website: $('gf-website').value
+    };
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
+    fetch(GIFT_API, { method: 'POST', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error(r && r.error);
+        track('gift_order', gf.type);
+        var amount = r.amount || GF_PRICE[gf.type];
+        var safeTo = to.replace(/[<>&"]/g, '');
+        $('gf-done-msg').textContent = 'מספר ההזמנה: ' + r.order + '. שובר ' + (gf.type === 'couple' ? 'זוגי' : 'אישי') + ' עבור ' + to + '.';
+        $('gf-pay').innerHTML = '<b>נשאר רק לשלם ' + amount + ' ₪</b> בביט או בפייבוקס למספר <b dir="ltr">' + PAY_PHONE + '</b>, ' +
+          'ולכתוב בהערה <b>שובר ' + r.order + '</b>.<br>כשהתשלום יתקבל אכין את השובר ואשלח אותו ' +
+          { recipient: 'ישירות ל' + safeTo + ' במייל.', both: 'במייל, גם אליך וגם ל' + safeTo + '.', none: 'אליך בוואטסאפ.', buyer: 'אליך במייל.' }[gf.send];
+        $('gf-form').hidden = true; $('gf-done').hidden = false; $('gf-done').focus();
+      })
+      .catch(function (err) {
+        $('gf-err').textContent = err && err.message === 'busy'
+          ? 'יש כרגע עומס. אפשר לנסות שוב בעוד כמה דקות, או לכתוב לי בוואטסאפ.'
+          : 'משהו לא עבד בשליחה. אפשר לנסות שוב, או לכתוב לי בוואטסאפ ואכין את השובר.';
+      })
+      .finally(function () { if (timer) clearTimeout(timer); gf.busy = false; btn.disabled = false; btn.textContent = 'לשליחת ההזמנה'; });
+  });
+
   function track(name, label) { /* אין מעקב כרגע */ }
 
   document.addEventListener('click', function (e) {
