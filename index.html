@@ -353,6 +353,7 @@
   .gift-home h2 { font-size: 30px; line-height: 1.15; margin-top: 6px; }
   .gift-home p { color: var(--n800); max-width: 36ch; }
   .gift-home .btn { justify-self: stretch; }
+  .gift-home .link-btn { justify-self: center; }
   .faq h2 { margin-bottom: 10px; }
   .faq details { border-bottom: 1px solid var(--divider); }
   .faq details:first-of-type { border-top: 1px solid var(--divider); }
@@ -472,9 +473,13 @@
   .bk-back { justify-self: center; }
   .bk-fine { font-size: 13px; color: var(--n700); text-align: center; }
   .bk-done { text-align: center; outline: none; }
-  .gf { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--divider); }
+  .gf { margin-top: 20px; padding: 18px 16px 16px; border: 1.5px solid var(--a400); border-radius: 16px; background: var(--a100); scroll-margin-top: 84px; }
+  .gf-jump { margin-block: 4px 6px; }
+  .gf-sub { font-size: 15px; color: var(--n800); margin: -4px 0 14px; }
+  .gf .bk-f input, .gf .bk-f textarea { background: #fff; }
   .gf-form { display: grid; gap: 14px; }
-  .gf-h { margin: 0 0 10px; }
+  .gf-h { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-family: var(--head); font-size: 26px; color: var(--a800); }
+  .gf-h svg { width: 26px; height: 26px; flex: none; }
   .gf-pay { background: var(--a100); border-radius: 12px; padding: 14px 16px; line-height: 1.7; }
   .gf-pay b { white-space: nowrap; }
   .bk-done-h { font-family: var(--head); font-size: 30px; }
@@ -686,7 +691,7 @@
         <div class="cta-stack">
           <button class="btn btn-primary btn-block" type="button" data-go="book">לקביעת מפגש</button>
           <p class="first">מפגש ראשון נמשך כשעה וחצי, ומתחילים בשיחה קצרה. לא צריך לבחור טיפול מראש: את הדרך נבחר יחד.</p>
-          <p class="also">אפשר גם לתת במתנה: <button class="link-btn" type="button" data-go="treat" data-anchor="gift">שובר מתנה</button></p>
+          <p class="also">אפשר גם לתת במתנה: <button class="link-btn" type="button" data-go="treat" data-anchor="gf">להזמנת שובר מתנה</button></p>
         </div>
       </div>
 
@@ -700,8 +705,9 @@
       <section class="pad gift-home" aria-labelledby="gift-home-h">
         <div class="voucher" aria-hidden="true"><span class="ribbon"></span><span class="bow"></span><span class="knot"></span><img src="assets/logo-voucher.png" alt="" width="520" height="301" loading="lazy"><span class="v-rule"><i></i></span><span class="v1">שובר מתנה</span><span class="v2">מפגש צלילים · אישי או זוגי</span></div>
         <h2 id="gift-home-h">שובר מתנה</h2>
-        <p>מתנה של שקט, ליום הולדת, ליום האם, לסוף שנה או סתם כי מגיע. מפגש אישי 300 ₪ או זוגי 450 ₪. שובר מעוצב נשלח בוואטסאפ או במייל.</p>
-        <button class="btn btn-secondary btn-block" type="button" data-go="treat" data-anchor="gift">לפרטים על השובר</button>
+        <p>מתנה של שקט, ליום הולדת, ליום האם, לסוף שנה או סתם כי מגיע. מפגש אישי 300 ₪ או זוגי 450 ₪. מזמינים כאן באתר בדקה, ושובר מעוצב עם הברכה שלך נשלח במייל או בוואטסאפ.</p>
+        <button class="btn btn-primary btn-block" type="button" data-go="treat" data-anchor="gf"><svg><use href="#i-gift"/></svg>להזמנת שובר מתנה</button>
+        <button class="link-btn" type="button" data-go="treat" data-anchor="gift">לפרטים על השובר</button>
       </section>
     </section>
 
@@ -810,6 +816,7 @@
           <h2>שובר מתנה</h2>
           <div class="title-row"><span class="tag accent">מתנה של שקט</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">אישי 300 ₪ · זוגי 450 ₪</a></div>
           <p class="body lead">ליום הולדת, ליום האם, לסוף שנה למורה או לגננת, או סתם כי מגיע.</p>
+          <button class="btn btn-primary btn-block gf-jump" type="button" data-go="treat" data-anchor="gf"><svg><use href="#i-gift"/></svg>להזמנת שובר מתנה</button>
           <p class="body">המפגש הראשון נמשך כשעה וחצי ומתחיל בשיחה קצרה, כך שלא צריך לדעת מראש שום דבר על קערות. השובר האישי הוא למפגש של אחד, והזוגי למפגש של שניים, זה לצד זה.</p>
           <ul class="facts">
             <li><b>שובר למפגש אישי:</b> 300 ₪</li>
@@ -819,7 +826,8 @@
             <li><b>תשלום:</b> בביט או בפייבוקס. את מועד המפגש קובעים ישירות באתר, כשנוח.</li>
           </ul>
           <div class="gf" id="gf">
-            <h3 class="bk-h gf-h" id="gf-h">הזמנת שובר</h3>
+            <h3 class="gf-h" id="gf-h"><svg><use href="#i-gift"/></svg>הזמנת שובר מתנה</h3>
+            <p class="gf-sub">ממלאים כאן, משלמים בביט או בפייבוקס, והשובר המעוצב נשלח במייל או בוואטסאפ.</p>
             <form class="bk-form gf-form" id="gf-form" novalidate>
               <div class="bk-seg" role="group" aria-label="סוג השובר">
                 <button type="button" data-gtype="personal" aria-pressed="true">אישי · 300 ₪</button>
@@ -860,7 +868,7 @@
           <p><b>מפגש אישי:</b> 300 ₪ למפגש.</p>
           <p><b>מפגש זוגי:</b> 450 ₪ לזוג.</p>
           <p><b>סדרה של 4 מפגשים, 15% הנחה:</b> אישי 1,020 ₪ במקום 1,200 · זוגי 1,530 ₪ במקום 1,800.</p>
-          <p><b>שובר מתנה:</b> אישי 300 ₪ · זוגי 450 ₪. <button class="link-btn" type="button" data-go="treat" data-anchor="gift">פרטים</button></p>
+          <p><b>שובר מתנה:</b> אישי 300 ₪ · זוגי 450 ₪. <button class="link-btn" type="button" data-go="treat" data-anchor="gf">להזמנה</button></p>
         </div>
         <p><b>המפגש הראשון נמשך כשעה וחצי, באותו מחיר:</b> כולל שיחת היכרות קצרה לפני שנכנסים לצליל.</p>
         <p><b>איך משלמים:</b> בביט או בפייבוקס.</p>
@@ -996,7 +1004,12 @@
           <button class="btn btn-secondary" type="button" data-wa="group"><svg><use href="#i-chat"/></svg>לתיאום בוואטסאפ</button>
         </div>
         <div class="choice">
-          <h3>סדרה, צוות או שובר מתנה</h3>
+          <h3>שובר מתנה</h3>
+          <p>מתנה של שקט למישהו שאוהבים. מזמינים כאן באתר, והשובר נשלח במייל או בוואטסאפ.</p>
+          <button class="btn btn-primary" type="button" data-go="treat" data-anchor="gf"><svg><use href="#i-gift"/></svg>להזמנת שובר מתנה</button>
+        </div>
+        <div class="choice">
+          <h3>סדרה או מפגש צוות</h3>
           <p>את אלה נתאם בשיחה קצרה.</p>
           <button class="btn btn-secondary" type="button" data-wa="ask"><svg><use href="#i-chat"/></svg>לכתוב לי בוואטסאפ</button>
         </div>
@@ -1497,7 +1510,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   // ניתוב לפי כתובת (#treat, #personal וכו׳), גם בכניסה וגם בכפתור "חזרה"
-  var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team', 'gift', 'pay', 'faq'];
+  var TREAT = ['personal', 'yesod', 'advanced', 'couple', 'group', 'team', 'gift', 'gf', 'pay', 'faq'];
   function route(h) {
     if (h.indexOf('cancel') === 0) {
       // הטוקן יורד מהכתובת מיד, כדי שלא יישאר בהיסטוריה או בצילום מסך
