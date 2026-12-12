@@ -1402,8 +1402,8 @@
   // נקודת החיבור למדידה. היום לא שולחת דבר. לחיבור Analytics: למשל gtag('event', name, { label: label }).
   // ================= הזמנת שובר מתנה =================
   // הטופס שולח לגיליון הפרטי "שוברי מתנה" (Apps Script נפרד משרת הקביעה). שם ההזמנה נרשמת כ"ממתין לתשלום",
-  // ושחף מפיקה את השובר אחרי שהתשלום נכנס. שום פרט לא נשמר כאן.
-  var GIFT_API = '';
+  // ושחף מפיקה את השובר אחרי שהתשלום נכנס. שום פרט לא נשמר כאן. (Web App נפרד: "מחולל שוברים", פריסה ראשונה 12.12.2026)
+  var GIFT_API = 'https://script.google.com/macros/s/AKfycby4SlCPtqYZjchLccjuXvjGnoUsVFkKbsy00PK8AIXquAJIigIbYkxLAyjYNqkLYIV5/exec';
   var PAY_PHONE = '050-4082863';
   var gf = { type: 'personal', send: 'buyer', busy: false };
   var GF_PRICE = { personal: 300, couple: 450 };
