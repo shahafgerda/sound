@@ -18,12 +18,106 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="שחף מנגנת בקערות וגונגים בחדר ברמת גן">
 <meta name="twitter:card" content="summary_large_image">
-<!-- נתונים מובנים לגוגל. בלי כתובת מלאה, עד ששחף תחליט לפרסם אותה. -->
+<!-- נתונים מובנים לגוגל ולמנועי AI. בלי כתובת מלאה, עד ששחף תחליט לפרסם אותה.
+     מחירים ומשכים חייבים להתאים לטקסט באתר: לעדכן כאן בכל שינוי מחיר. -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"שחף · איזונים וחיבורים בצלילים",
- "description":"סאונד הילינג ברמת גן: מפגשי צלילים עם קערות טיבטיות וגונגים. מפגש אישי, זוגי, ערבים קבוצתיים ומפגשים לצוותים.",
- "url":"https://shahafgerda.github.io/sound/","image":"https://shahafgerda.github.io/sound/assets/og.jpg",
- "telephone":"+972-50-408-2863","address":{"@type":"PostalAddress","addressLocality":"רמת גן","addressCountry":"IL"}}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HealthAndBeautyBusiness",
+      "@id": "https://shahafgerda.github.io/sound/#business",
+      "name": "שחף · איזונים וחיבורים בצלילים",
+      "alternateName": "סאונד הילינג ברמת גן",
+      "description": "סאונד הילינג ברמת גן: מפגשי צלילים עם קערות טיבטיות וגונגים. מפגש אישי, זוגי, אמבט צלילים בקבוצה ומפגשים לצוותים. שובר מתנה לסאונד הילינג.",
+      "url": "https://shahafgerda.github.io/sound/",
+      "logo": "https://shahafgerda.github.io/sound/assets/logo-mark.jpg",
+      "image": [
+        "https://shahafgerda.github.io/sound/assets/og.jpg",
+        "https://shahafgerda.github.io/sound/assets/shahaf-studio.jpg"
+      ],
+      "telephone": "+972-50-408-2863",
+      "address": { "@type": "PostalAddress", "addressLocality": "רמת גן", "addressCountry": "IL" },
+      "areaServed": [{ "@type": "City", "name": "רמת גן" }, { "@type": "AdministrativeArea", "name": "אזור המרכז" }],
+      "founder": { "@type": "Person", "name": "שחף" },
+      "knowsAbout": ["סאונד הילינג", "קערות טיבטיות", "גונגים", "אמבט צלילים"],
+      "priceRange": "₪₪",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "price": "300",
+          "priceCurrency": "ILS",
+          "url": "https://shahafgerda.github.io/sound/#personal",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "מפגש סאונד הילינג אישי",
+            "description": "מפגש צלילים אישי עם קערות טיבטיות וגונגים. המפגש הראשון נמשך כשעה וחצי ומתחיל בשיחה קצרה, המפגשים הבאים כשעה."
+          }
+        },
+        {
+          "@type": "Offer",
+          "price": "450",
+          "priceCurrency": "ILS",
+          "url": "https://shahafgerda.github.io/sound/#couple",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "מפגש סאונד הילינג זוגי",
+            "description": "עטיפה בצלילים לשניים. המפגש הראשון נמשך כשעה וחצי, המפגשים הבאים כשעה."
+          }
+        },
+        {
+          "@type": "Offer",
+          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "1500", "priceCurrency": "ILS" },
+          "url": "https://shahafgerda.github.io/sound/#group",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "אמבט צלילים בקבוצה",
+            "description": "ערב צלילים לקבוצה, אצלי או אצלך: ערב של בנות, ערב של חברים וחברות, ערב יום הולדת. המחיר הסופי לפי מספר המשתתפים, המיקום והצורך בהגברה."
+          }
+        },
+        {
+          "@type": "Offer",
+          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "1500", "priceCurrency": "ILS" },
+          "url": "https://shahafgerda.github.io/sound/#team",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "מפגשי צלילים לצוותים וארגונים",
+            "description": "מפגש צלילים משותף לצוות, כשעתיים, מ־3 ועד 30 משתתפים. מתאים לצוותי חינוך, טיפול וארגונים."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://shahafgerda.github.io/sound/#voucher",
+      "name": "שובר מתנה לסאונד הילינג ברמת גן",
+      "description": "שובר מתנה מעוצב עם ברכה אישית למפגש סאונד הילינג, אישי או זוגי. מתנה ליום הולדת, ליום האם או לזוג. נשלח במייל או בוואטסאפ.",
+      "image": "https://shahafgerda.github.io/sound/assets/voucher.webp",
+      "category": "שובר מתנה",
+      "brand": { "@id": "https://shahafgerda.github.io/sound/#business" },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "שובר מתנה למפגש אישי",
+          "price": "300",
+          "priceCurrency": "ILS",
+          "availability": "https://schema.org/InStock",
+          "url": "https://shahafgerda.github.io/sound/gift/",
+          "seller": { "@id": "https://shahafgerda.github.io/sound/#business" }
+        },
+        {
+          "@type": "Offer",
+          "name": "שובר מתנה למפגש זוגי",
+          "price": "450",
+          "priceCurrency": "ILS",
+          "availability": "https://schema.org/InStock",
+          "url": "https://shahafgerda.github.io/sound/gift/",
+          "seller": { "@id": "https://shahafgerda.github.io/sound/#business" }
+        }
+      ]
+    }
+  ]
+}
 </script>
 <!-- מדידה: כאן ייכנס קוד Google Analytics או Meta Pixel, אם שחף תחליט. כרגע אין שום קוד מעקב.
      כל לחיצה על קביעה או וואטסאפ כבר עוברת דרך track() שבסקריפט למטה. -->
