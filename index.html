@@ -676,6 +676,7 @@
         <p>מתנה של שקט, ליום הולדת, ליום האם, לסוף שנה או סתם כי מגיע. מפגש אישי 300 ₪ או זוגי 450 ₪. מזמינים כאן באתר בדקה, ושובר מעוצב עם הברכה שלך נשלח במייל או בוואטסאפ.</p>
         <button class="btn btn-primary btn-block" type="button" data-go="treat" data-anchor="gf"><svg><use href="#i-gift"/></svg>להזמנת שובר מתנה</button>
         <button class="link-btn" type="button" data-go="treat" data-anchor="gift">לפרטים על השובר</button>
+        <a class="link-btn" href="gift/">למי זה מתאים? רעיונות למתנה</a>
       </section>
     </section>
 
@@ -784,7 +785,7 @@
         <div class="inner">
           <h2>שובר מתנה</h2>
           <div class="title-row"><span class="tag accent">מתנה של שקט</span><a class="tag outline" href="#pay" data-go="treat" data-anchor="pay">אישי 300 ₪ · זוגי 450 ₪</a></div>
-          <p class="body lead">ליום הולדת, ליום האם, לסוף שנה למורה או לגננת, או סתם כי מגיע.</p>
+          <p class="body lead">ליום הולדת, ליום האם, לסוף שנה למורה או לגננת, או סתם כי מגיע. <a href="gift/">עוד רעיונות למי לתת</a></p>
           <button class="btn btn-primary btn-block gf-jump" type="button" data-go="treat" data-anchor="gf"><svg><use href="#i-gift"/></svg>להזמנת שובר מתנה</button>
           <p class="body">המפגש הראשון נמשך כשעה וחצי ומתחיל בשיחה קצרה, כך שלא צריך לדעת מראש שום דבר על קערות. השובר האישי הוא למפגש של אחד, והזוגי למפגש של שניים, זה לצד זה.</p>
           <ul class="facts">
@@ -1006,7 +1007,7 @@
   <footer class="foot">
     <p class="disc">המפגשים מציעים מנוחה ותמיכה לצד ליווי מקצועי, ולא במקומו. הם אינם טיפול רפואי או נפשי.</p>
     <p class="nm">שחף, איזונים וחיבורים בצלילים</p>
-    <p>רמת גן · <a href="tel:0504082863">050-4082863</a></p>
+    <p>רמת גן · <a href="tel:0504082863">050-4082863</a> · <a href="gift/">שובר מתנה</a></p>
   </footer>
 </div>
 
@@ -1398,6 +1399,9 @@
   document.querySelectorAll('[data-gsend]').forEach(function (b) {
     b.addEventListener('click', function () { gfSet('data-gsend', 'send', b.getAttribute('data-gsend')); $('gf-remail-f').hidden = gf.send !== 'recipient' && gf.send !== 'both'; });
   });
+  // הגעה מדף השובר (gift/) עם ?g=personal או ?g=couple: סוג השובר כבר בחור בטופס
+  var gq = /[?&]g=(personal|couple)\b/.exec(location.search);
+  if (gq) gfSet('data-gtype', 'type', gq[1]);
   function gfErr(id, msg) {
     $(id + '-e').textContent = msg || '';
     $(id).setAttribute('aria-invalid', msg ? 'true' : 'false');
